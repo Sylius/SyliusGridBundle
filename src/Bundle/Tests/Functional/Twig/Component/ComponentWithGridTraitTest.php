@@ -17,8 +17,8 @@ use App\Entity\Author;
 use App\Factory\AuthorFactory;
 use App\Story\AppStory;
 use App\Twig\BookGridComponent;
-use App\Twig\EntityFilterComponent;
-use App\Twig\StringFilterComponent;
+use App\Twig\BookGridWithDefaultFiltersComponent;
+use App\Twig\FilterComponent;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Sylius\Component\Grid\Definition\Filter;
 use Sylius\Component\Grid\Twig\Component\ComponentWithGridTrait;
@@ -362,27 +362,20 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         $authorFilter = Filter::fromNameAndType('author', 'entity');
         $authorFilter->setFormOptions(['class' => Author::class]);
 
+        $stateFilter = Filter::fromNameAndType('state', 'select');
+        $stateFilter->setFormOptions(['choices' => ['published' => 'published', 'unpublished' => 'unpublished']]);
+
         $grid = $this->createLiveComponent(name: BookGridComponent::class);
-        $titleFilterComponent = $this->createLiveComponent(
-            name: StringFilterComponent::class,
-            data: ['filter' => Filter::fromNameAndType('title', 'string')],
-        );
         $authorFilterComponent = $this->createLiveComponent(
-            name: EntityFilterComponent::class,
+            name: FilterComponent::class,
             data: ['filter' => $authorFilter],
         );
+        $stateFilterComponent = $this->createLiveComponent(
+            name: FilterComponent::class,
+            data: ['filter' => $stateFilter],
+        );
 
-        // The title filter is changed: the grid applies it without echoing it back to the filters
-        $titleFilterComponent->set('value', 'Jurassic');
-        $titleFilterComponent->call('onChange');
-        $this->assertComponentEmitEvent($titleFilterComponent, 'filterChanged')
-            ->withData(['newCriteria' => ['title' => ['value' => 'Jurassic']]])
-        ;
-
-        $grid->call('filterChanged', ['newCriteria' => ['title' => ['value' => 'Jurassic']]]);
-        $this->assertComponentNotEmitEvent($grid, 'criteriaChanged');
-
-        // The author filter is changed: the criteria of the title filter are kept
+        // The author filter is changed: the grid applies it without echoing it back to the filters
         $authorFilterComponent->set('value', $michaelCrichtonId);
         $authorFilterComponent->call('onChange');
         $this->assertComponentEmitEvent($authorFilterComponent, 'filterChanged')
@@ -392,20 +385,30 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         $grid->call('filterChanged', ['newCriteria' => ['author' => $michaelCrichtonId]]);
         $this->assertComponentNotEmitEvent($grid, 'criteriaChanged');
 
+        // The state filter is changed: the criteria of the author filter are kept
+        $stateFilterComponent->set('value', 'published');
+        $stateFilterComponent->call('onChange');
+        $this->assertComponentEmitEvent($stateFilterComponent, 'filterChanged')
+            ->withData(['newCriteria' => ['state' => 'published']])
+        ;
+
+        $grid->call('filterChanged', ['newCriteria' => ['state' => 'published']]);
+        $this->assertComponentNotEmitEvent($grid, 'criteriaChanged');
+
         $html = $grid->render()->toString();
         $this->assertStringContainsString('JURASSIC PARK', $html);
         $this->assertStringNotContainsString('THE LOST WORLD', $html);
         $this->assertStringNotContainsString(self::FIRST_PAGE_BOOK_TITLE, $html);
 
-        // The title filter is removed from the grid: every filter is notified and only the title filter is cleared
+        // The state filter is removed from the grid: every filter is notified and only the state filter is cleared
         $criteria = ['author' => $michaelCrichtonId];
         $grid->call('changeCriteria', ['criteria' => $criteria]);
         $this->assertComponentEmitEvent($grid, 'criteriaChanged')->withData(['criteria' => $criteria]);
 
-        $titleFilterComponent->emit('criteriaChanged', ['criteria' => $criteria]);
-        $titleFilterComponent->call('onChange');
-        $this->assertComponentEmitEvent($titleFilterComponent, 'filterChanged')
-            ->withData(['newCriteria' => ['title' => ['value' => '']]])
+        $stateFilterComponent->emit('criteriaChanged', ['criteria' => $criteria]);
+        $stateFilterComponent->call('onChange');
+        $this->assertComponentEmitEvent($stateFilterComponent, 'filterChanged')
+            ->withData(['newCriteria' => ['state' => null]])
         ;
 
         $authorFilterComponent->emit('criteriaChanged', ['criteria' => $criteria]);
@@ -417,6 +420,303 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         $html = $grid->render()->toString();
         $this->assertStringContainsString('JURASSIC PARK', $html);
         $this->assertStringContainsString('THE LOST WORLD', $html);
+    }
+
+    public function testCriteriaAreInitializedWithTheEmptyValuesOfTheFiltersForm(): void
+    {
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $this->createLiveComponent(name: BookGridComponent::class)->component();
+
+        // The type of the string filters is a select without placeholder: it starts with its first choice, as displayed
+        $this->assertSame(['type' => 'contains', 'value' => ''], $bookGrid->criteria['title']);
+        $this->assertSame(['type' => 'contains', 'value' => ''], $bookGrid->criteria['currencyCode']);
+        $this->assertSame([], $bookGrid->criteria['author']);
+        $this->assertSame([], $bookGrid->criteria['state']);
+        $this->assertFalse($bookGrid->hasActiveCriteria());
+    }
+
+    public function testInitialValuesOfTheFiltersFormDoNotFilterTheGrid(): void
+    {
+        $component = $this->createLiveComponent(name: BookGridComponent::class);
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        // The nationality filter is a select without placeholder: it displays its first choice, which is not applied until it is set
+        $this->assertSame('', $bookGrid->criteria['nationality']);
+        $this->assertSame([], $bookGrid->getGridConfig()['criteria']);
+        $this->assertStringContainsString(self::FIRST_PAGE_BOOK_TITLE, $component->render()->toString());
+
+        $bookGrid->criteria['title']['value'] = 'Jurassic';
+
+        $this->assertSame(['title' => ['type' => 'contains', 'value' => 'Jurassic']], $bookGrid->getGridConfig()['criteria']);
+    }
+
+    public function testCriteriaAreNotInitializedWithoutTheServicesOfTheFiltersForm(): void
+    {
+        // Not autowired: the form factory and the filter form type registry are not set
+        $bookGrid = new BookGridComponent();
+
+        $bookGrid->initializeCriteria();
+
+        $this->assertNull($bookGrid->criteria);
+        $this->assertFalse($bookGrid->hasActiveCriteria());
+
+        $bookGrid->criteria = ['title' => ['value' => 'Jurassic'], 'author' => null];
+
+        $this->assertTrue($bookGrid->hasActiveCriteria());
+        $this->assertSame(['title' => ['value' => 'Jurassic']], $bookGrid->getGridConfig()['criteria']);
+    }
+
+    public function testScalarCriterionIsTheValueOfAStringFilter(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['criteria' => ['title' => 'Jurassic']],
+        );
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertSame(['type' => 'contains', 'value' => 'Jurassic'], $bookGrid->criteria['title']);
+
+        $html = $component->render()->toString();
+        $this->assertStringContainsString('JURASSIC PARK', $html);
+        $this->assertStringNotContainsString(self::FIRST_PAGE_BOOK_TITLE, $html);
+    }
+
+    public function testMalformedCriteriaAreIgnored(): void
+    {
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['criteria' => ['title' => ['value' => ['Jurassic'], 'type' => ['equal']]]],
+        )->component();
+
+        $this->assertSame(['type' => 'contains', 'value' => ''], $bookGrid->criteria['title']);
+        $this->assertFalse($bookGrid->hasActiveCriteria());
+    }
+
+    public function testDefaultCriteriaApplyUntilCriteriaAreGiven(): void
+    {
+        $component = $this->createLiveComponent(name: BookGridWithDefaultFiltersComponent::class);
+
+        /** @var BookGridWithDefaultFiltersComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertSame(['type' => 'contains', 'value' => 'Jurassic'], $bookGrid->criteria['title']);
+        $this->assertTrue($bookGrid->hasActiveCriteria());
+        $this->assertStringNotContainsString(self::FIRST_PAGE_BOOK_TITLE, $component->render()->toString());
+
+        // The default criterion is cleared: it does not apply again
+        $component->call('changeCriteria', ['criteria' => []]);
+
+        /** @var BookGridWithDefaultFiltersComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertFalse($bookGrid->hasActiveCriteria());
+        $this->assertStringContainsString(self::FIRST_PAGE_BOOK_TITLE, $component->render()->toString());
+
+        // The filters are reset: the default criterion applies again
+        $component->call('resetFilters');
+
+        /** @var BookGridWithDefaultFiltersComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertSame(['type' => 'contains', 'value' => 'Jurassic'], $bookGrid->criteria['title']);
+        $this->assertStringNotContainsString(self::FIRST_PAGE_BOOK_TITLE, $component->render()->toString());
+    }
+
+    public function testDefaultFalseCriterionApplies(): void
+    {
+        /** @var BookGridWithDefaultFiltersComponent $bookGrid */
+        $bookGrid = $this->createLiveComponent(name: BookGridWithDefaultFiltersComponent::class)->component();
+
+        $this->assertFalse($bookGrid->criteria['publishedAt']);
+        $this->assertFalse($bookGrid->getGridConfig()['criteria']['publishedAt']);
+    }
+
+    public function testFirstChoiceOfASelectWithoutPlaceholderAppliesWhenItIsSet(): void
+    {
+        // The "No" choice of the exists filter is its first choice, displayed by default
+        $component = $this->createLiveComponent(
+            name: BookGridWithDefaultFiltersComponent::class,
+            data: ['criteria' => ['publishedAt' => '0']],
+        );
+
+        /** @var BookGridWithDefaultFiltersComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertTrue($bookGrid->hasActiveCriteria());
+        $this->assertSame(['publishedAt' => '0'], $bookGrid->getGridConfig()['criteria']);
+        $this->assertStringContainsString(self::FIRST_PAGE_BOOK_TITLE, $component->render()->toString());
+
+        // No book has a publication date
+        $component = $this->createLiveComponent(
+            name: BookGridWithDefaultFiltersComponent::class,
+            data: ['criteria' => ['publishedAt' => '1']],
+        );
+
+        $this->assertStringNotContainsString(self::FIRST_PAGE_BOOK_TITLE, $component->render()->toString());
+    }
+
+    public function testCheckboxCheckedByDefaultAppliesWhenItIsSet(): void
+    {
+        /** @var BookGridWithDefaultFiltersComponent $bookGrid */
+        $bookGrid = $this->createLiveComponent(name: BookGridWithDefaultFiltersComponent::class)->component();
+
+        // The checkbox is displayed checked, but is not applied until it is set
+        $this->assertNull($bookGrid->criteria['published']);
+        $this->assertArrayNotHasKey('published', $bookGrid->getGridConfig()['criteria']);
+
+        /** @var BookGridWithDefaultFiltersComponent $bookGrid */
+        $bookGrid = $this->createLiveComponent(
+            name: BookGridWithDefaultFiltersComponent::class,
+            data: ['criteria' => ['published' => true]],
+        )->component();
+
+        $this->assertSame(['published' => true], $bookGrid->getGridConfig()['criteria']);
+    }
+
+    public function testCriteriaPassedWhenMountingAreKept(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['criteria' => ['title' => ['value' => 'Jurassic']]],
+        );
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertSame(['type' => 'contains', 'value' => 'Jurassic'], $bookGrid->criteria['title']);
+        $this->assertTrue($bookGrid->hasActiveCriteria());
+        $this->assertStringContainsString('JURASSIC PARK', $component->render()->toString());
+    }
+
+    public function testCriteriaAreActiveWhenTheyDifferFromTheInitialValues(): void
+    {
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $this->createLiveComponent(name: BookGridComponent::class)->component();
+
+        $bookGrid->criteria['title'] = ['type' => 'empty', 'value' => ''];
+
+        $this->assertTrue($bookGrid->hasActiveCriteria());
+
+        $bookGrid->criteria['title'] = ['type' => 'contains', 'value' => ''];
+        $bookGrid->criteria['state'] = ['published'];
+
+        $this->assertTrue($bookGrid->hasActiveCriteria());
+    }
+
+    public function testApplyFiltersGoesBackToTheFirstPage(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['page' => 2],
+        );
+
+        $component->set('criteria.title.value', 'Jurassic');
+        $component->call('applyFilters');
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertSame(1, $bookGrid->page);
+        $this->assertStringContainsString('JURASSIC PARK', $component->render()->toString());
+    }
+
+    public function testFilterComponentOnAGridWithAFiltersForm(): void
+    {
+        $this->emulateSession();
+
+        $michaelCrichtonId = $this->getMichaelCrichtonId();
+
+        $grid = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['page' => 2],
+        );
+        $authorFilterComponent = $this->createLiveComponent(
+            name: FilterComponent::class,
+            data: ['filter' => $this->createAuthorFilter()],
+        );
+
+        $authorFilterComponent->set('value', $michaelCrichtonId);
+        $authorFilterComponent->call('onChange');
+        $this->assertComponentEmitEvent($authorFilterComponent, 'filterChanged')
+            ->withData(['newCriteria' => ['author' => $michaelCrichtonId]])
+        ;
+
+        $grid->call('filterChanged', ['newCriteria' => ['author' => $michaelCrichtonId]]);
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $grid->component();
+
+        // The criteria of the filters form are kept
+        $this->assertSame($michaelCrichtonId, $bookGrid->criteria['author']);
+        $this->assertSame(['type' => 'contains', 'value' => ''], $bookGrid->criteria['title']);
+        $this->assertSame(1, $bookGrid->page);
+        $this->assertTrue($bookGrid->hasActiveCriteria());
+
+        $html = $grid->render()->toString();
+        $this->assertStringContainsString('JURASSIC PARK', $html);
+        $this->assertStringContainsString('THE LOST WORLD', $html);
+        $this->assertStringNotContainsString('A STUDY IN SCARLET', $html);
+    }
+
+    public function testFilterComponentIsInitializedWithTheCriteriaOfAGridWithAFiltersForm(): void
+    {
+        $this->emulateSession();
+
+        $michaelCrichtonId = $this->getMichaelCrichtonId();
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['criteria' => ['author' => $michaelCrichtonId]],
+        )->component();
+
+        $authorFilterComponent = $this->createLiveComponent(
+            name: FilterComponent::class,
+            data: ['filter' => $this->createAuthorFilter(), 'criteria' => $bookGrid->criteria],
+        );
+
+        /** @var FilterComponent $authorFilter */
+        $authorFilter = $authorFilterComponent->component();
+
+        $this->assertSame($michaelCrichtonId, $authorFilter->value);
+    }
+
+    public function testResetFiltersWithAFilterComponentOnAGridWithAFiltersForm(): void
+    {
+        $this->emulateSession();
+
+        $michaelCrichtonId = $this->getMichaelCrichtonId();
+
+        $grid = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['criteria' => ['author' => $michaelCrichtonId]],
+        );
+        $authorFilterComponent = $this->createLiveComponent(
+            name: FilterComponent::class,
+            data: ['filter' => $this->createAuthorFilter(), 'criteria' => ['author' => $michaelCrichtonId]],
+        );
+
+        $grid->call('resetFilters');
+        $this->assertComponentEmitEvent($grid, 'filtersReset');
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $grid->component();
+
+        // The criteria are back to the empty values of the filters form
+        $this->assertSame([], $bookGrid->criteria['author']);
+        $this->assertFalse($bookGrid->hasActiveCriteria());
+
+        $authorFilterComponent->emit('filtersReset');
+
+        /** @var FilterComponent $authorFilter */
+        $authorFilter = $authorFilterComponent->component();
+
+        $this->assertNull($authorFilter->value);
     }
 
     private function emulateSession(): void
@@ -540,5 +840,21 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         }
 
         return $bookGrid;
+    }
+
+    private function createAuthorFilter(): Filter
+    {
+        $authorFilter = Filter::fromNameAndType('author', 'entity');
+        $authorFilter->setFormOptions(['class' => Author::class]);
+
+        return $authorFilter;
+    }
+
+    private function getMichaelCrichtonId(): string
+    {
+        /** @var Author $michaelCrichton */
+        $michaelCrichton = AuthorFactory::repository()->findOneBy(['name' => 'Michael Crichton']);
+
+        return (string) $michaelCrichton->getId();
     }
 }

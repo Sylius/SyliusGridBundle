@@ -21,21 +21,35 @@ use Sylius\Component\Grid\Parameters;
 use Sylius\Component\Grid\Provider\GridProviderInterface;
 use Sylius\Component\Grid\Sanitizing\ParametersSanitizer;
 use Sylius\Component\Grid\Sanitizing\ParametersSanitizerInterface;
+use Sylius\Component\Grid\Symfony\Form\Registry\FormTypeRegistryInterface;
 use Sylius\Component\Grid\View\GridView;
 use Sylius\Component\Grid\View\GridViewFactoryInterface;
 use Sylius\Component\Grid\View\GridViewInterface;
 use Sylius\Component\Grid\View\VariablesAwareGridViewFactoryInterface;
+use Symfony\Component\Form\ChoiceList\View\ChoiceGroupView;
+use Symfony\Component\Form\ChoiceList\View\ChoiceView;
+use Symfony\Component\Form\Extension\Core\Type\FormType;
+use Symfony\Component\Form\FormFactoryInterface;
+use Symfony\Component\Form\FormView;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Service\Attribute\Required;
+use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
 use Symfony\UX\LiveComponent\Attribute\LiveArg;
 use Symfony\UX\LiveComponent\Attribute\LiveListener;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
+use Symfony\UX\LiveComponent\Attribute\PreReRender;
 use Symfony\UX\LiveComponent\ComponentToolsTrait;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
+use Symfony\UX\TwigComponent\Attribute\PostMount;
 use Symfony\UX\TwigComponent\Attribute\PreMount;
 
 /**
+ * The filters can be rendered in a single form (e.g. with the filter templates of the TwigGridRenderer), bound to
+ * the "criteria" prop through the names of its fields (e.g. "criteria[search][value]") with data-model="norender|*"
+ * and applied with the "applyFilters" action, or as live components (see ComponentWithFilterTrait), or both.
+ * The filters form needs the form factory and the filter form type registry, which are autowired.
+ *
  * @experimental
  */
 trait ComponentWithGridTrait
@@ -84,6 +98,13 @@ trait ComponentWithGridTrait
 
     private ?RequestStack $requestStack = null;
 
+    private ?FormFactoryInterface $filtersFormFactory = null;
+
+    private ?FormTypeRegistryInterface $filterFormTypeRegistry = null;
+
+    /** @var array<string, mixed>|null */
+    private ?array $emptyCriteria = null;
+
     private ?GridViewInterface $cachedGridView = null;
 
     private ?string $cachedGridViewKey = null;
@@ -118,6 +139,30 @@ trait ComponentWithGridTrait
         );
 
         return $data;
+    }
+
+    /**
+     * The live component JS cannot write a nested value (e.g. "criteria.search.value") if its parents do not exist.
+     * The criteria are therefore initialized with the empty values of the filters form, as ComponentWithFormTrait
+     * does with its "formValues", and the given criteria are shaped like the form fields.
+     */
+    #[PostMount(priority: -10)]
+    #[PreReRender]
+    public function initializeCriteria(): void
+    {
+        $emptyCriteria = $this->getEmptyCriteria();
+        if ([] === $emptyCriteria) {
+            return;
+        }
+
+        $criteria = $emptyCriteria;
+
+        // As for the regular grids, the default criteria of the filters apply until criteria are given
+        foreach ($this->criteria ?? $this->getDefaultCriteria() as $name => $value) {
+            $criteria[$name] = array_key_exists($name, $emptyCriteria) ? self::normalizeCriterion($value, $emptyCriteria[$name]) : $value;
+        }
+
+        $this->criteria = $criteria;
     }
 
     public function getGridView(): GridViewInterface
@@ -156,19 +201,12 @@ trait ComponentWithGridTrait
     }
 
     /**
-     * Whether a filter has a value. The empty values (e.g. an empty search) are not active criteria.
+     * Whether a filter has a value. The empty values (e.g. an empty search) and the initial values of the filters
+     * form (e.g. the "contains" type of a string filter) are not active criteria.
      */
     public function hasActiveCriteria(): bool
     {
-        $hasValue = static function (mixed $value) use (&$hasValue): bool {
-            if (is_array($value)) {
-                return [] !== array_filter($value, $hasValue);
-            }
-
-            return null !== $value && '' !== $value;
-        };
-
-        return $hasValue($this->criteria ?? []);
+        return [] !== $this->getActiveCriteria();
     }
 
     /**
@@ -180,8 +218,10 @@ trait ComponentWithGridTrait
             'page' => $this->page,
         ];
 
+        // The initial values of the filters form must not filter the grid (e.g. the "contains" type of an empty string filter).
+        // Given criteria are always passed, even when none is active, so that the default criteria do not apply again.
         if (null !== $this->criteria) {
-            $config['criteria'] = $this->criteria;
+            $config['criteria'] = $this->getActiveCriteria();
         }
 
         if (null !== $this->sorting) {
@@ -193,6 +233,15 @@ trait ComponentWithGridTrait
         }
 
         return $config;
+    }
+
+    /**
+     * Applies the criteria bound to the filters form.
+     */
+    #[LiveAction]
+    public function applyFilters(): void
+    {
+        $this->page = 1; // Cause the number of results will change
     }
 
     #[LiveAction]
@@ -307,6 +356,24 @@ trait ComponentWithGridTrait
         $this->requestStack = $requestStack;
     }
 
+    /**
+     * @internal
+     */
+    #[Required]
+    public function setFiltersFormFactory(FormFactoryInterface $filtersFormFactory): void
+    {
+        $this->filtersFormFactory = $filtersFormFactory;
+    }
+
+    /**
+     * @internal
+     */
+    #[Required]
+    public function setFilterFormTypeRegistry(FormTypeRegistryInterface $filterFormTypeRegistry): void
+    {
+        $this->filterFormTypeRegistry = $filterFormTypeRegistry;
+    }
+
     abstract protected function getGridName(): string;
 
     /**
@@ -344,5 +411,211 @@ trait ComponentWithGridTrait
     private function getMaxPerPageResolver(): MaxPerPageResolverInterface
     {
         return $this->maxPerPageResolver ??= new MaxPerPageResolver();
+    }
+
+    /**
+     * The criteria that are not empty and differ from the initial values of the filters form.
+     *
+     * @return array<string, mixed>
+     */
+    private function getActiveCriteria(): array
+    {
+        $isActive = static function (mixed $value, mixed $initialValue) use (&$isActive): bool {
+            if (is_array($value)) {
+                foreach ($value as $key => $childValue) {
+                    if ($isActive($childValue, is_array($initialValue) ? ($initialValue[$key] ?? null) : null)) {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+
+            $value = self::normalizeScalarCriterion($value);
+
+            return null !== $value && '' !== $value && $value !== self::normalizeScalarCriterion($initialValue);
+        };
+
+        $emptyCriteria = $this->getEmptyCriteria();
+
+        return array_filter(
+            $this->criteria ?? [],
+            static fn (mixed $value, int|string $name): bool => $isActive($value, $emptyCriteria[$name] ?? null),
+            \ARRAY_FILTER_USE_BOTH,
+        );
+    }
+
+    /**
+     * The values of the filters form and of the browser can have different types for the same value
+     * (e.g. a boolean is "1" or "0" in the form and can be true or false in the criteria, an entity id can be an integer).
+     */
+    private static function normalizeScalarCriterion(mixed $value): mixed
+    {
+        return match (true) {
+            true === $value => '1',
+            false === $value => '0',
+            is_int($value) || is_float($value) => (string) $value,
+            default => $value,
+        };
+    }
+
+    /**
+     * Shapes a given criterion (e.g. from the URL) like the field of the filters form, so that the field displays it
+     * and the live component JS can write into it.
+     */
+    private static function normalizeCriterion(mixed $value, mixed $emptyValue): mixed
+    {
+        // A compound field (e.g. the "type" and "value" fields of a string filter)
+        if (is_array($emptyValue) && !array_is_list($emptyValue)) {
+            if (!is_array($value)) {
+                // A scalar is the value of the field, as the StringFilter accepts it (e.g. "?criteria[search]=shirt")
+                return is_scalar($value) && array_key_exists('value', $emptyValue) ? array_replace($emptyValue, ['value' => $value]) : $emptyValue;
+            }
+
+            foreach ($value as $key => $childValue) {
+                $emptyValue[$key] = array_key_exists($key, $emptyValue) ? self::normalizeCriterion($childValue, $emptyValue[$key]) : $childValue;
+            }
+
+            return $emptyValue;
+        }
+
+        // A field with several values (e.g. a multiple select)
+        if (is_array($emptyValue)) {
+            return $value;
+        }
+
+        // A field with a single value cannot hold an array (e.g. "?criteria[search][value][]=shirt")
+        return is_array($value) ? $emptyValue : $value;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function getDefaultCriteria(): array
+    {
+        $defaultCriteria = [];
+
+        foreach ($this->getGridDefinition()->getEnabledFilters() as $filter) {
+            if (null !== $filter->getCriteria()) {
+                $defaultCriteria[$filter->getName()] = $filter->getCriteria();
+            }
+        }
+
+        return $defaultCriteria;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function getEmptyCriteria(): array
+    {
+        return $this->emptyCriteria ??= $this->createEmptyCriteria();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function createEmptyCriteria(): array
+    {
+        // Without the services to build it (e.g. a component that is not autowired), there is no filters form
+        if (null === $this->filtersFormFactory || null === $this->filterFormTypeRegistry) {
+            return [];
+        }
+
+        $filters = $this->getGridDefinition()->getEnabledFilters();
+        if ([] === $filters) {
+            return [];
+        }
+
+        // Same form as the one built by the TwigGridRenderer to render each filter
+        $form = $this->filtersFormFactory->createNamed('criteria', FormType::class, null, [
+            'allow_extra_fields' => true,
+            'csrf_protection' => false,
+            'required' => false,
+        ]);
+
+        foreach ($filters as $filter) {
+            $form->add($filter->getName(), $this->filterFormTypeRegistry->get($filter->getType(), 'default'), $filter->getFormOptions());
+        }
+
+        return $this->extractFiltersFormValues($form->createView(), true);
+    }
+
+    /**
+     * Simplified version of ComponentWithFormTrait::extractFormValues().
+     *
+     * @return array<string, mixed>
+     */
+    private function extractFiltersFormValues(FormView $formView, bool $areFilters = false): array
+    {
+        $values = [];
+
+        foreach ($formView->children as $name => $child) {
+            $name = (string) $name;
+            $isCompound = $child->vars['compound_data'] ?? $child->vars['compound'] ?? false;
+
+            if ($isCompound && !($child->vars['expanded'] ?? false)) {
+                $values[$name] = $this->extractFiltersFormValues($child);
+
+                continue;
+            }
+
+            // The value of a filter is applied as soon as it is set: it starts empty, as in the regular grids where the
+            // value displayed by the form (e.g. the first choice of a select without placeholder) is not applied until
+            // the form is submitted. Only the default criteria of the filters apply at first.
+            if ($areFilters) {
+                $values[$name] = match (true) {
+                    true === ($child->vars['multiple'] ?? false) => [],
+                    array_key_exists('checked', $child->vars) => null,
+                    default => '',
+                };
+
+                continue;
+            }
+
+            // A select without placeholder displays its first choice, but the live component JS only writes the value on change
+            if ('' === $child->vars['value'] && null !== $firstChoice = $this->getFirstChoiceOfSelectWithoutPlaceholder($child)) {
+                $values[$name] = $firstChoice;
+
+                continue;
+            }
+
+            if (array_key_exists('checked', $child->vars)) {
+                $values[$name] = $child->vars['checked'] ? $child->vars['value'] : null;
+
+                continue;
+            }
+
+            $values[$name] = $child->vars['value'];
+        }
+
+        return $values;
+    }
+
+    /**
+     * The value displayed by a select without placeholder (its first choice), null for the other fields.
+     */
+    private function getFirstChoiceOfSelectWithoutPlaceholder(FormView $formView): ?string
+    {
+        $choices = $formView->vars['choices'] ?? [];
+        $placeholder = $formView->vars['placeholder'] ?? null;
+
+        if (
+            !is_array($choices) ||
+            [] === $choices ||
+            false !== ($formView->vars['expanded'] ?? true) ||
+            false !== ($formView->vars['multiple'] ?? true) ||
+            is_string($placeholder) ||
+            $placeholder instanceof TranslatableInterface
+        ) {
+            return null;
+        }
+
+        $firstChoice = reset($choices);
+        if ($firstChoice instanceof ChoiceGroupView) {
+            $firstChoice = reset($firstChoice->choices);
+        }
+
+        return $firstChoice instanceof ChoiceView ? $firstChoice->value : null;
     }
 }
