@@ -25,10 +25,12 @@ use Sylius\Component\Grid\Twig\Component\ComponentWithGridTrait;
 use Sylius\Component\Grid\View\VariablesAwareGridViewInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\UX\LiveComponent\Test\InteractsWithLiveComponents;
 use Symfony\UX\LiveComponent\Test\TestLiveComponent;
+use Symfony\UX\TwigComponent\ComponentFactory;
 use Zenstruck\Foundry\Test\Factories;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
@@ -463,5 +465,80 @@ final class ComponentWithGridTraitTest extends KernelTestCase
 
         $this->assertInstanceOf(VariablesAwareGridViewInterface::class, $gridView);
         $this->assertSame([], $gridView->getVariables());
+    }
+
+    public function testGridVariablesDefaultToTheRouteParameters(): void
+    {
+        $bookGrid = $this->mountBookGridOnRoute(['authorId' => '7', '_locale' => 'en']);
+
+        $this->assertSame(['authorId' => '7'], $bookGrid->gridVariables);
+        $this->assertSame(['authorId' => '7'], $bookGrid->getGridView()->getVariables());
+    }
+
+    public function testGridVariablesPassedWhenMountingAreNotReplacedByTheRouteParameters(): void
+    {
+        $bookGrid = $this->mountBookGridOnRoute(['authorId' => '7'], ['gridVariables' => ['authorId' => 42]]);
+
+        $this->assertSame(['authorId' => 42], $bookGrid->gridVariables);
+    }
+
+    public function testRouteParametersAreNotInheritedWhenEmptyGridVariablesArePassedWhenMounting(): void
+    {
+        $bookGrid = $this->mountBookGridOnRoute(['authorId' => '7'], ['gridVariables' => []]);
+
+        $this->assertSame([], $bookGrid->gridVariables);
+        $this->assertSame([], $bookGrid->getGridView()->getVariables());
+    }
+
+    public function testGridViewIsBuiltOnlyOnceForTheSameParameters(): void
+    {
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $this->createLiveComponent(name: BookGridComponent::class)->component();
+        $gridView = $bookGrid->getGridView();
+
+        $this->assertSame($gridView, $bookGrid->getGridView());
+
+        $bookGrid->nextPage();
+
+        $this->assertNotSame($gridView, $bookGrid->getGridView());
+    }
+
+    public function testHasActiveCriteria(): void
+    {
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $this->createLiveComponent(name: BookGridComponent::class)->component();
+
+        $this->assertFalse($bookGrid->hasActiveCriteria());
+
+        $bookGrid->criteria = ['title' => ['value' => ''], 'author' => null];
+
+        $this->assertFalse($bookGrid->hasActiveCriteria());
+
+        $bookGrid->criteria = ['title' => ['value' => 'Jurassic'], 'author' => null];
+
+        $this->assertTrue($bookGrid->hasActiveCriteria());
+    }
+
+    /**
+     * @param array<string, mixed> $routeParameters
+     * @param array<string, mixed> $data
+     */
+    private function mountBookGridOnRoute(array $routeParameters, array $data = []): BookGridComponent
+    {
+        /** @var RequestStack $requestStack */
+        $requestStack = static::getContainer()->get('request_stack');
+        $requestStack->push(new Request(attributes: ['_route_params' => $routeParameters]));
+
+        /** @var ComponentFactory $componentFactory */
+        $componentFactory = static::getContainer()->get('ux.twig_component.component_factory');
+
+        try {
+            /** @var BookGridComponent $bookGrid */
+            $bookGrid = $componentFactory->create(BookGridComponent::class, $data)->getComponent();
+        } finally {
+            $requestStack->pop();
+        }
+
+        return $bookGrid;
     }
 }
