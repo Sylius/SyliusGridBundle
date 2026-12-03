@@ -60,6 +60,11 @@ final class SyliusGridExtension extends Extension
         $container->setParameter('sylius.grid.templates.filter', $templates['filter']);
         $container->setParameter('sylius.grids_definitions', $gridsDefinitions);
 
+        /** @var array<string, mixed> $defaultGrid */
+        $defaultGrid = $config['default_grid'];
+
+        $container->setParameter('sylius.grid.default_grid', $defaultGrid);
+
         $container->setAlias('sylius.grid.renderer', 'sylius.grid.renderer.twig');
         $container->setAlias('sylius.grid.bulk_action_renderer', 'sylius.grid.bulk_action_renderer.twig');
         $container->setAlias('sylius.grid.data_extractor', 'sylius.grid.data_extractor.property_access');
@@ -74,6 +79,7 @@ final class SyliusGridExtension extends Extension
 
         if (\class_exists(DoctrineBundle::class)) {
             $loader->load('services/integrations/doctrine/orm.php');
+            $loader->load('services/default_grid.php');
         }
 
         if (\class_exists(DoctrinePHPCRBundle::class)) {
