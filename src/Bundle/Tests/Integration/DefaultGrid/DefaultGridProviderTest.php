@@ -44,7 +44,8 @@ final class DefaultGridProviderTest extends KernelTestCase
 
         $this->assertSame(Book::class, $grid->getCode());
         $this->assertSame(['class' => Book::class], $grid->getDriverConfiguration());
-        $this->assertSame(['title', 'state', 'enabled', 'createdAt', 'updatedAt', 'publishedAt'], array_keys($grid->getFields()));
+        // "publishedAt" is mapped but has no getter
+        $this->assertSame(['title', 'state', 'enabled', 'createdAt', 'updatedAt'], array_keys($grid->getFields()));
         $this->assertSame(['search'], array_keys($grid->getFilters()));
         $this->assertSame(['main', 'item', 'bulk'], array_keys($grid->getActionGroups()));
     }

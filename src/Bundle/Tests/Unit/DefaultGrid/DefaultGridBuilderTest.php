@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Tests\Unit\DefaultGrid;
 
-use App\Entity\Book;
 use App\Enum\AdminUserStatusEnum;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -47,6 +46,15 @@ final class DefaultGridBuilderTest extends TestCase
     }
 
     #[Test]
+    public function it_skips_the_fields_that_cannot_be_read(): void
+    {
+        $configuration = $this->build();
+
+        $this->assertArrayNotHasKey('internalNote', $configuration['fields']);
+        $this->assertNotContains('internalNote', $configuration['filters']['search']['options']['fields']);
+    }
+
+    #[Test]
     public function it_renders_booleans_with_the_configured_template(): void
     {
         $configuration = $this->build(['boolean_template' => 'field/boolean.html.twig']);
@@ -75,11 +83,11 @@ final class DefaultGridBuilderTest extends TestCase
     #[Test]
     public function it_does_not_add_the_search_filter_without_string_fields(): void
     {
-        $gridBuilder = GridBuilder::create('book', Book::class);
+        $gridBuilder = GridBuilder::create('movie', Movie::class);
 
         (new DefaultGridBuilder(new InMemoryFieldGuesser([
-            Book::class => [new GuessedField('pageCount', GuessedFieldType::Integer)],
-        ])))->build($gridBuilder, Book::class);
+            Movie::class => [new GuessedField('pageCount', GuessedFieldType::Integer)],
+        ])))->build($gridBuilder, Movie::class);
 
         $this->assertArrayNotHasKey('filters', $gridBuilder->toArray());
     }
@@ -132,10 +140,10 @@ final class DefaultGridBuilderTest extends TestCase
      */
     private function build(array $options = []): array
     {
-        $gridBuilder = GridBuilder::create('book', Book::class);
+        $gridBuilder = GridBuilder::create('movie', Movie::class);
 
         $defaultGridBuilder = new DefaultGridBuilder(new InMemoryFieldGuesser([
-            Book::class => [
+            Movie::class => [
                 new GuessedField('title', GuessedFieldType::String),
                 new GuessedField('description', GuessedFieldType::Text),
                 new GuessedField('pageCount', GuessedFieldType::Integer),
@@ -145,11 +153,12 @@ final class DefaultGridBuilderTest extends TestCase
                 new GuessedField('releaseDate', GuessedFieldType::Date),
                 new GuessedField('opening_time', GuessedFieldType::Time),
                 new GuessedField('status', GuessedFieldType::Enum, AdminUserStatusEnum::class),
+                new GuessedField('internalNote', GuessedFieldType::String),
             ],
         ]));
 
         /** @phpstan-ignore argument.type */
-        $defaultGridBuilder->build($gridBuilder, Book::class, $options);
+        $defaultGridBuilder->build($gridBuilder, Movie::class, $options);
 
         return $gridBuilder->toArray();
     }

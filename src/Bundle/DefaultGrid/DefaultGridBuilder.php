@@ -28,6 +28,8 @@ use Sylius\Bundle\GridBundle\FieldGuesser\GuessedFieldType;
 use Sylius\Component\Grid\Builder\Field\FieldInterface;
 use Sylius\Component\Grid\Builder\GridBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\PropertyInfo\Extractor\ReflectionExtractor;
+use Symfony\Component\PropertyInfo\PropertyAccessExtractorInterface;
 
 /**
  * @experimental
@@ -56,8 +58,10 @@ final class DefaultGridBuilder implements DefaultGridBuilderInterface
 
     private OptionsResolver $optionsResolver;
 
-    public function __construct(private readonly FieldGuesserInterface $fieldGuesser)
-    {
+    public function __construct(
+        private readonly FieldGuesserInterface $fieldGuesser,
+        private readonly PropertyAccessExtractorInterface $propertyAccessExtractor = new ReflectionExtractor(),
+    ) {
         $this->optionsResolver = new OptionsResolver();
         $this->optionsResolver
             ->setDefault('actions', [self::ACTION_CREATE, self::ACTION_UPDATE, self::ACTION_DELETE, self::ACTION_BULK_DELETE])
@@ -88,6 +92,11 @@ final class DefaultGridBuilder implements DefaultGridBuilderInterface
         $searchableFields = [];
 
         foreach ($this->fieldGuesser->guess($resourceClass) as $guessedField) {
+            // The grid reads the values with the property accessor: skip the fields without getter
+            if (true !== $this->propertyAccessExtractor->isReadable($resourceClass, $guessedField->name)) {
+                continue;
+            }
+
             $gridBuilder->addField(
                 $this->createField($guessedField, $options['boolean_template'])
                     ->setLabel(self::humanize($guessedField->name))

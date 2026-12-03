@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace Sylius\Bundle\GridBundle\Tests\Unit\DefaultGrid;
 
 use App\Entity\Author;
-use App\Entity\Book;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\DefaultGrid\DefaultGridActionsResolverInterface;
@@ -36,11 +35,11 @@ final class DefaultGridProviderTest extends TestCase
     #[Test]
     public function it_provides_a_default_grid_for_a_supported_class(): void
     {
-        $grid = $this->createProvider()->get(Book::class);
+        $grid = $this->createProvider()->get(Movie::class);
 
-        $this->assertSame(Book::class, $grid->getCode());
+        $this->assertSame(Movie::class, $grid->getCode());
         $this->assertSame('doctrine/orm', $grid->getDriver());
-        $this->assertSame(['class' => Book::class], $grid->getDriverConfiguration());
+        $this->assertSame(['class' => Movie::class], $grid->getDriverConfiguration());
         $this->assertSame(['title', 'publishedAt'], array_keys($grid->getFields()));
         $this->assertSame(['search'], array_keys($grid->getFilters()));
         $this->assertSame(['update', 'delete'], array_keys($grid->getActionGroup('item')->getActions()));
@@ -52,11 +51,11 @@ final class DefaultGridProviderTest extends TestCase
     {
         $converter = new ArrayToDefinitionConverter(new EventDispatcher());
         $chainProvider = new ChainProvider([
-            new ArrayGridProvider($converter, [Book::class => ['driver' => ['name' => 'doctrine/orm', 'options' => ['class' => Book::class]], 'fields' => ['title' => ['type' => 'string']]]]),
+            new ArrayGridProvider($converter, [Movie::class => ['driver' => ['name' => 'doctrine/orm', 'options' => ['class' => Movie::class]], 'fields' => ['title' => ['type' => 'string']]]]),
             $this->createProvider(),
         ]);
 
-        $grid = $chainProvider->get(Book::class);
+        $grid = $chainProvider->get(Movie::class);
 
         $this->assertSame(['title'], array_keys($grid->getFields()));
         $this->assertSame([], $grid->getFilters());
@@ -81,7 +80,7 @@ final class DefaultGridProviderTest extends TestCase
     #[Test]
     public function it_uses_the_default_options(): void
     {
-        $grid = $this->createProvider(defaultOptions: ['actions' => ['show'], 'limits' => [5], 'search_filter' => false])->get(Book::class);
+        $grid = $this->createProvider(defaultOptions: ['actions' => ['show'], 'limits' => [5], 'search_filter' => false])->get(Movie::class);
 
         $this->assertSame(['item'], array_keys($grid->getActionGroups()));
         $this->assertSame(['show'], array_keys($grid->getActionGroup('item')->getActions()));
@@ -99,7 +98,7 @@ final class DefaultGridProviderTest extends TestCase
             }
         };
 
-        $grid = $this->createProvider(defaultOptions: ['actions' => ['create']], actionsResolver: $actionsResolver)->get(Book::class);
+        $grid = $this->createProvider(defaultOptions: ['actions' => ['create']], actionsResolver: $actionsResolver)->get(Movie::class);
 
         $this->assertSame(['item'], array_keys($grid->getActionGroups()));
         $this->assertSame(['show', 'update'], array_keys($grid->getActionGroup('item')->getActions()));
@@ -115,7 +114,7 @@ final class DefaultGridProviderTest extends TestCase
             }
         };
 
-        $grid = $this->createProvider(defaultOptions: ['actions' => ['create']], actionsResolver: $actionsResolver)->get(Book::class);
+        $grid = $this->createProvider(defaultOptions: ['actions' => ['create']], actionsResolver: $actionsResolver)->get(Movie::class);
 
         $this->assertSame(['main'], array_keys($grid->getActionGroups()));
     }
@@ -124,7 +123,7 @@ final class DefaultGridProviderTest extends TestCase
     public function it_applies_the_mutators_registered_for_the_class(): void
     {
         $mutatorCollection = new GridMutatorCollection();
-        $mutatorCollection->add(Book::class, new class() implements GridMutatorInterface {
+        $mutatorCollection->add(Movie::class, new class() implements GridMutatorInterface {
             public function __invoke(GridBuilderInterface $gridBuilder): void
             {
                 $gridBuilder
@@ -135,7 +134,7 @@ final class DefaultGridProviderTest extends TestCase
             }
         });
 
-        $grid = $this->createProvider(mutatorCollection: $mutatorCollection)->get(Book::class);
+        $grid = $this->createProvider(mutatorCollection: $mutatorCollection)->get(Movie::class);
 
         $this->assertSame(['publishedAt'], array_keys($grid->getFields()));
         $this->assertSame(['publishedAt' => 'desc'], $grid->getSorting());
@@ -151,7 +150,7 @@ final class DefaultGridProviderTest extends TestCase
         GridMutatorCollection $mutatorCollection = new GridMutatorCollection(),
     ): DefaultGridProvider {
         $fieldGuesser = new InMemoryFieldGuesser([
-            Book::class => [
+            Movie::class => [
                 new GuessedField('title', GuessedFieldType::String),
                 new GuessedField('publishedAt', GuessedFieldType::DateTime),
             ],
