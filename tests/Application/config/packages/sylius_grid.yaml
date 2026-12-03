@@ -6,3 +6,6 @@ sylius_grid:
             string: 'grid/filter/string.html.twig'
             nationality: 'grid/filter/entity.html.twig'
             enum: 'grid/filter/enum.html.twig'
+        action:
+            update: 'grid/action/update.html.twig'
+            delete: 'grid/action/delete.html.twig'
