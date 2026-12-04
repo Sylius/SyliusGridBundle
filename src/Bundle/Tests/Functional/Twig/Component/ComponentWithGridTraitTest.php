@@ -16,6 +16,7 @@ namespace Sylius\Bundle\GridBundle\Tests\Functional\Twig\Component;
 use App\Entity\Author;
 use App\Factory\AuthorFactory;
 use App\Story\AppStory;
+use App\Twig\AmericanBookGridComponent;
 use App\Twig\BookGridComponent;
 use App\Twig\BookGridWithDefaultFiltersComponent;
 use App\Twig\FilterComponent;
@@ -765,6 +766,16 @@ final class ComponentWithGridTraitTest extends KernelTestCase
 
         $this->assertInstanceOf(VariablesAwareGridViewInterface::class, $gridView);
         $this->assertSame([], $gridView->getVariables());
+    }
+
+    public function testExpressionsOfTheDriverConfigurationAreEvaluatedWithoutGridVariables(): void
+    {
+        $component = $this->createLiveComponent(name: AmericanBookGridComponent::class);
+
+        $html = $component->render()->toString();
+
+        $this->assertStringContainsString('JURASSIC PARK', $html);
+        $this->assertStringNotContainsString(self::FIRST_PAGE_BOOK_TITLE, $html);
     }
 
     public function testGridVariablesDefaultToTheRouteParameters(): void

@@ -382,7 +382,7 @@ trait ComponentWithGridTrait
      */
     protected function createGridView(Grid $gridDefinition, Parameters $parameters): GridViewInterface
     {
-        if ([] !== $this->gridVariables && $this->gridViewFactory instanceof VariablesAwareGridViewFactoryInterface) {
+        if ($this->gridViewFactory instanceof VariablesAwareGridViewFactoryInterface) {
             return $this->gridViewFactory->createWithVariables($gridDefinition, $parameters, $this->gridVariables);
         }
 
