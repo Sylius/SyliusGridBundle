@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Grid\Twig\Component;
 
 use Pagerfanta\PagerfantaInterface;
+use Sylius\Component\Grid\Definition\Filter;
 use Sylius\Component\Grid\Definition\Grid;
 use Sylius\Component\Grid\Pagination\MaxPerPageResolver;
 use Sylius\Component\Grid\Pagination\MaxPerPageResolverInterface;
@@ -77,6 +78,16 @@ trait ComponentWithGridTrait
     public ?int $limit = null;
 
     /**
+     * The criteria determined by the page (e.g. the author on an author page), which the user cannot change.
+     * They always apply, replacing the criteria and the default criteria of their filters, which are not rendered.
+     * They are neither part of the "criteria" prop nor of the URL, so they are kept when the filters are reset.
+     *
+     * @var array<string, mixed>
+     */
+    #[LiveProp]
+    public array $fixedCriteria = [];
+
+    /**
      * The variables of the page, as the request they come from is not available anymore during the live re-renders.
      * They default to the route parameters of the page the component is mounted on (see captureGridVariables()),
      * and can be passed when mounting the component instead. They resolve the "$name" values and are available as
@@ -111,7 +122,10 @@ trait ComponentWithGridTrait
 
     public function getFilters(): array
     {
-        return $this->getGridDefinition()->getEnabledFilters();
+        return array_filter(
+            $this->getGridDefinition()->getEnabledFilters(),
+            fn (Filter $filter): bool => !$this->isFixedFilter($filter->getName()),
+        );
     }
 
     /**
@@ -159,6 +173,10 @@ trait ComponentWithGridTrait
 
         // As for the regular grids, the default criteria of the filters apply until criteria are given
         foreach ($this->criteria ?? $this->getDefaultCriteria() as $name => $value) {
+            if ($this->isFixedFilter((string) $name)) {
+                continue;
+            }
+
             $criteria[$name] = array_key_exists($name, $emptyCriteria) ? self::normalizeCriterion($value, $emptyCriteria[$name]) : $value;
         }
 
@@ -221,7 +239,10 @@ trait ComponentWithGridTrait
         // The initial values of the filters form must not filter the grid (e.g. the "contains" type of an empty string filter).
         // Given criteria are always passed, even when none is active, so that the default criteria do not apply again.
         if (null !== $this->criteria) {
-            $config['criteria'] = $this->getActiveCriteria();
+            $config['criteria'] = array_replace($this->getActiveCriteria(), $this->fixedCriteria);
+        } elseif ([] !== $this->fixedCriteria) {
+            // The grid applies the default criteria only when no criteria are given: they are passed with the fixed criteria
+            $config['criteria'] = array_replace($this->getDefaultCriteria(), $this->fixedCriteria);
         }
 
         if (null !== $this->sorting) {
@@ -440,7 +461,7 @@ trait ComponentWithGridTrait
 
         return array_filter(
             $this->criteria ?? [],
-            static fn (mixed $value, int|string $name): bool => $isActive($value, $emptyCriteria[$name] ?? null),
+            fn (mixed $value, int|string $name): bool => !$this->isFixedFilter((string) $name) && $isActive($value, $emptyCriteria[$name] ?? null),
             \ARRAY_FILTER_USE_BOTH,
         );
     }
@@ -488,6 +509,11 @@ trait ComponentWithGridTrait
         return is_array($value) ? $emptyValue : $value;
     }
 
+    private function isFixedFilter(string $name): bool
+    {
+        return array_key_exists($name, $this->fixedCriteria);
+    }
+
     /**
      * @return array<string, mixed>
      */
@@ -522,7 +548,8 @@ trait ComponentWithGridTrait
             return [];
         }
 
-        $filters = $this->getGridDefinition()->getEnabledFilters();
+        // The fixed filters are not rendered, so they are not part of the filters form
+        $filters = $this->getFilters();
         if ([] === $filters) {
             return [];
         }
