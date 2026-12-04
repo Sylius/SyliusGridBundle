@@ -17,3 +17,5 @@ services:
 
     App\Grid\Mutator\:
         resource: '../src/Grid/Mutator'
+
+    App\Grid\BookWithFilterComponentsGrid: ~

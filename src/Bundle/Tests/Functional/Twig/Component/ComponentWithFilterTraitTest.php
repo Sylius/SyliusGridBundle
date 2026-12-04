@@ -17,7 +17,6 @@ use App\Entity\Author;
 use App\Factory\AuthorFactory;
 use App\Twig\FilterComponent;
 use PHPUnit\Framework\Attributes\CoversClass;
-use Sylius\Component\Grid\Definition\Filter;
 use Sylius\Component\Grid\Twig\Component\ComponentWithFilterTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -33,6 +32,8 @@ final class ComponentWithFilterTraitTest extends KernelTestCase
     use InteractsWithLiveComponents;
     use Factories;
     use ResetDatabase;
+
+    private const GRID_NAME = 'app_book_with_filter_components';
 
     protected function setUp(): void
     {
@@ -50,13 +51,11 @@ final class ComponentWithFilterTraitTest extends KernelTestCase
 
     public function testRender(): void
     {
-        $filter = Filter::fromNameAndType('author', 'entity');
-        $filter->setFormOptions(['class' => Author::class]);
-
         $component = $this->createLiveComponent(
             name: FilterComponent::class,
             data: [
-                'filter' => $filter,
+                'gridName' => self::GRID_NAME,
+                'filterName' => 'author',
             ],
         );
 
@@ -65,15 +64,35 @@ final class ComponentWithFilterTraitTest extends KernelTestCase
             HTML, $component->render()->toString());
     }
 
-    public function testEmitFilterChangedEvent(): void
+    public function testResolveTheFilterWhoseFormOptionsCannotBeSerialized(): void
     {
-        $filter = Filter::fromNameAndType('author', 'entity');
-        $filter->setFormOptions(['class' => Author::class]);
+        // The "query_builder" form option of the author filter is a closure, which sorts the authors by name
+        AuthorFactory::new()->withName('Second by name')->create();
+        AuthorFactory::new()->withName('First by name')->create();
 
         $component = $this->createLiveComponent(
             name: FilterComponent::class,
             data: [
-                'filter' => $filter,
+                'gridName' => self::GRID_NAME,
+                'filterName' => 'author',
+            ],
+        );
+
+        $this->assertAuthorsAreSortedByName($component->render()->toString());
+
+        // The component is dehydrated, then hydrated again with the filter definition resolved from the grid provider
+        $component->call('onChange');
+
+        $this->assertAuthorsAreSortedByName($component->render()->toString());
+    }
+
+    public function testEmitFilterChangedEvent(): void
+    {
+        $component = $this->createLiveComponent(
+            name: FilterComponent::class,
+            data: [
+                'gridName' => self::GRID_NAME,
+                'filterName' => 'author',
             ],
         );
 
@@ -86,13 +105,11 @@ final class ComponentWithFilterTraitTest extends KernelTestCase
     {
         $author = AuthorFactory::new()->withName('Arthur Conan Doyle')->create();
 
-        $filter = Filter::fromNameAndType('author', 'entity');
-        $filter->setFormOptions(['class' => Author::class]);
-
         $component = $this->createLiveComponent(
             name: FilterComponent::class,
             data: [
-                'filter' => $filter,
+                'gridName' => self::GRID_NAME,
+                'filterName' => 'author',
                 'criteria' => ['author' => (string) $author->getId()],
             ],
         );
@@ -113,7 +130,8 @@ final class ComponentWithFilterTraitTest extends KernelTestCase
         $component = $this->createLiveComponent(
             name: FilterComponent::class,
             data: [
-                'filter' => Filter::fromNameAndType('state', 'select'),
+                'gridName' => self::GRID_NAME,
+                'filterName' => 'state',
                 'criteria' => ['state' => 'published'],
             ],
         );
@@ -130,7 +148,8 @@ final class ComponentWithFilterTraitTest extends KernelTestCase
         $component = $this->createLiveComponent(
             name: FilterComponent::class,
             data: [
-                'filter' => Filter::fromNameAndType('state', 'select'),
+                'gridName' => self::GRID_NAME,
+                'filterName' => 'state',
                 'criteria' => ['state' => 'published'],
             ],
         );
@@ -148,17 +167,23 @@ final class ComponentWithFilterTraitTest extends KernelTestCase
         $component = $this->createLiveComponent(
             name: FilterComponent::class,
             data: [
-                'filter' => Filter::fromNameAndType('state', 'select'),
+                'gridName' => self::GRID_NAME,
+                'filterName' => 'state',
                 'criteria' => ['state' => 'published'],
             ],
         );
 
-        $component->emit('criteriaChanged', ['criteria' => ['state' => 'draft']]);
+        $component->emit('criteriaChanged', ['criteria' => ['state' => 'unpublished']]);
         $component->call('onChange');
 
         $this->assertComponentEmitEvent($component, 'filterChanged')
-            ->withData(['newCriteria' => ['state' => 'draft']])
+            ->withData(['newCriteria' => ['state' => 'unpublished']])
         ;
+    }
+
+    private function assertAuthorsAreSortedByName(string $html): void
+    {
+        $this->assertMatchesRegularExpression('#<option value="">All</option><option value="\d+">First by name</option><option value="\d+">Second by name</option>#', $html);
     }
 
     private function assertFormDataIsAuthor(object $component, mixed $authorId): void

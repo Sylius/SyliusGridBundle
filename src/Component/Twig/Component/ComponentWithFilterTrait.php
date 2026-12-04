@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Grid\Twig\Component;
 
 use Sylius\Component\Grid\Definition\Filter;
+use Sylius\Component\Grid\Provider\GridProviderInterface;
 use Sylius\Component\Grid\Symfony\Form\Registry\FormTypeRegistryInterface;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\FormFactoryInterface;
@@ -23,8 +24,10 @@ use Symfony\UX\LiveComponent\Attribute\LiveAction;
 use Symfony\UX\LiveComponent\Attribute\LiveArg;
 use Symfony\UX\LiveComponent\Attribute\LiveListener;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
+use Symfony\UX\LiveComponent\Attribute\PostHydrate;
 use Symfony\UX\LiveComponent\ComponentToolsTrait;
 use Symfony\UX\LiveComponent\ComponentWithFormTrait;
+use Symfony\UX\TwigComponent\Attribute\PostMount;
 
 /**
  * @experimental
@@ -35,9 +38,19 @@ trait ComponentWithFilterTrait
     use ComponentWithFormTrait;
 
     /**
-     * Not writable: the filter definition (type, form options...) must never be altered from the browser.
+     * The code of the grid the filter belongs to. With the filter name, it identifies the filter definition, which is
+     * resolved on the server side (see resolveFilter()): its form options (e.g. the "query_builder" closure of an
+     * entity filter) may not be serializable, and must never be altered from the browser.
      */
-    #[LiveProp(hydrateWith: 'hydrateFilter', dehydrateWith: 'dehydrateFilter')]
+    #[LiveProp]
+    public string $gridName;
+
+    #[LiveProp]
+    public string $filterName;
+
+    /**
+     * Resolved from the grid name and the filter name, when the component is mounted and on each live request.
+     */
     public Filter $filter;
 
     /**
@@ -48,25 +61,31 @@ trait ComponentWithFilterTrait
     #[LiveProp]
     public ?array $criteria = null;
 
+    private GridProviderInterface $gridProvider;
+
     private FormFactoryInterface $formFactory;
 
     private FormTypeRegistryInterface $filterFormTypeRegistry;
 
     /**
-     * @return array<string, mixed>
+     * Higher priority than the PostMount hooks which use the filter (e.g. ComponentWithFormTrait::initializeForm()).
+     *
+     * @internal
      */
-    public function dehydrateFilter(Filter $filter): array
+    #[PostMount(priority: 100)]
+    #[PostHydrate]
+    public function initializeFilter(): void
     {
-        return $filter->toArray();
+        $this->filter = $this->resolveFilter();
     }
 
     /**
-     * @param array<string, mixed> $filterData
+     * @internal
      */
-    public function hydrateFilter(array $filterData): Filter
+    #[Required]
+    public function setGridProvider(GridProviderInterface $gridProvider): void
     {
-        /** @phpstan-ignore argument.type */
-        return Filter::fromArray($filterData);
+        $this->gridProvider = $gridProvider;
     }
 
     /**
@@ -146,6 +165,14 @@ trait ComponentWithFilterTrait
         $form->setData($clone->getData());
 
         return $form->get($this->filter->getName());
+    }
+
+    /**
+     * Can be overridden to resolve the filter differently (e.g. from a grid definition customized by the component).
+     */
+    protected function resolveFilter(): Filter
+    {
+        return $this->gridProvider->get($this->gridName)->getFilter($this->filterName);
     }
 
     /**
