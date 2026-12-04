@@ -42,7 +42,10 @@ final class MaxPerPageResolverTest extends TestCase
         yield 'a limit lower than the greatest grid limit is kept' => [5, [10, 25, 50], null, 5];
         yield 'a limit equal to a grid limit is kept' => [25, [10, 25, 50], null, 25];
         yield 'a limit greater than the greatest grid limit is clamped' => [1000, [10, 50, 25], null, 50];
-        yield 'a limit without grid limits is kept' => [1000, [], 30, 1000];
+        yield 'a limit lower than the fallback limit without grid limits is kept' => [20, [], 30, 20];
+        yield 'a limit greater than the fallback limit without grid limits is clamped' => [1000, [], 30, 30];
+        yield 'a limit greater than the default limit without grid limits and fallback limit is clamped' => [1000, [], null, 10];
+        yield 'a limit greater than the default limit with only non positive grid limits is clamped' => [1000, [0, -1], null, 10];
         yield 'a zero limit is ignored' => [0, [10, 25], null, 10];
         yield 'a negative limit is ignored' => [-5, [], 30, 30];
         yield 'non positive grid limits are ignored' => [null, [0, -1, 20], null, 20];
@@ -51,5 +54,10 @@ final class MaxPerPageResolverTest extends TestCase
     public function testUsesTheConfiguredDefaultLimit(): void
     {
         $this->assertSame(42, (new MaxPerPageResolver(42))->resolve(null));
+    }
+
+    public function testClampsTheLimitToTheConfiguredDefaultLimitWithoutGridLimits(): void
+    {
+        $this->assertSame(42, (new MaxPerPageResolver(42))->resolve(1000));
     }
 }

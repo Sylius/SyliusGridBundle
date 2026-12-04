@@ -29,11 +29,9 @@ final class MaxPerPageResolver implements MaxPerPageResolverInterface
             return $gridLimits[0] ?? $fallbackLimit ?? $this->defaultMaxPerPage;
         }
 
-        if ([] !== $gridLimits) {
-            // Cannot retrieve more items than configured in the grid
-            return min($requestedLimit, max($gridLimits));
-        }
+        // Cannot retrieve more items than configured in the grid, or than the default limit when the grid has no limits
+        $maxLimit = [] !== $gridLimits ? max($gridLimits) : ($fallbackLimit ?? $this->defaultMaxPerPage);
 
-        return $requestedLimit;
+        return min($requestedLimit, $maxLimit);
     }
 }
