@@ -45,4 +45,14 @@ final class BookRepository extends ServiceEntityRepository
             ->setParameter(':nationality', 'English')
         ;
     }
+
+    public function createBooksByNationalityQueryBuilder(string $nationality): QueryBuilder
+    {
+        return $this->createQueryBuilder('b')
+            ->innerJoin('b.author', 'author')
+            ->innerJoin('author.nationality', 'na')
+            ->andWhere('na.name = :nationality')
+            ->setParameter('nationality', $nationality)
+        ;
+    }
 }
