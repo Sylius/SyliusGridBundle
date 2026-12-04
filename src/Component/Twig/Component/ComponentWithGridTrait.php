@@ -301,7 +301,11 @@ trait ComponentWithGridTrait
         $this->page = null;
         $this->criteria = null;
 
-        $this->emit('filtersReset');
+        // As for the regular grids, the default criteria of the filters apply again: the filter components are
+        // given the resulting criteria, so that they display the value of their default criterion, if any.
+        $this->initializeCriteria();
+
+        $this->emit('filtersReset', ['criteria' => $this->criteria ?? $this->getDefaultCriteria()]);
     }
 
     #[LiveAction]

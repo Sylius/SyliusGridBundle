@@ -119,11 +119,21 @@ trait ComponentWithFilterTrait
         ]);
     }
 
+    /**
+     * Synchronizes the filter value with the criteria of the grid once reset, which contain the default criteria of the
+     * filters (e.g. a filter with a default criterion displays it, as the grid is still filtered by it).
+     *
+     * @param array<string, mixed>|null $criteria
+     */
     #[LiveListener('filtersReset')]
-    public function onFiltersReset(): void
+    public function onFiltersReset(#[LiveArg] ?array $criteria = null): void
     {
-        $this->criteria = null;
+        $this->criteria = $criteria;
         $this->reset();
+
+        if (null !== $this->getFilterCriteria()) {
+            $this->initializeFilterValue();
+        }
     }
 
     /**

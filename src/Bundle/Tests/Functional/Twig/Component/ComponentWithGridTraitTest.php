@@ -713,6 +713,39 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         $this->assertNull($authorFilter->value);
     }
 
+    public function testResetFiltersSynchronizesTheFilterComponentsWithTheDefaultCriteria(): void
+    {
+        $this->emulateSession();
+
+        $grid = $this->createLiveComponent(
+            name: BookGridWithDefaultFiltersComponent::class,
+            data: ['criteria' => ['title' => ['value' => 'Lost World']]],
+        );
+        $titleFilterComponent = $this->createLiveComponent(
+            name: FilterComponent::class,
+            data: ['gridName' => 'app_book', 'filterName' => 'title', 'criteria' => ['title' => ['value' => 'Lost World']]],
+        );
+
+        $grid->call('resetFilters');
+
+        /** @var BookGridWithDefaultFiltersComponent $bookGrid */
+        $bookGrid = $grid->component();
+
+        // The default criterion of the title filter applies again
+        $this->assertSame(['type' => 'contains', 'value' => 'Jurassic'], $bookGrid->criteria['title']);
+        $this->assertComponentEmitEvent($grid, 'filtersReset')
+            ->withData(['criteria' => $bookGrid->criteria])
+        ;
+
+        $titleFilterComponent->emit('filtersReset', ['criteria' => $bookGrid->criteria]);
+
+        /** @var FilterComponent $titleFilter */
+        $titleFilter = $titleFilterComponent->component();
+
+        // The title filter displays the default criterion the grid is filtered by
+        $this->assertSame(['type' => 'contains', 'value' => 'Jurassic'], $titleFilter->value);
+    }
+
     public function testAllFiltersAreRenderedWithoutFixedCriteria(): void
     {
         $component = $this->createLiveComponent(name: BookGridComponent::class);
