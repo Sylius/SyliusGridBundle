@@ -21,7 +21,6 @@ use App\Twig\BookGridComponent;
 use App\Twig\BookGridWithDefaultFiltersComponent;
 use App\Twig\FilterComponent;
 use PHPUnit\Framework\Attributes\CoversClass;
-use Sylius\Component\Grid\Definition\Filter;
 use Sylius\Component\Grid\Twig\Component\ComponentWithGridTrait;
 use Sylius\Component\Grid\View\VariablesAwareGridViewInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -360,20 +359,14 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         $michaelCrichton = AuthorFactory::repository()->findOneBy(['name' => 'Michael Crichton']);
         $michaelCrichtonId = (string) $michaelCrichton->getId();
 
-        $authorFilter = Filter::fromNameAndType('author', 'entity');
-        $authorFilter->setFormOptions(['class' => Author::class]);
-
-        $stateFilter = Filter::fromNameAndType('state', 'select');
-        $stateFilter->setFormOptions(['choices' => ['published' => 'published', 'unpublished' => 'unpublished']]);
-
         $grid = $this->createLiveComponent(name: BookGridComponent::class);
         $authorFilterComponent = $this->createLiveComponent(
             name: FilterComponent::class,
-            data: ['filter' => $authorFilter],
+            data: $this->getFilterComponentData('author'),
         );
         $stateFilterComponent = $this->createLiveComponent(
             name: FilterComponent::class,
-            data: ['filter' => $stateFilter],
+            data: $this->getFilterComponentData('state'),
         );
 
         // The author filter is changed: the grid applies it without echoing it back to the filters
@@ -638,7 +631,7 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         );
         $authorFilterComponent = $this->createLiveComponent(
             name: FilterComponent::class,
-            data: ['filter' => $this->createAuthorFilter()],
+            data: $this->getFilterComponentData('author'),
         );
 
         $authorFilterComponent->set('value', $michaelCrichtonId);
@@ -678,7 +671,7 @@ final class ComponentWithGridTraitTest extends KernelTestCase
 
         $authorFilterComponent = $this->createLiveComponent(
             name: FilterComponent::class,
-            data: ['filter' => $this->createAuthorFilter(), 'criteria' => $bookGrid->criteria],
+            data: [...$this->getFilterComponentData('author'), 'criteria' => $bookGrid->criteria],
         );
 
         /** @var FilterComponent $authorFilter */
@@ -699,7 +692,7 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         );
         $authorFilterComponent = $this->createLiveComponent(
             name: FilterComponent::class,
-            data: ['filter' => $this->createAuthorFilter(), 'criteria' => ['author' => $michaelCrichtonId]],
+            data: [...$this->getFilterComponentData('author'), 'criteria' => ['author' => $michaelCrichtonId]],
         );
 
         $grid->call('resetFilters');
@@ -1092,12 +1085,17 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         return $this->mountBookGridOnRequest(new Request(attributes: ['_route_params' => $routeParameters]), $data);
     }
 
-    private function createAuthorFilter(): Filter
+    /**
+     * The filter components resolve their definition from a grid with single value author and state filters.
+     *
+     * @return array{gridName: string, filterName: string}
+     */
+    private function getFilterComponentData(string $filterName): array
     {
-        $authorFilter = Filter::fromNameAndType('author', 'entity');
-        $authorFilter->setFormOptions(['class' => Author::class]);
-
-        return $authorFilter;
+        return [
+            'gridName' => 'app_book_with_filter_components',
+            'filterName' => $filterName,
+        ];
     }
 
     private function getJohnWatsonId(): string
