@@ -867,6 +867,112 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         $this->assertStringNotContainsString('JURASSIC PARK', $html);
     }
 
+    public function testUrlParametersAreNamedAfterTheProps(): void
+    {
+        $component = $this->createLiveComponent(name: BookGridComponent::class);
+
+        $this->assertSame(
+            ['page' => ['name' => 'page'], 'criteria' => ['name' => 'criteria'], 'sorting' => ['name' => 'sorting'], 'limit' => ['name' => 'limit']],
+            $this->getQueryMapping($component),
+        );
+    }
+
+    public function testUrlParametersArePrefixed(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['urlPrefix' => 'related'],
+        );
+
+        $this->assertSame(
+            ['page' => ['name' => 'related_page'], 'criteria' => ['name' => 'related_criteria'], 'sorting' => ['name' => 'related_sorting'], 'limit' => ['name' => 'related_limit']],
+            $this->getQueryMapping($component),
+        );
+    }
+
+    public function testGridsOfTheSamePageReadTheirOwnUrlParameters(): void
+    {
+        $query = [
+            'criteria' => ['title' => ['value' => 'Scarlet']],
+            'page' => '2',
+            'related_criteria' => ['title' => ['value' => 'Jurassic']],
+            'related_sorting' => ['title' => 'desc'],
+        ];
+
+        $bookGrid = $this->mountBookGridOnRequest(new Request($query));
+        $relatedBookGrid = $this->mountBookGridOnRequest(new Request($query), ['urlPrefix' => 'related']);
+
+        $this->assertSame('Scarlet', $bookGrid->criteria['title']['value']);
+        $this->assertSame(2, $bookGrid->page);
+        $this->assertNull($bookGrid->sorting);
+
+        $this->assertSame('Jurassic', $relatedBookGrid->criteria['title']['value']);
+        $this->assertNull($relatedBookGrid->page);
+        $this->assertSame(['title' => 'desc'], $relatedBookGrid->sorting);
+    }
+
+    public function testGridNotSyncedWithTheUrl(): void
+    {
+        $bookGrid = $this->mountBookGridOnRequest(
+            new Request(['criteria' => ['title' => ['value' => 'Scarlet']], 'page' => '2', 'limit' => '25']),
+            ['syncWithUrl' => false, 'criteria' => ['title' => ['value' => 'Jurassic']]],
+        );
+
+        // The URL is not read, the criteria given when mounting still apply
+        $this->assertSame('Jurassic', $bookGrid->criteria['title']['value']);
+        $this->assertNull($bookGrid->page);
+        $this->assertNull($bookGrid->limit);
+
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['syncWithUrl' => false, 'urlPrefix' => 'related'],
+        );
+
+        // Nor written
+        $this->assertSame([], $this->getQueryMapping($component));
+
+        // The grid is still reactive
+        $component->call('changeCriteria', ['criteria' => ['title' => ['value' => 'Jurassic']]]);
+        $component->call('changeSorting', ['sorting' => ['title' => 'desc']]);
+
+        $html = $component->render()->toString();
+        $this->assertStringContainsString('JURASSIC PARK', $html);
+        $this->assertStringNotContainsString(self::FIRST_PAGE_BOOK_TITLE, $html);
+    }
+
+    /**
+     * @return array<string, array{name: string}>
+     */
+    private function getQueryMapping(TestLiveComponent $component): array
+    {
+        $crawler = $component->render()->crawler()->filter('[data-controller="live"]');
+        $queryMapping = $crawler->attr('data-live-query-mapping-value');
+
+        return null === $queryMapping ? [] : json_decode($queryMapping, true, flags: \JSON_THROW_ON_ERROR);
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function mountBookGridOnRequest(Request $request, array $data = []): BookGridComponent
+    {
+        /** @var RequestStack $requestStack */
+        $requestStack = static::getContainer()->get('request_stack');
+        $requestStack->push($request);
+
+        /** @var ComponentFactory $componentFactory */
+        $componentFactory = static::getContainer()->get('ux.twig_component.component_factory');
+
+        try {
+            /** @var BookGridComponent $bookGrid */
+            $bookGrid = $componentFactory->create(BookGridComponent::class, $data)->getComponent();
+        } finally {
+            $requestStack->pop();
+        }
+
+        return $bookGrid;
+    }
+
     private function emulateSession(): void
     {
         $session = new Session(new MockArraySessionStorage());
@@ -983,21 +1089,7 @@ final class ComponentWithGridTraitTest extends KernelTestCase
      */
     private function mountBookGridOnRoute(array $routeParameters, array $data = []): BookGridComponent
     {
-        /** @var RequestStack $requestStack */
-        $requestStack = static::getContainer()->get('request_stack');
-        $requestStack->push(new Request(attributes: ['_route_params' => $routeParameters]));
-
-        /** @var ComponentFactory $componentFactory */
-        $componentFactory = static::getContainer()->get('ux.twig_component.component_factory');
-
-        try {
-            /** @var BookGridComponent $bookGrid */
-            $bookGrid = $componentFactory->create(BookGridComponent::class, $data)->getComponent();
-        } finally {
-            $requestStack->pop();
-        }
-
-        return $bookGrid;
+        return $this->mountBookGridOnRequest(new Request(attributes: ['_route_params' => $routeParameters]), $data);
     }
 
     private function createAuthorFilter(): Filter
