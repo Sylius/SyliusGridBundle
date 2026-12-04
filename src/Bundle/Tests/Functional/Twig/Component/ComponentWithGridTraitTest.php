@@ -719,6 +719,153 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         $this->assertNull($authorFilter->value);
     }
 
+    public function testAllFiltersAreRenderedWithoutFixedCriteria(): void
+    {
+        $component = $this->createLiveComponent(name: BookGridComponent::class);
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertSame(['title', 'author', 'nationality', 'currencyCode', 'state'], array_keys($bookGrid->getFilters()));
+        $this->assertStringContainsString('name="criteria[author][]"', $component->render()->toString());
+    }
+
+    public function testFixedCriteriaApplyWithoutRenderingTheirFilters(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['fixedCriteria' => ['author' => [$this->getMichaelCrichtonId()]]],
+        );
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        // The fixed filter is still enabled in the grid, but it is not part of the filters form
+        $this->assertSame(['title', 'nationality', 'currencyCode', 'state'], array_keys($bookGrid->getFilters()));
+        $this->assertArrayNotHasKey('author', $bookGrid->criteria);
+        $this->assertFalse($bookGrid->hasActiveCriteria());
+
+        $html = $component->render()->toString();
+        $this->assertStringNotContainsString('name="criteria[author][]"', $html);
+        $this->assertStringContainsString('name="criteria[title][value]"', $html);
+        $this->assertStringContainsString('JURASSIC PARK', $html);
+        $this->assertStringContainsString('THE LOST WORLD', $html);
+        $this->assertStringNotContainsString(self::FIRST_PAGE_BOOK_TITLE, $html);
+    }
+
+    public function testFixedCriteriaCannotBeReplacedByTheCriteria(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: [
+                'criteria' => ['author' => [$this->getJohnWatsonId()]],
+                'fixedCriteria' => ['author' => [$this->getMichaelCrichtonId()]],
+            ],
+        );
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertArrayNotHasKey('author', $bookGrid->criteria);
+        $this->assertStringContainsString('JURASSIC PARK', $component->render()->toString());
+
+        $component->call('changeCriteria', ['criteria' => ['author' => [$this->getJohnWatsonId()]]]);
+
+        $html = $component->render()->toString();
+        $this->assertStringContainsString('JURASSIC PARK', $html);
+        $this->assertStringNotContainsString(self::FIRST_PAGE_BOOK_TITLE, $html);
+    }
+
+    public function testFixedCriteriaAreKeptWhenChangingTheFiltersTheSortingAndThePage(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['fixedCriteria' => ['author' => [$this->getMichaelCrichtonId()]]],
+        );
+
+        $component->set('criteria.title.value', 'Jurassic');
+        $component->call('applyFilters');
+
+        $html = $component->render()->toString();
+        $this->assertStringContainsString('JURASSIC PARK', $html);
+        $this->assertStringNotContainsString('THE LOST WORLD', $html);
+
+        $component->set('criteria.title.value', '');
+        $component->call('applyFilters');
+        $component->call('changeSorting', ['sorting' => ['title' => 'desc']]);
+        $component->call('changeLimit', ['limit' => 1]);
+
+        $html = $component->render()->toString();
+        $this->assertStringContainsString('THE LOST WORLD', $html);
+        $this->assertStringNotContainsString('JURASSIC PARK', $html);
+
+        $component->call('nextPage');
+
+        $html = $component->render()->toString();
+        $this->assertStringContainsString('JURASSIC PARK', $html);
+        $this->assertStringNotContainsString('THE LOST WORLD', $html);
+        $this->assertStringNotContainsString(self::FIRST_PAGE_BOOK_TITLE, $html);
+    }
+
+    public function testResetFiltersKeepsTheFixedCriteria(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: [
+                'criteria' => ['title' => ['value' => 'Jurassic']],
+                'fixedCriteria' => ['author' => [$this->getMichaelCrichtonId()]],
+            ],
+        );
+
+        $component->call('resetFilters');
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertSame(['type' => 'contains', 'value' => ''], $bookGrid->criteria['title']);
+        $this->assertArrayNotHasKey('author', $bookGrid->criteria);
+
+        $html = $component->render()->toString();
+        $this->assertStringContainsString('JURASSIC PARK', $html);
+        $this->assertStringContainsString('THE LOST WORLD', $html);
+        $this->assertStringNotContainsString(self::FIRST_PAGE_BOOK_TITLE, $html);
+    }
+
+    public function testDefaultCriteriaOfTheOtherFiltersApplyWithFixedCriteria(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridWithDefaultFiltersComponent::class,
+            data: ['fixedCriteria' => ['author' => [$this->getMichaelCrichtonId()]]],
+        );
+
+        $html = $component->render()->toString();
+        $this->assertStringContainsString('JURASSIC PARK', $html);
+        $this->assertStringNotContainsString('THE LOST WORLD', $html);
+
+        $component->call('resetFilters');
+
+        $html = $component->render()->toString();
+        $this->assertStringContainsString('JURASSIC PARK', $html);
+        $this->assertStringNotContainsString('THE LOST WORLD', $html);
+    }
+
+    public function testFixedCriteriaReplaceTheDefaultCriteriaOfTheirFilters(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridWithDefaultFiltersComponent::class,
+            data: ['fixedCriteria' => ['title' => ['value' => 'Lost']]],
+        );
+
+        /** @var BookGridWithDefaultFiltersComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertArrayNotHasKey('title', $bookGrid->criteria);
+
+        $html = $component->render()->toString();
+        $this->assertStringContainsString('THE LOST WORLD', $html);
+        $this->assertStringNotContainsString('JURASSIC PARK', $html);
+    }
+
     private function emulateSession(): void
     {
         $session = new Session(new MockArraySessionStorage());
@@ -848,6 +995,14 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         $authorFilter->setFormOptions(['class' => Author::class]);
 
         return $authorFilter;
+    }
+
+    private function getJohnWatsonId(): string
+    {
+        /** @var Author $johnWatson */
+        $johnWatson = AuthorFactory::repository()->findOneBy(['name' => 'John Watson']);
+
+        return (string) $johnWatson->getId();
     }
 
     private function getMichaelCrichtonId(): string
