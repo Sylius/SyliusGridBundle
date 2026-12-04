@@ -41,6 +41,7 @@ use Symfony\UX\LiveComponent\Attribute\LiveListener;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\Attribute\PreReRender;
 use Symfony\UX\LiveComponent\ComponentToolsTrait;
+use Symfony\UX\LiveComponent\Metadata\UrlMapping;
 use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
 use Symfony\UX\TwigComponent\Attribute\PostMount;
 use Symfony\UX\TwigComponent\Attribute\PreMount;
@@ -63,18 +64,18 @@ trait ComponentWithGridTrait
     #[ExposeInTemplate(getter: 'getFilters')]
     public array $filters;
 
-    #[LiveProp(writable: true, url: true)]
+    #[LiveProp(writable: true, url: true, modifier: 'modifyUrlProp')]
     public ?int $page = null;
 
     /** @var array<string, mixed>|null */
-    #[LiveProp(writable: true, url: true)]
+    #[LiveProp(writable: true, url: true, modifier: 'modifyUrlProp')]
     public ?array $criteria = null;
 
     /** @var array<string, string>|null */
-    #[LiveProp(writable: true, url: true)]
+    #[LiveProp(writable: true, url: true, modifier: 'modifyUrlProp')]
     public ?array $sorting = null;
 
-    #[LiveProp(writable: true, url: true)]
+    #[LiveProp(writable: true, url: true, modifier: 'modifyUrlProp')]
     public ?int $limit = null;
 
     /**
@@ -86,6 +87,19 @@ trait ComponentWithGridTrait
      */
     #[LiveProp]
     public array $fixedCriteria = [];
+
+    /**
+     * Prefixes the URL parameters of the page, criteria, sorting and limit (e.g. "related_page" with the "related"
+     * prefix), so that several grids of the same page do not share them.
+     */
+    #[LiveProp]
+    public ?string $urlPrefix = null;
+
+    /**
+     * Whether the page, criteria, sorting and limit are read from and written to the URL.
+     */
+    #[LiveProp]
+    public bool $syncWithUrl = true;
 
     /**
      * The variables of the page, as the request they come from is not available anymore during the live re-renders.
@@ -119,6 +133,22 @@ trait ComponentWithGridTrait
     private ?GridViewInterface $cachedGridView = null;
 
     private ?string $cachedGridViewKey = null;
+
+    /**
+     * @internal
+     */
+    public function modifyUrlProp(LiveProp $liveProp, string $name): LiveProp
+    {
+        if (!$this->syncWithUrl) {
+            return $liveProp->withUrl(false);
+        }
+
+        if (null === $this->urlPrefix || '' === $this->urlPrefix) {
+            return $liveProp;
+        }
+
+        return $liveProp->withUrl(new UrlMapping(as: $this->urlPrefix . '_' . $name));
+    }
 
     public function getFilters(): array
     {
