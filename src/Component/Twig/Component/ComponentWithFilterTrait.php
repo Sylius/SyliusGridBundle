@@ -30,6 +30,10 @@ use Symfony\UX\LiveComponent\ComponentWithFormTrait;
 use Symfony\UX\TwigComponent\Attribute\PostMount;
 
 /**
+ * The filter is resolved from the definition of its grid given by the grid provider. A filter added or changed by the
+ * grid component itself is therefore unknown to the filter component: change the grid definition with a grid mutator
+ * (see AsGridMutator) or define a dedicated grid instead, or override resolveFilter().
+ *
  * @experimental
  */
 trait ComponentWithFilterTrait
