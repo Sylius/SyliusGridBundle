@@ -18,7 +18,8 @@ interface MaxPerPageResolverInterface
     /**
      * Resolves the number of items per page:
      * - without a (positive) requested limit, the first grid limit is used, or the fallback limit when the grid has none,
-     * - a requested limit greater than the greatest grid limit is clamped to it.
+     * - a requested limit greater than the greatest grid limit is clamped to it,
+     * - when the grid has no limits, a requested limit greater than the fallback limit (or the default one) is clamped to it.
      *
      * @param int[] $gridLimits
      */
