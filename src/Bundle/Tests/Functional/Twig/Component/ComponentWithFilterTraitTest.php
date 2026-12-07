@@ -162,6 +162,26 @@ final class ComponentWithFilterTraitTest extends KernelTestCase
         ;
     }
 
+    public function testSynchronizeValueWithTheDefaultCriteriaWhenFiltersAreReset(): void
+    {
+        $component = $this->createLiveComponent(
+            name: FilterComponent::class,
+            data: [
+                'gridName' => self::GRID_NAME,
+                'filterName' => 'state',
+                'criteria' => ['state' => 'unpublished'],
+            ],
+        );
+
+        // The grid gives its criteria once reset, which contain the default criterion of the filter
+        $component->emit('filtersReset', ['criteria' => ['state' => 'published']]);
+        $component->call('onChange');
+
+        $this->assertComponentEmitEvent($component, 'filterChanged')
+            ->withData(['newCriteria' => ['state' => 'published']])
+        ;
+    }
+
     public function testSynchronizeValueWhenCriteriaAreChangedByTheGrid(): void
     {
         $component = $this->createLiveComponent(
