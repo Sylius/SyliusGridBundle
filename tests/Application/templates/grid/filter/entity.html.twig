@@ -1,1 +1,6 @@
-{{ form_row(form, {'label': filter.label}) }}
+{{ component('filter', {
+    form,
+    gridName: grid.definition.code,
+    filterName: filter.name,
+    criteria: grid.parameters.get('criteria', []),
+}) }}
