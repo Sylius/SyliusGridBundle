@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Doctrine\DBAL;
 
+use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Query\Expression\CompositeExpression;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Sylius\Component\Grid\Data\ExpressionBuilderInterface;
@@ -43,11 +44,11 @@ final class ExpressionBuilder implements ExpressionBuilderInterface
     }
 
     /**
-     * @param string $value
+     * @param mixed $value
      */
     public function comparison(string $field, string $operator, $value)
     {
-        return $this->queryBuilder->expr()->comparison($field, $operator, $value);
+        return $this->queryBuilder->expr()->comparison($field, $operator, $this->createParameter($value));
     }
 
     public function equals(string $field, $value)
@@ -93,19 +94,19 @@ final class ExpressionBuilder implements ExpressionBuilderInterface
     }
 
     /**
-     * @param string[] $values
+     * @param array<array-key, mixed> $values
      */
     public function in(string $field, array $values)
     {
-        return $this->queryBuilder->expr()->in($field, $values);
+        return $this->queryBuilder->expr()->in($field, $this->createParameters($values));
     }
 
     /**
-     * @param string[] $values
+     * @param array<array-key, mixed> $values
      */
     public function notIn(string $field, array $values)
     {
-        return $this->queryBuilder->expr()->notIn($field, $values);
+        return $this->queryBuilder->expr()->notIn($field, $this->createParameters($values));
     }
 
     public function isNull(string $field)
@@ -136,5 +137,24 @@ final class ExpressionBuilder implements ExpressionBuilderInterface
     public function addOrderBy(string $field, string $direction)
     {
         return $this->queryBuilder->addOrderBy($field, $direction);
+    }
+
+    /**
+     * @param array<array-key, mixed> $values
+     *
+     * @return string[]
+     */
+    private function createParameters(array $values): array
+    {
+        return array_map($this->createParameter(...), array_values($values));
+    }
+
+    private function createParameter(mixed $value): string
+    {
+        return $this->queryBuilder->createNamedParameter($value, match (true) {
+            is_int($value) => ParameterType::INTEGER,
+            is_bool($value) => ParameterType::BOOLEAN,
+            default => ParameterType::STRING,
+        });
     }
 }
