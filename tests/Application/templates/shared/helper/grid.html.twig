@@ -1,13 +1,12 @@
-{% macro render(grid, live = false) %}
+{% macro render(grid, live = false, fields = null) %}
     {% set definition = grid.definition %}
+    {% set fields = fields ?? definition.enabledFields %}
 
     <table>
         <thead>
         <tr>
-            {% for field in definition.fields %}
-                {% if field.enabled %}
-                    <th class="sylius-table-column-{{ field.name }} {{ field.options.vars.th_class|default('') }}">{{ field.label|trans }}</th>
-                {% endif %}
+            {% for field in fields %}
+                <th class="sylius-table-column-{{ field.name }} {{ field.options.vars.th_class|default('') }}">{{ field.label|trans }}</th>
             {% endfor %}
             {% if definition.actionGroups.item is defined and definition.getEnabledActions('item')|length > 0 %}
                 <th class="sylius-table-column-actions">Actions</th>
@@ -17,7 +16,7 @@
         <tbody>
         {% for resource in grid.data %}
             <tr>
-                {% for field in definition.enabledFields %}
+                {% for field in fields %}
                     <td data-test-{{ field.name }}>{{ sylius_grid_render_field(grid, field, resource) }}</td>
                 {% endfor %}
                 {% if definition.actionGroups.item is defined and definition.getEnabledActions('item')|length > 0 %}

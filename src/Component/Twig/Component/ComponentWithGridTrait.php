@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Component\Grid\Twig\Component;
 
 use Pagerfanta\PagerfantaInterface;
+use Sylius\Component\Grid\Definition\Field;
 use Sylius\Component\Grid\Definition\Filter;
 use Sylius\Component\Grid\Definition\Grid;
 use Sylius\Component\Grid\Pagination\MaxPerPageResolver;
@@ -61,6 +62,9 @@ trait ComponentWithGridTrait
     #[ExposeInTemplate(getter: 'getGridView')]
     public GridView $grid;
 
+    #[ExposeInTemplate(getter: 'getFields')]
+    public array $fields;
+
     #[ExposeInTemplate(getter: 'getFilters')]
     public array $filters;
 
@@ -87,6 +91,16 @@ trait ComponentWithGridTrait
      */
     #[LiveProp]
     public array $fixedCriteria = [];
+
+    /**
+     * The fields determined by the page not to be rendered (e.g. the author on an author page), which the user cannot change.
+     * They are not part of the "fields" exposed to the template, and the sorting on them is ignored.
+     * They are not part of the URL.
+     *
+     * @var list<string>
+     */
+    #[LiveProp]
+    public array $hiddenFields = [];
 
     /**
      * Prefixes the URL parameters of the page, criteria, sorting and limit (e.g. "related_page" with the "related"
@@ -148,6 +162,19 @@ trait ComponentWithGridTrait
         }
 
         return $liveProp->withUrl(new UrlMapping(as: $this->urlPrefix . '_' . $name));
+    }
+
+    /**
+     * The enabled fields of the grid, except the hidden ones.
+     *
+     * @return array<string, Field>
+     */
+    public function getFields(): array
+    {
+        return array_filter(
+            $this->getGridDefinition()->getEnabledFields(),
+            fn (Field $field): bool => !$this->isHiddenField($field->getName()),
+        );
     }
 
     public function getFilters(): array
@@ -275,8 +302,14 @@ trait ComponentWithGridTrait
             $config['criteria'] = array_replace($this->getDefaultCriteria(), $this->fixedCriteria);
         }
 
-        if (null !== $this->sorting) {
-            $config['sorting'] = $this->sorting;
+        // The hidden fields cannot be sorted from this component: without any other sorting, the default sorting of the grid applies
+        $sorting = array_filter(
+            $this->sorting ?? [],
+            fn (int|string $name): bool => !$this->isHiddenField((string) $name),
+            \ARRAY_FILTER_USE_KEY,
+        );
+        if ([] !== $sorting) {
+            $config['sorting'] = $sorting;
         }
 
         if (null !== $this->limit) {
@@ -546,6 +579,11 @@ trait ComponentWithGridTrait
     private function isFixedFilter(string $name): bool
     {
         return array_key_exists($name, $this->fixedCriteria);
+    }
+
+    private function isHiddenField(string $name): bool
+    {
+        return in_array($name, $this->hiddenFields, true);
     }
 
     /**
