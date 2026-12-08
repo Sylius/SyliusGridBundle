@@ -59,8 +59,10 @@ final class ExpressionBuilderTest extends KernelTestCase
 
         $dataSource->restrict($dataSource->getExpressionBuilder()->memberOf(self::INJECTION, 'books'));
 
+        // The query is not executed, as a database with strict types refuses a value that is not an identifier.
         $this->assertStringNotContainsString('1 = 1', $queryBuilder->getDQL());
-        $this->assertSame([], $this->fetchNames($queryBuilder));
+        $this->assertStringNotContainsString('1 = 1', $queryBuilder->getQuery()->getSQL());
+        $this->assertSame(self::INJECTION, $queryBuilder->getParameter('books')?->getValue());
     }
 
     public function testDoesNotPutTheValueOfAStringFilterOfTheMemberOfTypeIntoTheDql(): void
@@ -74,8 +76,10 @@ final class ExpressionBuilderTest extends KernelTestCase
             ['type' => StringFilter::TYPE_CONTAINS],
         );
 
+        // The query is not executed, as a database with strict types refuses a value that is not an identifier.
         $this->assertStringNotContainsString('1 = 1', $queryBuilder->getDQL());
-        $this->assertSame([], $this->fetchNames($queryBuilder));
+        $this->assertStringNotContainsString('1 = 1', $queryBuilder->getQuery()->getSQL());
+        $this->assertSame(self::INJECTION, $queryBuilder->getParameter('books')?->getValue());
     }
 
     public function testBindsTheValueOfAComparison(): void
