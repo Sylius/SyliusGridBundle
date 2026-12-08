@@ -28,6 +28,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use Symfony\UX\LiveComponent\Exception\HydrationException;
 use Symfony\UX\LiveComponent\Test\InteractsWithLiveComponents;
 use Symfony\UX\LiveComponent\Test\TestLiveComponent;
 use Symfony\UX\TwigComponent\ComponentFactory;
@@ -891,6 +892,84 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         $html = $component->render()->toString();
         $this->assertStringContainsString('THE LOST WORLD', $html);
         $this->assertStringNotContainsString('JURASSIC PARK', $html);
+    }
+
+    public function testAllEnabledFieldsAreRenderedWithoutHiddenFields(): void
+    {
+        $component = $this->createLiveComponent(name: BookGridComponent::class);
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertSame(['title', 'nationality', 'currency', 'author'], array_keys($bookGrid->getFields()));
+
+        $crawler = $component->render()->crawler();
+        $this->assertCount(1, $crawler->filter('th.sylius-table-column-author'));
+        $this->assertCount(10, $crawler->filter('td[data-test-author]'));
+    }
+
+    public function testHiddenFieldsAreNotRendered(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['hiddenFields' => ['author']],
+        );
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        // The hidden field is still enabled in the grid, but it is not part of the fields to render
+        $this->assertTrue($bookGrid->getGridView()->getDefinition()->getField('author')->isEnabled());
+        $this->assertSame(['title', 'nationality', 'currency'], array_keys($bookGrid->getFields()));
+
+        $crawler = $component->render()->crawler();
+        $this->assertCount(0, $crawler->filter('th.sylius-table-column-author'));
+        $this->assertCount(0, $crawler->filter('td[data-test-author]'));
+        $this->assertCount(1, $crawler->filter('th.sylius-table-column-title'));
+        $this->assertCount(10, $crawler->filter('td[data-test-title]'));
+    }
+
+    public function testSortingOnHiddenFieldsIsIgnored(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['hiddenFields' => ['author']],
+        );
+
+        $component->call('changeSorting', ['sorting' => ['author' => 'desc']]);
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        // Without any other sorting, the default sorting of the grid applies
+        $this->assertFalse($bookGrid->getGridView()->getParameters()->has('sorting'));
+        $this->assertSame(self::FIRST_PAGE_BOOK_TITLE, $component->render()->crawler()->filter('td[data-test-title]')->first()->text());
+
+        $component->call('changeSorting', ['sorting' => ['author' => 'desc', 'title' => 'desc']]);
+
+        /** @var BookGridComponent $bookGrid */
+        $bookGrid = $component->component();
+
+        $this->assertSame(['title' => 'desc'], $bookGrid->getGridView()->getParameters()->get('sorting'));
+        $this->assertSame(self::LAST_PAGE_BOOK_TITLE, $component->render()->crawler()->filter('td[data-test-title]')->first()->text());
+    }
+
+    public function testHiddenFieldsAreNeitherWritableNorPartOfTheUrl(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['hiddenFields' => ['author']],
+        );
+
+        $this->assertSame(
+            ['page' => ['name' => 'page'], 'criteria' => ['name' => 'criteria'], 'sorting' => ['name' => 'sorting'], 'limit' => ['name' => 'limit']],
+            $this->getQueryMapping($component),
+        );
+
+        $this->expectException(HydrationException::class);
+        $this->expectExceptionMessage('The model "hiddenFields" was sent for update, but it is not writable.');
+
+        $component->set('hiddenFields', []);
     }
 
     public function testUrlParametersAreNamedAfterTheProps(): void

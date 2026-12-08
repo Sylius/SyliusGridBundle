@@ -22,7 +22,7 @@
     {{ self.change_limit_button(25, this.limit) }}
     {{ self.change_limit_button(50, this.limit) }}
 
-    {{ grid_helper.render(grid, true) }}
+    {{ grid_helper.render(grid, true, fields) }}
 </div>
 
 {% macro change_limit_button(limit, currentLimit) %}
