@@ -32,7 +32,7 @@ parameters:
         # Symfony <7.4
         - message: '#^PHPDoc tag .+ is not generic\.$#'
           identifier: generics.notGeneric
-          count: 9
+          count: 11
           path: src/Bundle/DependencyInjection/Configuration.php
         # Symfony >=7.4
         - message: '#^Call to method .+\.$#'

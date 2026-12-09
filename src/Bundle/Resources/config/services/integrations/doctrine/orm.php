@@ -15,6 +15,7 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Sylius\Bundle\GridBundle\Doctrine\DBAL\Driver as DBALDriver;
 use Sylius\Bundle\GridBundle\Doctrine\ORM\Driver as ORMDriver;
+use Sylius\Bundle\GridBundle\Doctrine\ORM\FieldGuesser\FieldGuesser as ORMFieldGuesser;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();
@@ -33,4 +34,8 @@ return static function (ContainerConfigurator $container) {
         ->tag('sylius.grid_driver', ['alias' => 'doctrine/dbal']);
 
     $services->alias(DBALDriver::class, 'sylius.grid_driver.doctrine.dbal');
+
+    $services->set('sylius_grid.doctrine.orm.field_guesser', ORMFieldGuesser::class)
+        ->args([service('doctrine')])
+        ->tag('sylius_grid.field_guesser', ['priority' => -100]);
 };
