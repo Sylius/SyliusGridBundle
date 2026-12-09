@@ -26,11 +26,13 @@ return static function (ContainerConfigurator $container) {
         ->args([service('doctrine')])
         ->tag('sylius.grid_driver', ['alias' => 'doctrine/orm']);
 
+    $services->alias('sylius_grid.driver.doctrine.orm', 'sylius.grid_driver.doctrine.orm');
     $services->alias(ORMDriver::class, 'sylius.grid_driver.doctrine.orm');
 
     $services->set('sylius.grid_driver.doctrine.dbal', DBALDriver::class)
         ->args([service('doctrine.dbal.default_connection')])
         ->tag('sylius.grid_driver', ['alias' => 'doctrine/dbal']);
 
+    $services->alias('sylius_grid.driver.doctrine.dbal', 'sylius.grid_driver.doctrine.dbal');
     $services->alias(DBALDriver::class, 'sylius.grid_driver.doctrine.dbal');
 };

@@ -31,6 +31,7 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('sylius.grid_field', ['type' => 'callable']);
 
+    $services->alias('sylius_grid.field_type.callable', 'sylius.grid_field.callable');
     $services->alias(CallableFieldType::class, 'sylius.grid_field.callable');
 
     $services->set('sylius.grid_field.datetime', DatetimeFieldType::class)
@@ -40,12 +41,14 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('sylius.grid_field', ['type' => 'datetime']);
 
+    $services->alias('sylius_grid.field_type.datetime', 'sylius.grid_field.datetime');
     $services->alias(DatetimeFieldType::class, 'sylius.grid_field.datetime');
 
     $services->set('sylius.grid_field.string', StringFieldType::class)
         ->args([service('sylius.grid.data_extractor')])
         ->tag('sylius.grid_field', ['type' => 'string']);
 
+    $services->alias('sylius_grid.field_type.string', 'sylius.grid_field.string');
     $services->alias(StringFieldType::class, 'sylius.grid_field.string');
 
     $services->set('sylius.grid_field.enum', EnumFieldType::class)
@@ -55,5 +58,6 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('sylius.grid_field', ['type' => 'enum']);
 
+    $services->alias('sylius_grid.field_type.enum', 'sylius.grid_field.enum');
     $services->alias(EnumFieldType::class, 'sylius.grid_field.enum');
 };

@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\GridBundle\Tests\DependencyInjection;
 
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractExtensionTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Sylius\Bundle\GridBundle\DependencyInjection\SyliusGridExtension;
 
@@ -59,6 +60,86 @@ final class SyliusGridExtensionTest extends AbstractExtensionTestCase
 
         $this->assertContainerBuilderHasAlias('sylius.grid.renderer', 'sylius.grid.renderer.twig');
         $this->assertContainerBuilderHasAlias('sylius.grid.data_extractor', 'sylius.grid.data_extractor.property_access');
+    }
+
+    #[Test]
+    #[DataProvider('provideSyliusGridServiceIds')]
+    public function it_aliases_sylius_grid_service_ids_to_the_current_ones(string $newId, string $currentId): void
+    {
+        $this->load([]);
+
+        $this->assertContainerBuilderHasAlias($newId, $currentId);
+    }
+
+    /** @return iterable<array{string, string}> */
+    public static function provideSyliusGridServiceIds(): iterable
+    {
+        yield ['sylius_grid.action_options_parser', 'sylius.grid.action_options_parser'];
+        yield ['sylius_grid.array_grid_provider', 'sylius.grid.array_grid_provider'];
+        yield ['sylius_grid.array_to_definition_converter', 'sylius.grid.array_to_definition_converter'];
+        yield ['sylius_grid.bulk_action_renderer', 'sylius.grid.bulk_action_renderer'];
+        yield ['sylius_grid.bulk_action_renderer.twig', 'sylius.grid.bulk_action_renderer.twig'];
+        yield ['sylius_grid.chain_provider', 'sylius.grid.chain_provider'];
+        yield ['sylius_grid.configuration_extender', 'sylius.grid.configuration_extender'];
+        yield ['sylius_grid.configuration_removals_handler', 'sylius.grid.configuration_removals_handler'];
+        yield ['sylius_grid.configuration_sorting_handler', 'sylius.grid.configuration_sorting_handler'];
+        yield ['sylius_grid.console.command.grid_debug', 'sylius.grid.console.command.grid_debug'];
+        yield ['sylius_grid.data_extractor', 'sylius.grid.data_extractor'];
+        yield ['sylius_grid.data_extractor.property_access', 'sylius.grid.data_extractor.property_access'];
+        yield ['sylius_grid.data_provider', 'sylius.grid.data_provider'];
+        yield ['sylius_grid.data_source_provider', 'sylius.grid.data_source_provider'];
+        yield ['sylius_grid.driver.doctrine.dbal', 'sylius.grid_driver.doctrine.dbal'];
+        yield ['sylius_grid.driver.doctrine.orm', 'sylius.grid_driver.doctrine.orm'];
+        yield ['sylius_grid.expression_evaluator', 'sylius.grid.expression_evaluator'];
+        yield ['sylius_grid.expression_language', 'sylius.grid.expression_language'];
+        yield ['sylius_grid.expression_language.factory', 'sylius.grid.expression_language.factory'];
+        yield ['sylius_grid.expression_language.variables', 'sylius.grid.expression_language.variables'];
+        yield ['sylius_grid.field.validator', 'sylius.grid.field.validator'];
+        yield ['sylius_grid.field_type.callable', 'sylius.grid_field.callable'];
+        yield ['sylius_grid.field_type.datetime', 'sylius.grid_field.datetime'];
+        yield ['sylius_grid.field_type.enum', 'sylius.grid_field.enum'];
+        yield ['sylius_grid.field_type.string', 'sylius.grid_field.string'];
+        yield ['sylius_grid.field_type.twig', 'sylius.grid_field.twig'];
+        yield ['sylius_grid.filter.boolean', 'sylius.grid_filter.boolean'];
+        yield ['sylius_grid.filter.date', 'sylius.grid_filter.date'];
+        yield ['sylius_grid.filter.entity', 'sylius.grid_filter.entity'];
+        yield ['sylius_grid.filter.enum', 'sylius.grid_filter.enum'];
+        yield ['sylius_grid.filter.exists', 'sylius.grid_filter.exists'];
+        yield ['sylius_grid.filter.numeric_range', 'sylius.grid_filter.numeric_range'];
+        yield ['sylius_grid.filter.select', 'sylius.grid_filter.select'];
+        yield ['sylius_grid.filter.string', 'sylius.grid_filter.string'];
+        yield ['sylius_grid.filter_storage', 'sylius.grid.filter_storage'];
+        yield ['sylius_grid.filter_storage.session', 'sylius.grid.filter_storage.session'];
+        yield ['sylius_grid.filters_applicator', 'sylius.grid.filters_applicator'];
+        yield ['sylius_grid.filters_criteria_resolver', 'sylius.grid.filters_criteria_resolver'];
+        yield ['sylius_grid.form.type.filter.boolean', 'sylius.form.type.grid_filter.boolean'];
+        yield ['sylius_grid.form.type.filter.date', 'sylius.form.type.grid_filter.date'];
+        yield ['sylius_grid.form.type.filter.entity', 'sylius.form.type.grid_filter.entity'];
+        yield ['sylius_grid.form.type.filter.enum', 'sylius.form.type.grid_filter.enum'];
+        yield ['sylius_grid.form.type.filter.exists', 'sylius.form.type.grid_filter.exists'];
+        yield ['sylius_grid.form.type.filter.numeric_range', 'sylius.form.type.grid_filter.numeric_range'];
+        yield ['sylius_grid.form.type.filter.select', 'sylius.form.type.grid_filter.select'];
+        yield ['sylius_grid.form.type.filter.string', 'sylius.form.type.grid_filter.string'];
+        yield ['sylius_grid.form_registry.filter', 'sylius.form_registry.grid_filter'];
+        yield ['sylius_grid.grid_registry', 'sylius.grid.grid_registry'];
+        yield ['sylius_grid.maker', 'sylius.grid.maker'];
+        yield ['sylius_grid.max_per_page_resolver', 'sylius.grid.max_per_page_resolver'];
+        yield ['sylius_grid.mutator_collection', 'sylius.grid.mutator_collection'];
+        yield ['sylius_grid.options_parser', 'sylius.grid.options_parser'];
+        yield ['sylius_grid.parameters_sanitizer', 'sylius.grid.parameters_sanitizer'];
+        yield ['sylius_grid.provider', 'sylius.grid.provider'];
+        yield ['sylius_grid.registry.driver', 'sylius.registry.grid_driver'];
+        yield ['sylius_grid.registry.field', 'sylius.registry.grid_field'];
+        yield ['sylius_grid.registry.filter', 'sylius.registry.grid_filter'];
+        yield ['sylius_grid.renderer', 'sylius.grid.renderer'];
+        yield ['sylius_grid.renderer.twig', 'sylius.grid.renderer.twig'];
+        yield ['sylius_grid.service_grid_provider', 'sylius.grid.service_grid_provider'];
+        yield ['sylius_grid.sorter', 'sylius.grid.sorter'];
+        yield ['sylius_grid.sorter.validator', 'sylius.grid.sorter.validator'];
+        yield ['sylius_grid.twig.extension.bulk_action_grid', 'sylius.twig.extension.bulk_action_grid'];
+        yield ['sylius_grid.twig.extension.grid', 'sylius.twig.extension.grid'];
+        yield ['sylius_grid.variables_resolver', 'sylius.grid.variables_resolver'];
+        yield ['sylius_grid.view_factory', 'sylius.grid.view_factory'];
     }
 
     #[Test]

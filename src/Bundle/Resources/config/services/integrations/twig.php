@@ -39,6 +39,7 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid.action_options_parser'),
         ]);
 
+    $services->alias('sylius_grid.renderer.twig', 'sylius.grid.renderer.twig');
     $services->alias(TwigGridRenderer::class, 'sylius.grid.renderer.twig');
 
     $services->set('sylius.grid.bulk_action_renderer.twig', TwigBulkActionGridRenderer::class)
@@ -48,6 +49,7 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid.action_options_parser'),
         ]);
 
+    $services->alias('sylius_grid.bulk_action_renderer.twig', 'sylius.grid.bulk_action_renderer.twig');
     $services->alias(TwigBulkActionGridRenderer::class, 'sylius.grid.bulk_action_renderer.twig');
 
     $services->set('sylius.twig.extension.grid', GridExtension::class)
@@ -55,6 +57,8 @@ return static function (ContainerConfigurator $container) {
         ->args([service('sylius.templating.helper.grid')])
         ->tag('twig.extension');
 
+    $services->alias('sylius_grid.twig.extension.grid', 'sylius.twig.extension.grid')
+        ->private();
     $services->alias(GridExtension::class, 'sylius.twig.extension.grid')
         ->private();
 
@@ -63,6 +67,8 @@ return static function (ContainerConfigurator $container) {
         ->args([service('sylius.templating.helper.bulk_action_grid')])
         ->tag('twig.extension');
 
+    $services->alias('sylius_grid.twig.extension.bulk_action_grid', 'sylius.twig.extension.bulk_action_grid')
+        ->private();
     $services->alias(BulkActionGridExtension::class, 'sylius.twig.extension.bulk_action_grid')
         ->private();
 
@@ -73,5 +79,6 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('sylius.grid_field', ['type' => 'twig']);
 
+    $services->alias('sylius_grid.field_type.twig', 'sylius.grid_field.twig');
     $services->alias(TwigFieldType::class, 'sylius.grid_field.twig');
 };

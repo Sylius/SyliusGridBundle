@@ -82,32 +82,39 @@ return static function (ContainerConfigurator $container) {
     $services->set('sylius.grid.data_extractor.property_access', PropertyAccessDataExtractor::class)
         ->args([service('property_accessor')]);
 
+    $services->alias('sylius_grid.data_extractor.property_access', 'sylius.grid.data_extractor.property_access');
     $services->alias(PropertyAccessDataExtractor::class, 'sylius.grid.data_extractor.property_access');
     $services->alias(DataExtractorInterface::class, 'sylius.grid.data_extractor.property_access');
 
     $services->set('sylius.grid.array_to_definition_converter', ArrayToDefinitionConverter::class)
         ->args([service('event_dispatcher')]);
 
+    $services->alias('sylius_grid.array_to_definition_converter', 'sylius.grid.array_to_definition_converter');
     $services->alias(ArrayToDefinitionConverterInterface::class, 'sylius.grid.array_to_definition_converter');
 
     $services->set('sylius.grid.grid_registry', GridRegistry::class)
         ->args([tagged_locator('sylius.grid', indexAttribute: 'name', defaultIndexMethod: 'getName')]);
 
+    $services->alias('sylius_grid.grid_registry', 'sylius.grid.grid_registry');
     $services->alias(GridRegistryInterface::class, 'sylius.grid.grid_registry');
 
     $services->set('sylius.grid.configuration_extender', GridConfigurationExtender::class);
 
+    $services->alias('sylius_grid.configuration_extender', 'sylius.grid.configuration_extender');
     $services->alias(GridConfigurationExtenderInterface::class, 'sylius.grid.configuration_extender');
 
     $services->set('sylius.grid.configuration_removals_handler', GridConfigurationRemovalsHandler::class);
 
+    $services->alias('sylius_grid.configuration_removals_handler', 'sylius.grid.configuration_removals_handler');
     $services->alias(GridConfigurationRemovalsHandlerInterface::class, 'sylius.grid.configuration_removals_handler');
 
     $services->set('sylius.grid.configuration_sorting_handler', GridConfigurationSortingHandler::class);
 
+    $services->alias('sylius_grid.configuration_sorting_handler', 'sylius.grid.configuration_sorting_handler');
     $services->alias(GridConfigurationSortingHandlerInterface::class, 'sylius.grid.configuration_sorting_handler');
 
     $services->alias('sylius.grid.provider', 'sylius.grid.chain_provider');
+    $services->alias('sylius_grid.provider', 'sylius.grid.provider');
     $services->alias(GridProviderInterface::class, 'sylius.grid.provider');
 
     $services->set('sylius.grid.array_grid_provider', ArrayGridProvider::class)
@@ -121,6 +128,7 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('sylius.grid_provider', ['key' => 'array', 'priority' => -200]);
 
+    $services->alias('sylius_grid.array_grid_provider', 'sylius.grid.array_grid_provider');
     $services->alias(ArrayGridProvider::class, 'sylius.grid.array_grid_provider');
 
     $services->set('sylius.grid.service_grid_provider', ServiceGridProvider::class)
@@ -134,11 +142,13 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('sylius.grid_provider', ['key' => 'service', 'priority' => -100]);
 
+    $services->alias('sylius_grid.service_grid_provider', 'sylius.grid.service_grid_provider');
     $services->alias(ServiceGridProvider::class, 'sylius.grid.service_grid_provider');
 
     $services->set('sylius.grid.chain_provider', ChainProvider::class)
         ->args([tagged_iterator('sylius.grid_provider')]);
 
+    $services->alias('sylius_grid.chain_provider', 'sylius.grid.chain_provider');
     $services->alias(ChainProvider::class, 'sylius.grid.chain_provider');
 
     $services->set('sylius.grid.view_factory', GridViewFactory::class)
@@ -147,6 +157,7 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid.variables_resolver'),
         ]);
 
+    $services->alias('sylius_grid.view_factory', 'sylius.grid.view_factory');
     $services->alias(GridViewFactoryInterface::class, 'sylius.grid.view_factory');
 
     $services->set('sylius.grid.data_provider', DataProvider::class)
@@ -156,6 +167,7 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid.sorter'),
         ]);
 
+    $services->alias('sylius_grid.data_provider', 'sylius.grid.data_provider');
     $services->alias(DataProviderInterface::class, 'sylius.grid.data_provider');
 
     $services->set(Provider::class)
@@ -167,6 +179,7 @@ return static function (ContainerConfigurator $container) {
 
     $services->set('sylius.grid.filters_criteria_resolver', FiltersCriteriaResolver::class);
 
+    $services->alias('sylius_grid.filters_criteria_resolver', 'sylius.grid.filters_criteria_resolver');
     $services->alias(FiltersCriteriaResolverInterface::class, 'sylius.grid.filters_criteria_resolver');
 
     $services->set('sylius.grid.filters_applicator', FiltersApplicator::class)
@@ -175,14 +188,17 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid.filters_criteria_resolver'),
         ]);
 
+    $services->alias('sylius_grid.filters_applicator', 'sylius.grid.filters_applicator');
     $services->alias(FiltersApplicatorInterface::class, 'sylius.grid.filters_applicator');
 
     $services->set('sylius.grid.sorter.validator', SortingParametersValidator::class);
 
+    $services->alias('sylius_grid.sorter.validator', 'sylius.grid.sorter.validator');
     $services->alias(SortingParametersValidatorInterface::class, 'sylius.grid.sorter.validator');
 
     $services->set('sylius.grid.field.validator', FieldValidator::class);
 
+    $services->alias('sylius_grid.field.validator', 'sylius.grid.field.validator');
     $services->alias(FieldValidatorInterface::class, 'sylius.grid.field.validator');
 
     $services->set('sylius.grid.sorter', Sorter::class)
@@ -191,10 +207,12 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid.field.validator'),
         ]);
 
+    $services->alias('sylius_grid.sorter', 'sylius.grid.sorter');
     $services->alias(SorterInterface::class, 'sylius.grid.sorter');
 
     $services->set('sylius.grid.max_per_page_resolver', MaxPerPageResolver::class);
 
+    $services->alias('sylius_grid.max_per_page_resolver', 'sylius.grid.max_per_page_resolver');
     $services->alias(MaxPerPageResolverInterface::class, 'sylius.grid.max_per_page_resolver');
 
     $services->set('sylius.grid.parameters_sanitizer', ParametersSanitizer::class)
@@ -202,6 +220,7 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid.max_per_page_resolver'),
         ]);
 
+    $services->alias('sylius_grid.parameters_sanitizer', 'sylius.grid.parameters_sanitizer');
     $services->alias(ParametersSanitizerInterface::class, 'sylius.grid.parameters_sanitizer');
 
     $services->set(DataSourceProviderInterface::class, DataSourceProvider::class)
@@ -209,11 +228,15 @@ return static function (ContainerConfigurator $container) {
 
     $services->alias('sylius.grid.data_source_provider', DataSourceProviderInterface::class);
 
+    $services->alias('sylius_grid.data_source_provider', 'sylius.grid.data_source_provider');
+
     $services->set('sylius.registry.grid_driver', ServiceRegistry::class)
         ->args([
             DriverInterface::class,
             'grid driver',
         ]);
+
+    $services->alias('sylius_grid.registry.driver', 'sylius.registry.grid_driver');
 
     $services->set('sylius.registry.grid_filter', ServiceRegistry::class)
         ->args([
@@ -221,16 +244,21 @@ return static function (ContainerConfigurator $container) {
             'grid filter',
         ]);
 
+    $services->alias('sylius_grid.registry.filter', 'sylius.registry.grid_filter');
+
     $services->set('sylius.registry.grid_field', ServiceRegistry::class)
         ->args([
             FieldTypeInterface::class,
             'grid field',
         ]);
 
+    $services->alias('sylius_grid.registry.field', 'sylius.registry.grid_field');
+
     $services->set('sylius.grid.maker', MakeGrid::class)
         ->args([service('doctrine')->nullOnInvalid()])
         ->tag('maker.command');
 
+    $services->alias('sylius_grid.maker', 'sylius.grid.maker');
     $services->alias(MakeGrid::class, 'sylius.grid.maker');
 
     $services->set('sylius.grid.console.command.grid_debug', DebugGridCommand::class)
@@ -241,9 +269,13 @@ return static function (ContainerConfigurator $container) {
         ])
         ->tag('console.command');
 
+    $services->alias('sylius_grid.console.command.grid_debug', 'sylius.grid.console.command.grid_debug');
+
     $services->set('sylius.grid.options_parser', OptionsParser::class)
         ->private();
 
+    $services->alias('sylius_grid.options_parser', 'sylius.grid.options_parser')
+        ->private();
     $services->alias(OptionsParserInterface::class, 'sylius.grid.options_parser')
         ->private();
 
@@ -254,16 +286,23 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid.variables_resolver'),
         ]);
 
+    $services->alias('sylius_grid.action_options_parser', 'sylius.grid.action_options_parser')
+        ->private();
     $services->alias(ActionOptionsParserInterface::class, 'sylius.grid.action_options_parser')
         ->private();
 
     $services->set('sylius.grid.mutator_collection', GridMutatorCollection::class)
         ->private();
 
+    $services->alias('sylius_grid.mutator_collection', 'sylius.grid.mutator_collection')
+        ->private();
+
     $services->set('sylius.grid.variables_resolver', VariablesResolver::class)
         ->private()
         ->args([service('sylius.grid.expression_evaluator')->nullOnInvalid()]);
 
+    $services->alias('sylius_grid.variables_resolver', 'sylius.grid.variables_resolver')
+        ->private();
     $services->alias(VariablesResolverInterface::class, 'sylius.grid.variables_resolver')
         ->private();
 
@@ -275,13 +314,22 @@ return static function (ContainerConfigurator $container) {
         ->private()
         ->args([tagged_iterator(AsExpressionFunctionProvider::SERVICE_TAG)]);
 
+    $services->alias('sylius_grid.expression_language.factory', 'sylius.grid.expression_language.factory')
+        ->private();
+
     $services->set('sylius.grid.expression_language', ExpressionLanguage::class)
         ->private()
         ->factory(service('sylius.grid.expression_language.factory'));
 
+    $services->alias('sylius_grid.expression_language', 'sylius.grid.expression_language')
+        ->private();
+
     $services->set('sylius.grid.expression_language.variables', VariablesCollectionAggregate::class)
         ->private()
         ->args([tagged_iterator(AsExpressionVariables::SERVICE_TAG)]);
+
+    $services->alias('sylius_grid.expression_language.variables', 'sylius.grid.expression_language.variables')
+        ->private();
 
     $services->set('sylius.grid.expression_evaluator', ExpressionEvaluator::class)
         ->private()
@@ -290,6 +338,8 @@ return static function (ContainerConfigurator $container) {
             service('sylius.grid.expression_language.variables'),
         ]);
 
+    $services->alias('sylius_grid.expression_evaluator', 'sylius.grid.expression_evaluator')
+        ->private();
     $services->alias(ExpressionEvaluatorInterface::class, 'sylius.grid.expression_evaluator')
         ->private();
 };
