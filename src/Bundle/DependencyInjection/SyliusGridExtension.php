@@ -66,6 +66,10 @@ final class SyliusGridExtension extends Extension
         $container->setAlias('sylius.grid.bulk_action_renderer', 'sylius.grid.bulk_action_renderer.twig');
         $container->setAlias('sylius.grid.data_extractor', 'sylius.grid.data_extractor.property_access');
 
+        $container->setAlias('sylius_grid.renderer', 'sylius.grid.renderer');
+        $container->setAlias('sylius_grid.bulk_action_renderer', 'sylius.grid.bulk_action_renderer');
+        $container->setAlias('sylius_grid.data_extractor', 'sylius.grid.data_extractor');
+
         if ($container::willBeAvailable('twig/twig', Environment::class, ['symfony/twig-bundle'])) {
             $loader->load('services/integrations/twig.php');
         }

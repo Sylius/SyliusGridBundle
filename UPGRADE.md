@@ -7,6 +7,86 @@
 The grid maker command is now registered as `sylius:make:grid`, consistent with the other Sylius commands.
 `make:grid` remains available as an alias, so no changes are required.
 
+### Service ids
+
+The bundle's service ids now have aliases prefixed with `sylius_grid.`, the bundle's alias, instead of `sylius.`.
+The current ids still are the services' ids, so no changes are required.
+The new aliases will become the services' ids in the next major version, and the current ids will be removed.
+
+We recommend referencing the new aliases. To decorate or override one of these services, keep targeting the current id until then:
+decorating a new alias only replaces the alias, so the services that inject the current id would not use your decorator.
+
+| Current ID                                   | New alias                                     |
+|----------------------------------------------|-----------------------------------------------|
+| `sylius.form.type.grid_filter.boolean`       | `sylius_grid.form.type.filter.boolean`        |
+| `sylius.form.type.grid_filter.date`          | `sylius_grid.form.type.filter.date`           |
+| `sylius.form.type.grid_filter.entity`        | `sylius_grid.form.type.filter.entity`         |
+| `sylius.form.type.grid_filter.enum`          | `sylius_grid.form.type.filter.enum`           |
+| `sylius.form.type.grid_filter.exists`        | `sylius_grid.form.type.filter.exists`         |
+| `sylius.form.type.grid_filter.money`         | `sylius_grid.form.type.filter.money`          |
+| `sylius.form.type.grid_filter.numeric_range` | `sylius_grid.form.type.filter.numeric_range`  |
+| `sylius.form.type.grid_filter.select`        | `sylius_grid.form.type.filter.select`         |
+| `sylius.form.type.grid_filter.string`        | `sylius_grid.form.type.filter.string`         |
+| `sylius.form_registry.grid_filter`           | `sylius_grid.form_registry.filter`            |
+| `sylius.grid.action_options_parser`          | `sylius_grid.action_options_parser`           |
+| `sylius.grid.array_grid_provider`            | `sylius_grid.array_grid_provider`             |
+| `sylius.grid.array_to_definition_converter`  | `sylius_grid.array_to_definition_converter`   |
+| `sylius.grid.bulk_action_renderer`           | `sylius_grid.bulk_action_renderer`            |
+| `sylius.grid.bulk_action_renderer.twig`      | `sylius_grid.bulk_action_renderer.twig`       |
+| `sylius.grid.chain_provider`                 | `sylius_grid.chain_provider`                  |
+| `sylius.grid.configuration_extender`         | `sylius_grid.configuration_extender`          |
+| `sylius.grid.configuration_removals_handler` | `sylius_grid.configuration_removals_handler`  |
+| `sylius.grid.configuration_sorting_handler`  | `sylius_grid.configuration_sorting_handler`   |
+| `sylius.grid.console.command.grid_debug`     | `sylius_grid.console.command.grid_debug`      |
+| `sylius.grid.data_extractor`                 | `sylius_grid.data_extractor`                  |
+| `sylius.grid.data_extractor.property_access` | `sylius_grid.data_extractor.property_access`  |
+| `sylius.grid.data_provider`                  | `sylius_grid.data_provider`                   |
+| `sylius.grid.data_source_provider`           | `sylius_grid.data_source_provider`            |
+| `sylius.grid.expression_evaluator`           | `sylius_grid.expression_evaluator`            |
+| `sylius.grid.expression_language`            | `sylius_grid.expression_language`             |
+| `sylius.grid.expression_language.factory`    | `sylius_grid.expression_language.factory`     |
+| `sylius.grid.expression_language.variables`  | `sylius_grid.expression_language.variables`   |
+| `sylius.grid.field.validator`                | `sylius_grid.field.validator`                 |
+| `sylius.grid.filter_storage`                 | `sylius_grid.filter_storage`                  |
+| `sylius.grid.filter_storage.session`         | `sylius_grid.filter_storage.session`          |
+| `sylius.grid.filters_applicator`             | `sylius_grid.filters_applicator`              |
+| `sylius.grid.filters_criteria_resolver`      | `sylius_grid.filters_criteria_resolver`       |
+| `sylius.grid.grid_registry`                  | `sylius_grid.grid_registry`                   |
+| `sylius.grid.maker`                          | `sylius_grid.maker`                           |
+| `sylius.grid.max_per_page_resolver`          | `sylius_grid.max_per_page_resolver`           |
+| `sylius.grid.mutator_collection`             | `sylius_grid.mutator_collection`              |
+| `sylius.grid.options_parser`                 | `sylius_grid.options_parser`                  |
+| `sylius.grid.parameters_sanitizer`           | `sylius_grid.parameters_sanitizer`            |
+| `sylius.grid.provider`                       | `sylius_grid.provider`                        |
+| `sylius.grid.renderer`                       | `sylius_grid.renderer`                        |
+| `sylius.grid.renderer.twig`                  | `sylius_grid.renderer.twig`                   |
+| `sylius.grid.service_grid_provider`          | `sylius_grid.service_grid_provider`           |
+| `sylius.grid.sorter`                         | `sylius_grid.sorter`                          |
+| `sylius.grid.sorter.validator`               | `sylius_grid.sorter.validator`                |
+| `sylius.grid.variables_resolver`             | `sylius_grid.variables_resolver`              |
+| `sylius.grid.view_factory`                   | `sylius_grid.view_factory`                    |
+| `sylius.grid_driver.doctrine.dbal`           | `sylius_grid.driver.doctrine.dbal`            |
+| `sylius.grid_driver.doctrine.orm`            | `sylius_grid.driver.doctrine.orm`             |
+| `sylius.grid_field.callable`                 | `sylius_grid.field_type.callable`             |
+| `sylius.grid_field.datetime`                 | `sylius_grid.field_type.datetime`             |
+| `sylius.grid_field.enum`                     | `sylius_grid.field_type.enum`                 |
+| `sylius.grid_field.string`                   | `sylius_grid.field_type.string`               |
+| `sylius.grid_field.twig`                     | `sylius_grid.field_type.twig`                 |
+| `sylius.grid_filter.boolean`                 | `sylius_grid.filter.boolean`                  |
+| `sylius.grid_filter.date`                    | `sylius_grid.filter.date`                     |
+| `sylius.grid_filter.entity`                  | `sylius_grid.filter.entity`                   |
+| `sylius.grid_filter.enum`                    | `sylius_grid.filter.enum`                     |
+| `sylius.grid_filter.exists`                  | `sylius_grid.filter.exists`                   |
+| `sylius.grid_filter.money`                   | `sylius_grid.filter.money`                    |
+| `sylius.grid_filter.numeric_range`           | `sylius_grid.filter.numeric_range`            |
+| `sylius.grid_filter.select`                  | `sylius_grid.filter.select`                   |
+| `sylius.grid_filter.string`                  | `sylius_grid.filter.string`                   |
+| `sylius.registry.grid_driver`                | `sylius_grid.registry.driver`                 |
+| `sylius.registry.grid_field`                 | `sylius_grid.registry.field`                  |
+| `sylius.registry.grid_filter`                | `sylius_grid.registry.filter`                 |
+| `sylius.twig.extension.bulk_action_grid`     | `sylius_grid.twig.extension.bulk_action_grid` |
+| `sylius.twig.extension.grid`                 | `sylius_grid.twig.extension.grid`             |
+
 ## UPGRADE FOR `1.16.x`
 
 ### FROM `1.15.x` TO `1.16.x`
