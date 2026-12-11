@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\DependencyInjection;
 
+use Sylius\Bundle\GridBundle\DefaultGrid\DefaultGridBuilder;
 use Sylius\Bundle\GridBundle\Doctrine\ORM\Driver as DoctrineORMDriver;
 use Sylius\Bundle\GridBundle\SyliusGridBundle;
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
@@ -34,6 +35,7 @@ final class Configuration implements ConfigurationInterface
         $this->addDriversSection($rootNode);
         $this->addTemplatesSection($rootNode);
         $this->addGridsSection($rootNode);
+        $this->addDefaultGridSection($rootNode);
 
         return $treeBuilder;
     }
@@ -75,6 +77,47 @@ final class Configuration implements ConfigurationInterface
                         ->arrayNode('bulk_action')
                             ->useAttributeAsKey('name')
                             ->scalarPrototype()->end()
+                        ->end()
+                    ->end()
+                ->end()
+            ->end()
+        ;
+    }
+
+    /**
+     * @param ArrayNodeDefinition<TreeBuilder<'array'>> $node
+     */
+    private function addDefaultGridSection(ArrayNodeDefinition $node): void
+    {
+        $node
+            ->children()
+                ->arrayNode('default_grid')
+                    ->info('Grid built from the Doctrine mapping when a Doctrine entity class is used as the grid code and no grid has been registered with this code.')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->arrayNode('actions')
+                            ->info('Actions of the default grid, when no actions resolver gives them (e.g. from the resource operations).')
+                            ->performNoDeepMerging()
+                            ->enumPrototype()->values(DefaultGridBuilder::ACTIONS)->end()
+                            ->defaultValue([
+                                DefaultGridBuilder::ACTION_CREATE,
+                                DefaultGridBuilder::ACTION_UPDATE,
+                                DefaultGridBuilder::ACTION_DELETE,
+                                DefaultGridBuilder::ACTION_BULK_DELETE,
+                            ])
+                        ->end()
+                        ->arrayNode('limits')
+                            ->performNoDeepMerging()
+                            ->integerPrototype()->end()
+                            ->defaultValue([10, 25, 50])
+                        ->end()
+                        ->scalarNode('boolean_template')
+                            ->info('Twig template rendering boolean fields; they are rendered as strings when null.')
+                            ->defaultNull()
+                        ->end()
+                        ->booleanNode('search_filter')
+                            ->info('Whether to add a "search" filter on the string fields.')
+                            ->defaultTrue()
                         ->end()
                     ->end()
                 ->end()
