@@ -17,6 +17,8 @@ namespace Sylius\Component\Grid\Builder\Filter;
  * @method mixed getDefaultValue()
  * @method self setDefaultValue(mixed $defaultValue)
  * @method array<string, mixed> getCriteria()
+ * @method int|null getPosition()
+ * @method self setPosition(?int $position)
  */
 interface FilterInterface
 {

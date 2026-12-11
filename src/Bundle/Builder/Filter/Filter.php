@@ -27,6 +27,8 @@ final class Filter implements FilterInterface
 
     private ?string $template = null;
 
+    private ?int $position = null;
+
     /** @var array<string, mixed> */
     private array $options = [];
 
@@ -86,6 +88,18 @@ final class Filter implements FilterInterface
     public function setTemplate(?string $template): FilterInterface
     {
         $this->template = $template;
+
+        return $this;
+    }
+
+    public function getPosition(): ?int
+    {
+        return $this->position;
+    }
+
+    public function setPosition(?int $position): FilterInterface
+    {
+        $this->position = $position;
 
         return $this;
     }
@@ -189,6 +203,10 @@ final class Filter implements FilterInterface
 
         if (null !== $this->template) {
             $output['template'] = $this->template;
+        }
+
+        if (null !== $this->position) {
+            $output['position'] = $this->position;
         }
 
         if (count($this->options) > 0) {

@@ -89,6 +89,20 @@ final class FilterTest extends TestCase
         $this->assertEquals('/path/to/template', $this->filter->getTemplate());
     }
 
+    public function testHasNoPositionByDefault(): void
+    {
+        $this->assertNull($this->filter->getPosition());
+        $this->assertArrayNotHasKey('position', $this->filter->toArray());
+    }
+
+    public function testSetsPosition(): void
+    {
+        $this->filter->setPosition(42);
+
+        $this->assertSame(42, $this->filter->getPosition());
+        $this->assertSame(42, $this->filter->toArray()['position']);
+    }
+
     public function testHasNoOptionsByDefault(): void
     {
         $this->assertEquals([], $this->filter->getOptions());
