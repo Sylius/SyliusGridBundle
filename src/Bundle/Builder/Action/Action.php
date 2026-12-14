@@ -13,118 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Action;
 
-use Sylius\Component\Grid\Builder\Action\ActionInterface;
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', Action::class, \Sylius\Component\Grid\Builder\Action\Action::class);
 
-final class Action implements ActionInterface
-{
-    private string $name;
+class_exists(\Sylius\Component\Grid\Builder\Action\Action::class);
 
-    private string $type;
-
-    private ?string $label = null;
-
-    private ?bool $enabled = null;
-
-    private ?string $template = null;
-
-    private ?string $icon = null;
-
-    /** @var array<string, mixed> */
-    private array $options = [];
-
-    private ?int $position = null;
-
-    private function __construct(string $name, string $type)
+if (false) {
+    final class Action extends \Sylius\Component\Grid\Builder\Action\Action
     {
-        $this->name = $name;
-        $this->type = $type;
-    }
-
-    public static function create(string $name, string $type): ActionInterface
-    {
-        return new self($name, $type);
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setLabel(string $label): ActionInterface
-    {
-        $this->label = $label;
-
-        return $this;
-    }
-
-    public function setEnabled(bool $enabled): ActionInterface
-    {
-        $this->enabled = $enabled;
-
-        return $this;
-    }
-
-    public function getTemplate(): ?string
-    {
-        return $this->template;
-    }
-
-    public function setTemplate(string $template): ActionInterface
-    {
-        $this->template = $template;
-
-        return $this;
-    }
-
-    public function setIcon(string $icon): ActionInterface
-    {
-        $this->icon = $icon;
-
-        return $this;
-    }
-
-    public function setOptions(array $options): ActionInterface
-    {
-        $this->options = $options;
-
-        return $this;
-    }
-
-    public function setPosition(int $position): ActionInterface
-    {
-        $this->position = $position;
-
-        return $this;
-    }
-
-    public function toArray(): array
-    {
-        $output = ['type' => $this->type];
-
-        if (null !== $this->label) {
-            $output['label'] = $this->label;
-        }
-
-        if (null !== $this->enabled) {
-            $output['enabled'] = $this->enabled;
-        }
-
-        if (null !== $this->template) {
-            $output['template'] = $this->template;
-        }
-
-        if (null !== $this->icon) {
-            $output['icon'] = $this->icon;
-        }
-
-        if (count($this->options) > 0) {
-            $output['options'] = $this->options;
-        }
-
-        if (null !== $this->position) {
-            $output['position'] = $this->position;
-        }
-
-        return $output;
     }
 }

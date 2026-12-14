@@ -13,19 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Action;
 
-use Sylius\Component\Grid\Builder\Action\ActionInterface;
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', CreateAction::class, \Sylius\Component\Grid\Builder\Action\CreateAction::class);
 
-final class CreateAction
-{
-    /**
-     * @param array<string, mixed> $options
-     */
-    public static function create(array $options = []): ActionInterface
+class_exists(\Sylius\Component\Grid\Builder\Action\CreateAction::class);
+
+if (false) {
+    final class CreateAction extends \Sylius\Component\Grid\Builder\Action\CreateAction
     {
-        $action = Action::create('create', 'create');
-        $action->setLabel('sylius.ui.create');
-        $action->setOptions($options);
-
-        return $action;
     }
 }

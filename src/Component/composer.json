@@ -35,6 +35,7 @@
         "symfony/event-dispatcher": "^6.4 || ^7.2 || ^8.0",
         "symfony/http-kernel": "^6.4 || ^7.2 || ^8.0",
         "symfony/options-resolver": "^6.4 || ^7.2 || ^8.0",
+        "symfony/property-info": "^6.4 || ^7.2 || ^8.0",
         "webmozart/assert": "^1.9"
     },
     "require-dev": {

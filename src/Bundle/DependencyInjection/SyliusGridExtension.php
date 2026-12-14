@@ -45,6 +45,7 @@ final class SyliusGridExtension extends Extension
         $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
 
         $loader->load('services.php');
+        $loader->load('services/default_grid.php');
 
         /**
          * @var array{
@@ -61,6 +62,11 @@ final class SyliusGridExtension extends Extension
         $container->setParameter('sylius.grid.templates.bulk_action', $templates['bulk_action']);
         $container->setParameter('sylius.grid.templates.filter', $templates['filter']);
         $container->setParameter('sylius.grids_definitions', $gridsDefinitions);
+
+        /** @var array<string, mixed> $defaultGrid */
+        $defaultGrid = $config['default_grid'];
+
+        $container->setParameter('sylius_grid.default_grid', $defaultGrid);
 
         $container->setAlias('sylius.grid.renderer', 'sylius.grid.renderer.twig');
         $container->setAlias('sylius.grid.bulk_action_renderer', 'sylius.grid.bulk_action_renderer.twig');

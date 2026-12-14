@@ -15,12 +15,12 @@ use App\Entity\Author;
 use App\Entity\Book;
 use App\Grid\Builder\NationalityFilter;
 use App\Kernel;
-use Sylius\Bundle\GridBundle\Builder\Action\ShowAction;
-use Sylius\Bundle\GridBundle\Builder\ActionGroup\ItemActionGroup;
-use Sylius\Bundle\GridBundle\Builder\Field\CallableField;
-use Sylius\Bundle\GridBundle\Builder\Field\StringField;
-use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\Action\ShowAction;
+use Sylius\Component\Grid\Builder\ActionGroup\ItemActionGroup;
+use Sylius\Component\Grid\Builder\Field\CallableField;
+use Sylius\Component\Grid\Builder\Field\StringField;
+use Sylius\Component\Grid\Builder\Filter\Filter;
 use Sylius\Component\Grid\Builder\GridBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
 

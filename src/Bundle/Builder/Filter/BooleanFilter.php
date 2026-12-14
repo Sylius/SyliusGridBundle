@@ -13,12 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Filter;
 
-use Sylius\Component\Grid\Builder\Filter\FilterInterface;
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', BooleanFilter::class, \Sylius\Component\Grid\Builder\Filter\BooleanFilter::class);
 
-final class BooleanFilter
-{
-    public static function create(string $name): FilterInterface
+class_exists(\Sylius\Component\Grid\Builder\Filter\BooleanFilter::class);
+
+if (false) {
+    final class BooleanFilter extends \Sylius\Component\Grid\Builder\Filter\BooleanFilter
     {
-        return Filter::create($name, 'boolean');
     }
 }

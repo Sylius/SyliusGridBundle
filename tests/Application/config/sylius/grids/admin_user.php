@@ -14,11 +14,11 @@ declare(strict_types=1);
 use App\Entity\AdminUser;
 use App\Enum\AdminUserStatusEnum;
 use App\Kernel;
-use Sylius\Bundle\GridBundle\Builder\Field\EnumField;
-use Sylius\Bundle\GridBundle\Builder\Field\StringField;
-use Sylius\Bundle\GridBundle\Builder\Filter\EnumFilter;
-use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\Field\EnumField;
+use Sylius\Component\Grid\Builder\Field\StringField;
+use Sylius\Component\Grid\Builder\Filter\EnumFilter;
+use Sylius\Component\Grid\Builder\Filter\StringFilter;
 use Sylius\Component\Grid\Builder\GridBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
 

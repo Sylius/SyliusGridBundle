@@ -2,6 +2,40 @@
 
 ### FROM `1.16.x` TO `1.17.x`
 
+### Grid builders
+
+The grid builders have been moved into the Grid component, next to the builder interfaces moved in 1.16:
+
+| Before                                                            | After                                                          |
+|-------------------------------------------------------------------|----------------------------------------------------------------|
+| `Sylius\Bundle\GridBundle\Builder\Action\Action`                  | `Sylius\Component\Grid\Builder\Action\Action`                  |
+| `Sylius\Bundle\GridBundle\Builder\Action\ApplyTransitionAction`   | `Sylius\Component\Grid\Builder\Action\ApplyTransitionAction`   |
+| `Sylius\Bundle\GridBundle\Builder\Action\CreateAction`            | `Sylius\Component\Grid\Builder\Action\CreateAction`            |
+| `Sylius\Bundle\GridBundle\Builder\Action\DeleteAction`            | `Sylius\Component\Grid\Builder\Action\DeleteAction`            |
+| `Sylius\Bundle\GridBundle\Builder\Action\ShowAction`              | `Sylius\Component\Grid\Builder\Action\ShowAction`              |
+| `Sylius\Bundle\GridBundle\Builder\Action\UpdateAction`            | `Sylius\Component\Grid\Builder\Action\UpdateAction`            |
+| `Sylius\Bundle\GridBundle\Builder\ActionGroup\BulkActionGroup`    | `Sylius\Component\Grid\Builder\ActionGroup\BulkActionGroup`    |
+| `Sylius\Bundle\GridBundle\Builder\ActionGroup\ItemActionGroup`    | `Sylius\Component\Grid\Builder\ActionGroup\ItemActionGroup`    |
+| `Sylius\Bundle\GridBundle\Builder\ActionGroup\MainActionGroup`    | `Sylius\Component\Grid\Builder\ActionGroup\MainActionGroup`    |
+| `Sylius\Bundle\GridBundle\Builder\ActionGroup\SubItemActionGroup` | `Sylius\Component\Grid\Builder\ActionGroup\SubItemActionGroup` |
+| `Sylius\Bundle\GridBundle\Builder\Field\CallableField`            | `Sylius\Component\Grid\Builder\Field\CallableField`            |
+| `Sylius\Bundle\GridBundle\Builder\Field\DateTimeField`            | `Sylius\Component\Grid\Builder\Field\DateTimeField`            |
+| `Sylius\Bundle\GridBundle\Builder\Field\EnumField`                | `Sylius\Component\Grid\Builder\Field\EnumField`                |
+| `Sylius\Bundle\GridBundle\Builder\Field\Field`                    | `Sylius\Component\Grid\Builder\Field\Field`                    |
+| `Sylius\Bundle\GridBundle\Builder\Field\StringField`              | `Sylius\Component\Grid\Builder\Field\StringField`              |
+| `Sylius\Bundle\GridBundle\Builder\Field\TwigField`                | `Sylius\Component\Grid\Builder\Field\TwigField`                |
+| `Sylius\Bundle\GridBundle\Builder\Filter\BooleanFilter`           | `Sylius\Component\Grid\Builder\Filter\BooleanFilter`           |
+| `Sylius\Bundle\GridBundle\Builder\Filter\DateFilter`              | `Sylius\Component\Grid\Builder\Filter\DateFilter`              |
+| `Sylius\Bundle\GridBundle\Builder\Filter\EntityFilter`            | `Sylius\Component\Grid\Builder\Filter\EntityFilter`            |
+| `Sylius\Bundle\GridBundle\Builder\Filter\EnumFilter`              | `Sylius\Component\Grid\Builder\Filter\EnumFilter`              |
+| `Sylius\Bundle\GridBundle\Builder\Filter\ExistsFilter`            | `Sylius\Component\Grid\Builder\Filter\ExistsFilter`            |
+| `Sylius\Bundle\GridBundle\Builder\Filter\Filter`                  | `Sylius\Component\Grid\Builder\Filter\Filter`                  |
+| `Sylius\Bundle\GridBundle\Builder\Filter\MoneyFilter`             | `Sylius\Component\Grid\Builder\Filter\MoneyFilter`             |
+| `Sylius\Bundle\GridBundle\Builder\Filter\SelectFilter`            | `Sylius\Component\Grid\Builder\Filter\SelectFilter`            |
+| `Sylius\Bundle\GridBundle\Builder\Filter\StringFilter`            | `Sylius\Component\Grid\Builder\Filter\StringFilter`            |
+
+The previous classes are kept as deprecated aliases, so no changes are required. They will be removed in 2.0.
+
 ### Grid maker command
 
 The grid maker command is now registered as `sylius:make:grid`, consistent with the other Sylius commands.

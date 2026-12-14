@@ -15,10 +15,10 @@ use App\Entity\Author;
 use App\Entity\Book;
 use App\Grid\Builder\NationalityFilter;
 use App\Kernel;
-use Sylius\Bundle\GridBundle\Builder\Field\StringField;
-use Sylius\Bundle\GridBundle\Builder\Filter\EntityFilter;
-use Sylius\Bundle\GridBundle\Builder\Filter\StringFilter;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
+use Sylius\Component\Grid\Builder\Field\StringField;
+use Sylius\Component\Grid\Builder\Filter\EntityFilter;
+use Sylius\Component\Grid\Builder\Filter\StringFilter;
 use Sylius\Component\Grid\Builder\GridBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
 

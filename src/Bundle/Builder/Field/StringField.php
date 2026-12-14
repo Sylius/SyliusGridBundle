@@ -13,12 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Field;
 
-use Sylius\Component\Grid\Builder\Field\FieldInterface;
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', StringField::class, \Sylius\Component\Grid\Builder\Field\StringField::class);
 
-final class StringField
-{
-    public static function create(string $name): FieldInterface
+class_exists(\Sylius\Component\Grid\Builder\Field\StringField::class);
+
+if (false) {
+    final class StringField extends \Sylius\Component\Grid\Builder\Field\StringField
     {
-        return Field::create($name, 'string');
     }
 }

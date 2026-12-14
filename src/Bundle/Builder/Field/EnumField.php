@@ -13,12 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Field;
 
-use Sylius\Component\Grid\Builder\Field\FieldInterface;
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', EnumField::class, \Sylius\Component\Grid\Builder\Field\EnumField::class);
 
-final class EnumField
-{
-    public static function create(string $name): FieldInterface
+class_exists(\Sylius\Component\Grid\Builder\Field\EnumField::class);
+
+if (false) {
+    final class EnumField extends \Sylius\Component\Grid\Builder\Field\EnumField
     {
-        return Field::create($name, 'enum');
     }
 }
