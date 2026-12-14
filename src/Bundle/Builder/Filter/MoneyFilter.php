@@ -13,23 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Filter;
 
-use Sylius\Component\Grid\Builder\Filter\FilterInterface;
-use Sylius\Component\Grid\Filter\MoneyFilter as GridMoneyFilter;
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', MoneyFilter::class, \Sylius\Component\Grid\Builder\Filter\MoneyFilter::class);
 
-final class MoneyFilter
-{
-    public static function create(string $name, string $currencyCode, ?int $scale = null): FilterInterface
+class_exists(\Sylius\Component\Grid\Builder\Filter\MoneyFilter::class);
+
+if (false) {
+    final class MoneyFilter extends \Sylius\Component\Grid\Builder\Filter\MoneyFilter
     {
-        $filter = Filter::create($name, 'money');
-
-        $scale = $scale ?? GridMoneyFilter::DEFAULT_SCALE;
-
-        $filter->setFormOptions(['scale' => $scale]);
-        $filter->setOptions([
-            'currency_field' => $currencyCode,
-            'scale' => $scale,
-        ]);
-
-        return $filter;
     }
 }

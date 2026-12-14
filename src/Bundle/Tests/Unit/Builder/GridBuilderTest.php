@@ -15,15 +15,15 @@ namespace Sylius\Bundle\GridBundle\Tests\Unit\Builder;
 
 use App\Entity\Book;
 use PHPUnit\Framework\TestCase;
-use Sylius\Bundle\GridBundle\Builder\Action\Action;
-use Sylius\Bundle\GridBundle\Builder\Action\CreateAction;
-use Sylius\Bundle\GridBundle\Builder\Action\DeleteAction;
-use Sylius\Bundle\GridBundle\Builder\Action\ShowAction;
-use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
-use Sylius\Bundle\GridBundle\Builder\Field\Field;
-use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
+use Sylius\Component\Grid\Builder\Action\Action;
+use Sylius\Component\Grid\Builder\Action\CreateAction;
+use Sylius\Component\Grid\Builder\Action\DeleteAction;
+use Sylius\Component\Grid\Builder\Action\ShowAction;
+use Sylius\Component\Grid\Builder\Action\UpdateAction;
 use Sylius\Component\Grid\Builder\ActionGroup\ActionGroup;
 use Sylius\Component\Grid\Builder\ActionGroup\ActionGroupInterface;
+use Sylius\Component\Grid\Builder\Field\Field;
+use Sylius\Component\Grid\Builder\Filter\Filter;
 use Sylius\Component\Grid\Builder\GridBuilder;
 use Sylius\Component\Grid\Builder\GridBuilderInterface;
 

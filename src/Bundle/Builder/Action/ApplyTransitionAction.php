@@ -13,28 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Action;
 
-use Sylius\Component\Grid\Builder\Action\ActionInterface;
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', ApplyTransitionAction::class, \Sylius\Component\Grid\Builder\Action\ApplyTransitionAction::class);
 
-final class ApplyTransitionAction
-{
-    /**
-     * @param array<string, mixed> $routeParameters
-     * @param array<string, mixed> $options
-     */
-    public static function create(string $name, string $route, array $routeParameters = [], array $options = []): ActionInterface
+class_exists(\Sylius\Component\Grid\Builder\Action\ApplyTransitionAction::class);
+
+if (false) {
+    final class ApplyTransitionAction extends \Sylius\Component\Grid\Builder\Action\ApplyTransitionAction
     {
-        $action = Action::create($name, 'apply_transition');
-
-        $options = array_merge([
-            'link' => [
-                'route' => $route,
-                'parameters' => $routeParameters,
-            ],
-            'transition' => $name,
-        ], $options);
-
-        $action->setOptions($options);
-
-        return $action;
     }
 }

@@ -13,24 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Filter;
 
-use Sylius\Component\Grid\Builder\Filter\FilterInterface;
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', EnumFilter::class, \Sylius\Component\Grid\Builder\Filter\EnumFilter::class);
 
-final class EnumFilter
-{
-    public static function create(string $name, string $enumClass, ?bool $multiple = null, ?string $field = null): FilterInterface
+class_exists(\Sylius\Component\Grid\Builder\Filter\EnumFilter::class);
+
+if (false) {
+    final class EnumFilter extends \Sylius\Component\Grid\Builder\Filter\EnumFilter
     {
-        $filter = Filter::create($name, 'enum');
-
-        $filter->setFormOptions(['class' => $enumClass]);
-
-        if (null !== $field) {
-            $filter->setOptions(['field' => $field]);
-        }
-
-        if (null !== $multiple) {
-            $filter->addFormOption('multiple', $multiple);
-        }
-
-        return $filter;
     }
 }

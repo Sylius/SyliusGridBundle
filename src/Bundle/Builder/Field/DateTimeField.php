@@ -13,20 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Field;
 
-use Sylius\Component\Grid\Builder\Field\FieldInterface;
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', DateTimeField::class, \Sylius\Component\Grid\Builder\Field\DateTimeField::class);
 
-final class DateTimeField
-{
-    public static function create(string $name, string $format = 'Y-m-d H:i:s', ?string $timezone = null): FieldInterface
+class_exists(\Sylius\Component\Grid\Builder\Field\DateTimeField::class);
+
+if (false) {
+    final class DateTimeField extends \Sylius\Component\Grid\Builder\Field\DateTimeField
     {
-        $options = ['format' => $format];
-
-        if (null !== $timezone) {
-            $options['timezone'] = $timezone;
-        }
-
-        return Field::create($name, 'datetime')
-            ->withOptions($options)
-        ;
     }
 }

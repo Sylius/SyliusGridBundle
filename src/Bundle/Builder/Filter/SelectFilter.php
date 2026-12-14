@@ -13,27 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Filter;
 
-use Sylius\Component\Grid\Builder\Filter\FilterInterface;
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', SelectFilter::class, \Sylius\Component\Grid\Builder\Filter\SelectFilter::class);
 
-final class SelectFilter
-{
-    /**
-     * @param mixed[] $choices
-     */
-    public static function create(string $name, array $choices, ?bool $multiple = null, ?string $field = null): FilterInterface
+class_exists(\Sylius\Component\Grid\Builder\Filter\SelectFilter::class);
+
+if (false) {
+    final class SelectFilter extends \Sylius\Component\Grid\Builder\Filter\SelectFilter
     {
-        $filter = Filter::create($name, 'select');
-
-        $filter->setFormOptions(['choices' => $choices]);
-
-        if (null !== $field) {
-            $filter->setOptions(['field' => $field]);
-        }
-
-        if (null !== $multiple) {
-            $filter->addFormOption('multiple', $multiple);
-        }
-
-        return $filter;
     }
 }

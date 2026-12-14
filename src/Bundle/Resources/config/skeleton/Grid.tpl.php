@@ -24,18 +24,18 @@ foreach ($defaultFields as $type) {
 namespace <?= $namespace; ?>;
 
 use <?= $entity->getName() ?>;
-use Sylius\Bundle\GridBundle\Builder\Action\CreateAction;
-use Sylius\Bundle\GridBundle\Builder\Action\DeleteAction;
-use Sylius\Bundle\GridBundle\Builder\Action\ShowAction;
-use Sylius\Bundle\GridBundle\Builder\Action\UpdateAction;
-<?php if ($hasDateTimeFields): ?>
-use Sylius\Bundle\GridBundle\Builder\Field\DateTimeField;
-<?php endif; ?>
-use Sylius\Bundle\GridBundle\Builder\Field\StringField;
-<?php if ($hasBooleanFields): ?>
-use Sylius\Bundle\GridBundle\Builder\Field\TwigField;
-<?php endif; ?>
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\Action\CreateAction;
+use Sylius\Component\Grid\Builder\Action\DeleteAction;
+use Sylius\Component\Grid\Builder\Action\ShowAction;
+use Sylius\Component\Grid\Builder\Action\UpdateAction;
+<?php if ($hasDateTimeFields): ?>
+use Sylius\Component\Grid\Builder\Field\DateTimeField;
+<?php endif; ?>
+use Sylius\Component\Grid\Builder\Field\StringField;
+<?php if ($hasBooleanFields): ?>
+use Sylius\Component\Grid\Builder\Field\TwigField;
+<?php endif; ?>
 use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(

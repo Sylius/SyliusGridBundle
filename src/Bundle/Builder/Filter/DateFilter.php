@@ -13,12 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Filter;
 
-use Sylius\Component\Grid\Builder\Filter\FilterInterface;
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', DateFilter::class, \Sylius\Component\Grid\Builder\Filter\DateFilter::class);
 
-final class DateFilter
-{
-    public static function create(string $name): FilterInterface
+class_exists(\Sylius\Component\Grid\Builder\Filter\DateFilter::class);
+
+if (false) {
+    final class DateFilter extends \Sylius\Component\Grid\Builder\Filter\DateFilter
     {
-        return Filter::create($name, 'date');
     }
 }

@@ -13,29 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Field;
 
-use Sylius\Component\Grid\Builder\Field\FieldInterface;
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', CallableField::class, \Sylius\Component\Grid\Builder\Field\CallableField::class);
 
-final class CallableField
-{
-    public static function create(string $name, callable $callable, bool $htmlspecialchars = true): FieldInterface
+class_exists(\Sylius\Component\Grid\Builder\Field\CallableField::class);
+
+if (false) {
+    final class CallableField extends \Sylius\Component\Grid\Builder\Field\CallableField
     {
-        return Field::create($name, 'callable')
-            ->setOption('callable', $callable)
-            ->setOption('htmlspecialchars', $htmlspecialchars)
-        ;
-    }
-
-    public static function createForService(string $name, string $service, ?string $method = null, bool $htmlspecialchars = true): FieldInterface
-    {
-        $field = Field::create($name, 'callable')
-            ->setOption('service', $service)
-            ->setOption('htmlspecialchars', $htmlspecialchars)
-        ;
-
-        if ($method !== null) {
-            $field->setOption('method', $method);
-        }
-
-        return $field;
     }
 }

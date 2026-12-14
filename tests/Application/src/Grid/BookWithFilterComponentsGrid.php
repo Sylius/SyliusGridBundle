@@ -17,9 +17,9 @@ use App\Entity\Author;
 use App\Entity\Book;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\QueryBuilder;
-use Sylius\Bundle\GridBundle\Builder\Field\StringField;
-use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\Field\StringField;
+use Sylius\Component\Grid\Builder\Filter\Filter;
 use Sylius\Component\Grid\Builder\GridBuilderInterface;
 
 /**

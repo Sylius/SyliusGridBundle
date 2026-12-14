@@ -297,6 +297,52 @@ final class ConfigurationTest extends TestCase
         ]]);
     }
 
+    #[Test]
+    public function it_has_default_grid_defaults(): void
+    {
+        $this->assertProcessedConfigurationEquals(
+            [[]],
+            [
+                'default_grid' => [
+                    'actions' => ['create', 'update', 'delete', 'bulk_delete'],
+                    'limits' => [10, 25, 50],
+                    'boolean_template' => null,
+                    'search_filter' => true,
+                ],
+            ],
+            'default_grid',
+        );
+    }
+
+    #[Test]
+    public function it_replaces_default_grid_actions_and_limits_instead_of_merging_them(): void
+    {
+        $this->assertProcessedConfigurationEquals(
+            [
+                ['default_grid' => ['actions' => ['create', 'update'], 'limits' => [20]]],
+                ['default_grid' => ['actions' => ['show'], 'limits' => [5, 10], 'boolean_template' => 'field/boolean.html.twig', 'search_filter' => false]],
+            ],
+            [
+                'default_grid' => [
+                    'actions' => ['show'],
+                    'limits' => [5, 10],
+                    'boolean_template' => 'field/boolean.html.twig',
+                    'search_filter' => false,
+                ],
+            ],
+            'default_grid',
+        );
+    }
+
+    #[Test]
+    public function it_does_not_allow_unknown_default_grid_actions(): void
+    {
+        $this->assertPartialConfigurationIsInvalid(
+            [['default_grid' => ['actions' => ['archive']]]],
+            'default_grid',
+        );
+    }
+
     protected function getConfiguration(): Configuration
     {
         return new Configuration();

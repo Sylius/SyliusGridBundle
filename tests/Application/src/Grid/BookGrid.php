@@ -16,13 +16,13 @@ namespace App\Grid;
 use App\Entity\Author;
 use App\Entity\Book;
 use App\Grid\Builder\NationalityFilter;
-use Sylius\Bundle\GridBundle\Builder\Action\ShowAction;
-use Sylius\Bundle\GridBundle\Builder\Field\CallableField;
-use Sylius\Bundle\GridBundle\Builder\Field\StringField;
-use Sylius\Bundle\GridBundle\Builder\Filter\Filter;
 use Sylius\Bundle\GridBundle\Builder\GridBuilderInterface as LegacyGridBuilderInterface;
 use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Component\Grid\Builder\Action\ShowAction;
+use Sylius\Component\Grid\Builder\Field\CallableField;
+use Sylius\Component\Grid\Builder\Field\StringField;
+use Sylius\Component\Grid\Builder\Filter\Filter;
 
 #[AsGrid(resourceClass: Book::class, name: 'app_book')]
 final class BookGrid extends AbstractGrid
