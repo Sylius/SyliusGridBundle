@@ -21,10 +21,12 @@ use Sylius\Component\Grid\Definition\Field;
 use Sylius\Component\Grid\Definition\Filter;
 use Sylius\Component\Grid\FieldTypes\FieldTypeInterface;
 use Sylius\Component\Grid\Renderer\GridRendererInterface;
+use Sylius\Component\Grid\Theme\GridThemeEngine;
 use Sylius\Component\Grid\View\GridViewInterface;
 use Sylius\Component\Registry\ServiceRegistryInterface;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\FormFactoryInterface;
+use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Twig\Environment;
 
@@ -42,6 +44,7 @@ final class TwigGridRenderer implements GridRendererInterface
         private readonly array $filterTemplates = [],
         private readonly ?OptionsParserInterface $optionsParser = null,
         private readonly ?ActionOptionsParserInterface $actionOptionsParser = null,
+        private readonly ?GridThemeEngine $themeEngine = null,
     ) {
         if (null === $optionsParser) {
             trigger_deprecation(
@@ -80,7 +83,7 @@ final class TwigGridRenderer implements GridRendererInterface
     public function renderAction(GridViewInterface $gridView, Action $action, $data = null)
     {
         $type = $action->getType();
-        $template = $action->getTemplate() ?? $this->actionTemplates[$type] ?? null;
+        $template = $action->getTemplate() ?? $this->actionTemplates[$type] ?? $this->themeEngine?->findTypeTemplate($gridView, 'action', $type);
 
         if (null === $template) {
             throw new \InvalidArgumentException(sprintf('Missing template for action type "%s".', $type));
@@ -101,7 +104,7 @@ final class TwigGridRenderer implements GridRendererInterface
 
     public function renderFilter(GridViewInterface $gridView, Filter $filter)
     {
-        $template = $this->getFilterTemplate($filter);
+        $template = $this->getFilterTemplate($gridView, $filter);
 
         $form = $this->formFactory->createNamed('criteria', FormType::class, [], [
             'allow_extra_fields' => true,
@@ -118,17 +121,42 @@ final class TwigGridRenderer implements GridRendererInterface
         $criteria = $gridView->getParameters()->get('criteria', []);
         $form->submit($criteria);
 
+        $formView = $form->get($filter->getName())->createView();
+        $idPrefix = $this->themeEngine?->getFilterIdPrefix($gridView);
+        if (null !== $idPrefix) {
+            $this->prefixIds($formView, $idPrefix);
+        }
+
         return $this->twig->render($template, [
             'grid' => $gridView,
             'filter' => $filter,
-            'form' => $form->get($filter->getName())->createView(),
+            'form' => $formView,
         ]);
+    }
+
+    /**
+     * Prefixes the ids of the fields, which their labels target, but not their names, which the request uses.
+     */
+    private function prefixIds(FormView $formView, string $prefix): void
+    {
+        /** @var array{id: string, prototype?: FormView|null, ...} $vars */
+        $vars = $formView->vars;
+        $formView->vars = [...$vars, 'id' => $prefix . $vars['id']];
+
+        // The template of the entries added to a collection is not one of its children
+        if (isset($vars['prototype'])) {
+            $this->prefixIds($vars['prototype'], $prefix);
+        }
+
+        foreach ($formView->children as $child) {
+            $this->prefixIds($child, $prefix);
+        }
     }
 
     /**
      * @throws \InvalidArgumentException
      */
-    private function getFilterTemplate(Filter $filter): string
+    private function getFilterTemplate(GridViewInterface $gridView, Filter $filter): string
     {
         $template = $filter->getTemplate();
         if (null !== $template) {
@@ -136,10 +164,11 @@ final class TwigGridRenderer implements GridRendererInterface
         }
 
         $type = $filter->getType();
-        if (!isset($this->filterTemplates[$type])) {
+        $template = $this->filterTemplates[$type] ?? $this->themeEngine?->findTypeTemplate($gridView, 'filter', $type);
+        if (null === $template) {
             throw new \InvalidArgumentException(sprintf('Missing template for filter type "%s".', $type));
         }
 
-        return $this->filterTemplates[$type];
+        return $template;
     }
 }

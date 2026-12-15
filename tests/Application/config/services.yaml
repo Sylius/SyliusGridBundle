@@ -19,3 +19,4 @@ services:
         resource: '../src/Grid/Mutator'
 
     App\Grid\BookWithFilterComponentsGrid: ~
+    App\Grid\BookWithSubItemActionsGrid: ~

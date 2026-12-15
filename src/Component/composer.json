@@ -46,7 +46,9 @@
     },
     "conflict": {
         "symfony/expression-language": "<6.4 || >=7.0,<7.2",
-        "symfony/ux-live-component": "<2.32"
+        "symfony/security-csrf": "<6.4 || >=7.0,<7.2",
+        "symfony/ux-live-component": "<2.32",
+        "twig/twig": "<2.12"
     },
     "extra": {
         "branch-alias": {
@@ -59,6 +61,8 @@
         }
     },
     "suggest": {
-        "symfony/expression-language": "To evaluate the \"@=\" expressions of the grid configuration"
+        "symfony/expression-language": "To evaluate the \"@=\" expressions of the grid configuration",
+        "symfony/security-csrf": "To protect the \"delete\" actions of the grid themes with a CSRF token",
+        "twig/twig": "To render the grids with Twig themes"
     }
 }

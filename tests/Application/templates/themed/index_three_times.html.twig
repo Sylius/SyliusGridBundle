@@ -1,0 +1,8 @@
+{% extends 'themed/layout.html.twig' %}
+
+{% block body %}
+    <h1>Books</h1>
+    {{ sylius_grid_render(grids[0]) }}
+    {{ sylius_grid_render(grids[1]) }}
+    {{ sylius_grid_render_block(grids[2], 'grid', {grid_id: 'similar_books'}) }}
+{% endblock %}
