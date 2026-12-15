@@ -1,0 +1,12 @@
+{#
+ # Deletes the selected resources with a POST request overridden as DELETE, protected by the "bulk_delete" CSRF token
+ # (as in sylius/resource-bundle): it needs symfony/security-csrf.
+ # The "action_class" block lets the other themes extend this template to restyle the action.
+ #}
+{% set link = (options ?? action.options).link ?? {} %}
+{% set url = link.url ?? (link.route is defined ? path(link.route, link.parameters ?? {}) : null) %}
+
+<input type="hidden" name="_csrf_token" value="{{ csrf_token('bulk_delete') }}" form="{{ bulk_form_id }}">
+<button type="submit" name="_method" value="DELETE" form="{{ bulk_form_id }}" formaction="{{ url }}" class="{% block action_class %}sylius-grid__bulk-action sylius-grid__bulk-action--delete{% endblock %}" {% if url is empty %}disabled{% endif %} {{ sylius_test_html_attribute('bulk-action', action.name) }}>
+    {{- (action.label ?? 'sylius.ui.delete')|trans -}}
+</button>

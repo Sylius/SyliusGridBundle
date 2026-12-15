@@ -34,6 +34,7 @@ final class Configuration implements ConfigurationInterface
 
         $this->addDriversSection($rootNode);
         $this->addTemplatesSection($rootNode);
+        $this->addThemesSection($rootNode);
         $this->addGridsSection($rootNode);
         $this->addDefaultGridSection($rootNode);
 
@@ -51,6 +52,23 @@ final class Configuration implements ConfigurationInterface
                     ->setDeprecated('sylius/grid-bundle', '1.15', 'Drivers config is deprecated and will be removed in 2.0, register drivers using tagged service "sylius.grid_driver" instead.')
                     ->defaultValue([])
                     ->enumPrototype()->values(SyliusGridBundle::getAvailableDrivers())->end()
+                ->end()
+            ->end()
+        ;
+    }
+
+    /**
+     * @param ArrayNodeDefinition<TreeBuilder<'array'>> $node
+     */
+    private function addThemesSection(ArrayNodeDefinition $node): void
+    {
+        $node
+            ->children()
+                ->arrayNode('themes')
+                    ->info('The Twig themes of the grids, after the default one ("@SyliusGrid/themes/default.html.twig"). The last theme defining a block renders it. Experimental.')
+                    ->example(['grid/theme.html.twig'])
+                    ->defaultValue([])
+                    ->scalarPrototype()->cannotBeEmpty()->end()
                 ->end()
             ->end()
         ;
