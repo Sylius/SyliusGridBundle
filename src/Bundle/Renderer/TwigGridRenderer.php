@@ -21,6 +21,7 @@ use Sylius\Component\Grid\Definition\Field;
 use Sylius\Component\Grid\Definition\Filter;
 use Sylius\Component\Grid\FieldTypes\FieldTypeInterface;
 use Sylius\Component\Grid\Renderer\GridRendererInterface;
+use Sylius\Component\Grid\Theme\GridThemeEngine;
 use Sylius\Component\Grid\View\GridViewInterface;
 use Sylius\Component\Registry\ServiceRegistryInterface;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
@@ -42,6 +43,7 @@ final class TwigGridRenderer implements GridRendererInterface
         private readonly array $filterTemplates = [],
         private readonly ?OptionsParserInterface $optionsParser = null,
         private readonly ?ActionOptionsParserInterface $actionOptionsParser = null,
+        private readonly ?GridThemeEngine $themeEngine = null,
     ) {
         if (null === $optionsParser) {
             trigger_deprecation(
@@ -80,7 +82,7 @@ final class TwigGridRenderer implements GridRendererInterface
     public function renderAction(GridViewInterface $gridView, Action $action, $data = null)
     {
         $type = $action->getType();
-        $template = $action->getTemplate() ?? $this->actionTemplates[$type] ?? null;
+        $template = $action->getTemplate() ?? $this->actionTemplates[$type] ?? $this->themeEngine?->findTypeTemplate($gridView, 'action', $type);
 
         if (null === $template) {
             throw new \InvalidArgumentException(sprintf('Missing template for action type "%s".', $type));
@@ -101,7 +103,7 @@ final class TwigGridRenderer implements GridRendererInterface
 
     public function renderFilter(GridViewInterface $gridView, Filter $filter)
     {
-        $template = $this->getFilterTemplate($filter);
+        $template = $this->getFilterTemplate($gridView, $filter);
 
         $form = $this->formFactory->createNamed('criteria', FormType::class, [], [
             'allow_extra_fields' => true,
@@ -128,7 +130,7 @@ final class TwigGridRenderer implements GridRendererInterface
     /**
      * @throws \InvalidArgumentException
      */
-    private function getFilterTemplate(Filter $filter): string
+    private function getFilterTemplate(GridViewInterface $gridView, Filter $filter): string
     {
         $template = $filter->getTemplate();
         if (null !== $template) {
@@ -136,10 +138,11 @@ final class TwigGridRenderer implements GridRendererInterface
         }
 
         $type = $filter->getType();
-        if (!isset($this->filterTemplates[$type])) {
+        $template = $this->filterTemplates[$type] ?? $this->themeEngine?->findTypeTemplate($gridView, 'filter', $type);
+        if (null === $template) {
             throw new \InvalidArgumentException(sprintf('Missing template for filter type "%s".', $type));
         }
 
-        return $this->filterTemplates[$type];
+        return $template;
     }
 }

@@ -18,6 +18,8 @@ use Sylius\Bundle\GridBundle\Renderer\TwigBulkActionGridRenderer;
 use Sylius\Bundle\GridBundle\Renderer\TwigGridRenderer;
 use Sylius\Bundle\GridBundle\Twig\BulkActionGridExtension;
 use Sylius\Bundle\GridBundle\Twig\GridExtension;
+use Sylius\Component\Grid\Theme\GridThemeEngine;
+use Sylius\Component\Grid\Twig\GridThemeExtension;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();
@@ -25,6 +27,22 @@ return static function (ContainerConfigurator $container) {
 
     $services->defaults()
         ->public();
+
+    $services->set('sylius_grid.theme_engine', GridThemeEngine::class)
+        ->private()
+        ->args([
+            service('twig'),
+            '%sylius_grid.themes%',
+        ])
+        ->tag('kernel.reset', ['method' => 'reset']);
+
+    $services->alias(GridThemeEngine::class, 'sylius_grid.theme_engine')
+        ->private();
+
+    $services->set('sylius_grid.twig.extension.grid_theme', GridThemeExtension::class)
+        ->private()
+        ->args([service('sylius_grid.theme_engine')])
+        ->tag('twig.extension');
 
     $services->set('sylius.grid.renderer.twig', TwigGridRenderer::class)
         ->args([
@@ -37,6 +55,7 @@ return static function (ContainerConfigurator $container) {
             '%sylius.grid.templates.filter%',
             service('sylius.grid.options_parser'),
             service('sylius.grid.action_options_parser'),
+            service('sylius_grid.theme_engine'),
         ]);
 
     $services->alias('sylius_grid.renderer.twig', 'sylius.grid.renderer.twig');
@@ -47,6 +66,7 @@ return static function (ContainerConfigurator $container) {
             service('twig'),
             '%sylius.grid.templates.bulk_action%',
             service('sylius.grid.action_options_parser'),
+            service('sylius_grid.theme_engine'),
         ]);
 
     $services->alias('sylius_grid.bulk_action_renderer.twig', 'sylius.grid.bulk_action_renderer.twig');

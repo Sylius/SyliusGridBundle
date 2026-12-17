@@ -48,7 +48,7 @@
     },
     "conflict": {
         "twig/twig": "<2.12",
-        "badev/pagerfanta-bundle": "<4.4",
+        "babdev/pagerfanta-bundle": "<4.4",
         "doctrine/dbal": "<2.11",
         "doctrine/doctrine-bundle": "<2.0",
         "doctrine/phpcr-odm": "<1.5",
@@ -60,6 +60,8 @@
         "pagerfanta/doctrine-dbal-adapter": "<3.7",
         "pagerfanta/doctrine-orm-adapter": "<3.7",
         "pagerfanta/pagerfanta": "<3.7",
+        "sylius/twig-extra": "<0.4",
+        "sylius/ui-translations": "<0.16",
         "symfony/expression-language": "<6.4 || >=7.0,<7.2",
         "symfony/ux-live-component": "<2.32"
     },
@@ -83,6 +85,8 @@
         "phpunit/phpunit": "^11.0",
         "rector/rector": "^2.0",
         "sylius-labs/coding-standard": "^4.0",
+        "sylius/twig-extra": "^0.16",
+        "sylius/ui-translations": "^0.16",
         "symfony/asset-mapper": "^6.4 || ^7.2 || ^8.0",
         "symfony/browser-kit": "^6.4 || ^7.2 || ^8.0",
         "symfony/console": "^6.4 || ^7.2 || ^8.0",
@@ -102,6 +106,8 @@
     },
     "suggest": {
         "sylius/currency-bundle": "^1.7",
+        "sylius/twig-extra": "To render the \"data-test-*\" attributes of the grid themes in the test environment",
+        "sylius/ui-translations": "To translate the labels of the grid themes",
         "symfony/expression-language": "To evaluate the \"@=\" expressions of the grid configuration"
     },
     "extra": {

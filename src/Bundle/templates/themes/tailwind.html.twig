@@ -1,0 +1,54 @@
+{#
+ # The Tailwind CSS theme of the grids: it only changes the CSS classes of the default theme.
+ # Use it with "sylius_grid.themes: [tailwind]" or "{% sylius_grid_theme grid 'tailwind' %}", and let Tailwind CSS scan
+ # the templates of the bundle, e.g. with "@source '../../vendor/sylius/grid-bundle/src/Bundle/templates';".
+ # The filters are rendered with "tailwind/_form_theme.html.twig", based on the "tailwind_2_layout.html.twig" form theme of Symfony.
+ #}
+
+{%- block filters_class -%}mb-4 rounded-lg border border-gray-200 p-4{%- endblock -%}
+{%- block filters_fields_class -%}grid gap-4 sm:grid-cols-2 lg:grid-cols-3{%- endblock -%}
+{%- block filter_class -%}min-w-0{%- endblock -%}
+{%- block active_filters_class -%}border-gray-900{%- endblock -%}
+{%- block active_filter_class -%}{%- endblock -%}
+{%- block filters_buttons_class -%}mt-4 flex gap-2{%- endblock -%}
+{%- block filter_button_class -%}rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white hover:bg-gray-700{%- endblock -%}
+{%- block reset_button_class -%}rounded-md border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50{%- endblock -%}
+
+{%- block toolbar_class -%}mb-4 flex flex-wrap items-center gap-2{%- endblock -%}
+{%- block main_actions_class -%}flex gap-2{%- endblock -%}
+{%- block bulk_actions_class -%}flex gap-2{%- endblock -%}
+{%- block limits_class -%}ms-auto inline-flex overflow-hidden rounded-md border border-gray-300 text-sm{%- endblock -%}
+{%- block limit_link_class -%}px-3 py-1 text-gray-700 hover:bg-gray-50{%- endblock -%}
+{%- block current_limit_class -%}bg-gray-900 px-3 py-1 text-white{%- endblock -%}
+
+{%- block table_container_class -%}mb-4 overflow-x-auto rounded-lg border border-gray-200{%- endblock -%}
+{%- block table_class -%}min-w-full text-sm{%- endblock -%}
+{%- block table_header_class -%}bg-gray-50{%- endblock -%}
+{%- block table_header_cell_class -%}px-4 py-3 text-left font-semibold whitespace-nowrap text-gray-900{%- endblock -%}
+{%- block actions_header_cell_class -%}px-4 py-3 text-right font-semibold text-gray-900{%- endblock -%}
+{%- block selection_cell_class -%}w-px px-4 py-3{%- endblock -%}
+{%- block selection_checkbox_class -%}size-4 rounded border-gray-300{%- endblock -%}
+{%- block visually_hidden_class -%}sr-only{%- endblock -%}
+{%- block sort_link_class -%}inline-flex items-center gap-1 hover:underline{%- endblock -%}
+{%- block table_row_class -%}border-t border-gray-200 hover:bg-gray-50{%- endblock -%}
+{%- block table_cell_class -%}px-4 py-3 text-gray-700{%- endblock -%}
+{%- block row_actions_class -%}px-4 py-3 text-right whitespace-nowrap{%- endblock -%}
+{%- block row_actions_content_class -%}inline-flex items-start gap-1{%- endblock -%}
+{%- block row_subactions_class -%}relative inline-block text-left{%- endblock -%}
+{%- block row_subactions_toggle_class -%}cursor-pointer list-none rounded-md border border-gray-300 px-2 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50{%- endblock -%}
+{%- block row_subactions_menu_class -%}absolute right-0 z-10 mt-1 flex flex-col gap-1 rounded-md border border-gray-200 bg-white p-2 shadow-md{%- endblock -%}
+
+{%- block no_results_class -%}rounded-lg border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500{%- endblock -%}
+
+{%- block footer_class -%}mt-4 flex flex-wrap items-center justify-between gap-2{%- endblock -%}
+{%- block results_count_class -%}text-sm text-gray-500{%- endblock -%}
+{%- block pagination_class -%}{%- endblock -%}
+{%- block pagination_list_class -%}flex flex-wrap items-center gap-1 text-sm{%- endblock -%}
+{%- block pagination_item_class -%}{%- endblock -%}
+{%- block current_pagination_item_class -%}{%- endblock -%}
+{%- block disabled_pagination_item_class -%}{%- endblock -%}
+{%- block pagination_ellipsis_class -%}{%- endblock -%}
+{%- block page_link_class -%}block rounded-md px-3 py-1.5 text-gray-700 hover:bg-gray-100{%- endblock -%}
+{%- block current_page_class -%}block rounded-md bg-gray-900 px-3 py-1.5 text-white{%- endblock -%}
+{%- block disabled_page_class -%}block cursor-not-allowed px-3 py-1.5 text-gray-300{%- endblock -%}
+{%- block ellipsis_class -%}block px-2 py-1.5 text-gray-400{%- endblock -%}

@@ -1,0 +1,397 @@
+{#
+ # The default theme of the grids: semantic HTML, without any CSS framework or JavaScript.
+ # Every block is rendered with "sylius_grid_render_block", from the last theme of the grid that defines it, so that
+ # another theme only overrides the blocks it changes:
+ # - the "*_class" blocks render the CSS classes of the elements (e.g. "table_class"), to restyle the grid in one line;
+ # - the "*_attributes" blocks render the behaviour of the links and of the filters form (e.g. their "href"),
+ #   which the live theme overrides to dispatch the actions of the live component;
+ # - the other blocks render the markup.
+ # Every block gets the "fields", "filters", "active_filters", "main_actions", "bulk_actions", "item_actions",
+ # "subitem_actions", "grid_id" and "bulk_form_id" variables (see GridThemeEngine::addSharedVariables()), so that it can
+ # be rendered on its own, e.g. by a Twig hook.
+ #}
+
+{%- block grid -%}
+    <div id="{{ grid_id }}" class="{{ sylius_grid_render_block(grid, 'grid_class') }}" {{ sylius_test_html_attribute('grid', grid.definition.code) }}>
+        {%- if filters is not empty -%}
+            {{ sylius_grid_render_block(grid, 'filters') }}
+        {%- endif -%}
+        {{ sylius_grid_render_block(grid, 'toolbar') }}
+        {%- if grid.data|length > 0 -%}
+            {{ sylius_grid_render_block(grid, 'table') }}
+        {%- else -%}
+            {{ sylius_grid_render_block(grid, 'no_results') }}
+        {%- endif -%}
+        {{ sylius_grid_render_block(grid, 'footer') }}
+    </div>
+{%- endblock grid -%}
+
+{%- block grid_class -%}sylius-grid{%- endblock grid_class -%}
+
+{# Filters #}
+
+{%- block filters -%}
+    <form class="{{ sylius_grid_render_block(grid, 'filters_class') }}{{ active_filters is not empty ? ' ' ~ sylius_grid_render_block(grid, 'active_filters_class') }}" {{ sylius_grid_render_block(grid, 'filters_form_attributes') }} {{ sylius_test_html_attribute('filters-form') }}>
+        <div class="{{ sylius_grid_render_block(grid, 'filters_fields_class') }}">
+            {%- for filter in filters -%}
+                <div class="{{ sylius_grid_render_block(grid, 'filter_class', {filter: filter}) }}{{ filter.name in active_filters ? ' ' ~ sylius_grid_render_block(grid, 'active_filter_class', {filter: filter}) }}">{{ sylius_grid_render_filter(grid, filter) }}</div>
+            {%- endfor -%}
+        </div>
+        {{ sylius_grid_render_block(grid, 'filters_kept_parameters') }}
+        <div class="{{ sylius_grid_render_block(grid, 'filters_buttons_class') }}">
+            <button type="submit" class="{{ sylius_grid_render_block(grid, 'filter_button_class') }}" {{ sylius_test_html_attribute('filter') }}>{{ 'sylius.ui.filter'|trans }}</button>
+            {{ ' ' }}
+            <a class="{{ sylius_grid_render_block(grid, 'reset_button_class') }}" {{ sylius_grid_render_block(grid, 'filters_reset_attributes') }} {{ sylius_test_html_attribute('reset') }}>{{ 'sylius.ui.reset'|trans }}</a>
+        </div>
+    </form>
+{%- endblock filters -%}
+
+{%- block filters_class -%}sylius-grid__filters{%- endblock filters_class -%}
+{%- block active_filters_class -%}sylius-grid__filters--active{%- endblock active_filters_class -%}
+{%- block filters_fields_class -%}sylius-grid__filters-fields{%- endblock filters_fields_class -%}
+{%- block filter_class -%}sylius-grid__filter sylius-grid__filter--{{ filter.name }}{%- endblock filter_class -%}
+{%- block active_filter_class -%}sylius-grid__filter--active{%- endblock active_filter_class -%}
+{%- block filters_buttons_class -%}sylius-grid__filters-buttons{%- endblock filters_buttons_class -%}
+{%- block filter_button_class -%}sylius-grid__filter-button{%- endblock filter_button_class -%}
+{%- block reset_button_class -%}sylius-grid__reset-button{%- endblock reset_button_class -%}
+
+{%- block filters_kept_parameters -%}
+    {#- The filters form must not lose the sorting and the limit of the grid -#}
+    {%- set query = app.request.query.all ?? {} -%}
+    {%- for name, order in query.sorting ?? {} -%}
+        <input type="hidden" name="sorting[{{ name }}]" value="{{ order }}">
+    {%- endfor -%}
+    {%- if query.limit is defined -%}
+        <input type="hidden" name="limit" value="{{ query.limit }}">
+    {%- endif -%}
+{%- endblock filters_kept_parameters -%}
+
+{%- block filters_form_attributes -%}
+    method="get"
+{%- endblock filters_form_attributes -%}
+
+{%- block filters_reset_attributes -%}
+    {%- set query = (app.request.query.all ?? {})|filter((value, name) => name not in ['criteria', 'page']) -%}
+    href="?{{ query|url_encode }}"
+{%- endblock filters_reset_attributes -%}
+
+{# Toolbar: main actions, bulk actions and number of results per page #}
+
+{#- Rendered only when one of its blocks renders something, e.g. not when a theme empties the "main_actions" block
+ # of a grid without bulk actions nor limits -#}
+{%- block toolbar -%}
+    {%- set content -%}
+        {%- if main_actions is not empty -%}
+            {{ sylius_grid_render_block(grid, 'main_actions') }}
+        {%- endif -%}
+        {%- if bulk_actions is not empty -%}
+            {{ sylius_grid_render_block(grid, 'bulk_actions') }}
+        {%- endif -%}
+        {{- sylius_grid_render_block(grid, 'limits') -}}
+    {%- endset -%}
+    {%- if content|trim is not empty -%}
+        <div class="{{ sylius_grid_render_block(grid, 'toolbar_class') }}">{{ content }}</div>
+    {%- endif -%}
+{%- endblock toolbar -%}
+
+{%- block toolbar_class -%}sylius-grid__toolbar{%- endblock toolbar_class -%}
+
+{#- A theme rendering the main actions elsewhere (e.g. in the header of the page) empties this block -#}
+{%- block main_actions -%}
+    <div class="{{ sylius_grid_render_block(grid, 'main_actions_class') }}" {{ sylius_test_html_attribute('main-actions') }}>
+        {%~ for action in main_actions ~%}
+            {{ sylius_grid_render_action(grid, action, null) }}
+        {%~ endfor ~%}
+    </div>
+{%- endblock main_actions -%}
+
+{%- block main_actions_class -%}sylius-grid__main-actions{%- endblock main_actions_class -%}
+
+{%- block bulk_actions -%}
+    <div class="{{ sylius_grid_render_block(grid, 'bulk_actions_class') }}" {{ sylius_test_html_attribute('bulk-actions') }}>
+        {%~ for action in bulk_actions ~%}
+            {{ sylius_grid_render_bulk_action(grid, action, null) }}
+        {%~ endfor ~%}
+    </div>
+    {{- sylius_grid_render_block(grid, 'bulk_form') -}}
+{%- endblock bulk_actions -%}
+
+{#- An empty form, outside of the bulk actions so that they can hold forms of their own (e.g. in a confirmation modal):
+ # the buttons of the bulk actions and the checkboxes of the rows belong to it through their "form" attribute -#}
+{%- block bulk_form -%}
+    <form id="{{ bulk_form_id }}" method="post" hidden></form>
+{%- endblock bulk_form -%}
+
+{%- block bulk_actions_class -%}sylius-grid__bulk-actions{%- endblock bulk_actions_class -%}
+
+{#- Rendered only for a paginated grid having several limits. The "~" whitespace control keeps a line break between
+ # the links, rendered as a space -#}
+{%- block limits -%}
+    {%- if grid.definition.limits|length > 1 and grid.data.maxPerPage is defined -%}
+        <nav class="{{ sylius_grid_render_block(grid, 'limits_class') }}" aria-label="{{ 'sylius.ui.pagination.results_per_page'|trans }}" {{ sylius_test_html_attribute('limits') }}>
+            {%~ for limit in grid.definition.limits ~%}
+                {%~ if limit == grid.data.maxPerPage ~%}
+                    <span class="{{ sylius_grid_render_block(grid, 'current_limit_class') }}" aria-current="true">{{ limit }}</span>
+                {%~ else ~%}
+                    <a class="{{ sylius_grid_render_block(grid, 'limit_link_class') }}" {{ sylius_grid_render_block(grid, 'limit_link_attributes', {limit: limit}) }}>{{ limit }}</a>
+                {%~ endif ~%}
+            {%~ endfor ~%}
+        </nav>
+    {%- endif -%}
+{%- endblock limits -%}
+
+{%- block limits_class -%}sylius-grid__limits{%- endblock limits_class -%}
+{%- block limit_link_class -%}sylius-grid__limit{%- endblock limit_link_class -%}
+{%- block current_limit_class -%}sylius-grid__limit sylius-grid__limit--current{%- endblock current_limit_class -%}
+
+{%- block limit_link_attributes -%}
+    {%- set query = (app.request.query.all ?? {})|filter((value, name) => name != 'page') -%}
+    href="?{{ query|merge({limit: limit})|url_encode }}"
+{%- endblock limit_link_attributes -%}
+
+{# Table #}
+
+{%- block table -%}
+    <div class="{{ sylius_grid_render_block(grid, 'table_container_class') }}">
+        <table class="{{ sylius_grid_render_block(grid, 'table_class') }}" {{ sylius_test_html_attribute('grid-table') }}>
+            <thead class="{{ sylius_grid_render_block(grid, 'table_header_class') }}">
+                {{ sylius_grid_render_block(grid, 'table_header_row') }}
+            </thead>
+            <tbody {{ sylius_test_html_attribute('grid-table-body') }}>
+                {%- for row in grid.data -%}
+                    {{ sylius_grid_render_block(grid, 'table_row', {row: row}) }}
+                {%- endfor -%}
+            </tbody>
+        </table>
+    </div>
+{%- endblock table -%}
+
+{%- block table_container_class -%}sylius-grid__table-container{%- endblock table_container_class -%}
+{%- block table_class -%}sylius-grid__table{%- endblock table_class -%}
+{%- block table_header_class -%}sylius-grid__table-header{%- endblock table_header_class -%}
+
+{%- block table_header_row -%}
+    <tr>
+        {%- if bulk_actions is not empty -%}
+            {{ sylius_grid_render_block(grid, 'selection_header_cell') }}
+        {%- endif -%}
+        {%- for field in fields -%}
+            {{ sylius_grid_render_block(grid, 'table_header_cell', {field: field}) }}
+        {%- endfor -%}
+        {%- if item_actions is not empty or subitem_actions is not empty -%}
+            {{ sylius_grid_render_block(grid, 'actions_header_cell') }}
+        {%- endif -%}
+    </tr>
+{%- endblock table_header_row -%}
+
+{#- Without JavaScript, the selection column has no "select all" checkbox: a script can add one by overriding this block -#}
+{%- block selection_header_cell -%}
+    <th class="{{ sylius_grid_render_block(grid, 'selection_cell_class') }}"><span class="{{ sylius_grid_render_block(grid, 'visually_hidden_class') }}">{{ 'sylius.ui.select'|trans }}</span></th>
+{%- endblock selection_header_cell -%}
+
+{%- block actions_header_cell -%}
+    <th class="{{ sylius_grid_render_block(grid, 'actions_header_cell_class') }}">{{ 'sylius.ui.actions'|trans }}</th>
+{%- endblock actions_header_cell -%}
+
+{%- block table_header_cell -%}
+    {%- set is_sorted = field.sortable and grid.isSortedBy(field.name) -%}
+    {%- set order = is_sorted ? grid.sortingOrder(field.name) : null -%}
+    {%- set field_class = field.options.vars.th_class ?? null -%}
+    <th class="{{ sylius_grid_render_block(grid, 'table_header_cell_class') }}{{ field_class ? ' ' ~ field_class }}"
+        {%- if is_sorted %} aria-sort="{{ order == 'desc' ? 'descending' : 'ascending' }}"{% endif %}
+        {{ sylius_test_html_attribute('header', field.name) }}>
+        {%- if field.sortable -%}
+            <a class="{{ sylius_grid_render_block(grid, 'sort_link_class') }}" {{ sylius_grid_render_block(grid, 'sort_link_attributes', {field: field, order: is_sorted and order == 'asc' ? 'desc' : 'asc'}) }}>
+                {{- field.label|trans -}}
+                {{- sylius_grid_render_block(grid, 'sort_indicator', {field: field, order: order}) -}}
+            </a>
+        {%- else -%}
+            {{ field.label|trans }}
+        {%- endif -%}
+    </th>
+{%- endblock table_header_cell -%}
+
+{%- block table_header_cell_class -%}sylius-grid__header sylius-grid__header--{{ field.name }}{%- endblock table_header_cell_class -%}
+{%- block actions_header_cell_class -%}sylius-grid__header sylius-grid__header--actions{%- endblock actions_header_cell_class -%}
+{%- block selection_cell_class -%}sylius-grid__selection{%- endblock selection_cell_class -%}
+{%- block visually_hidden_class -%}sylius-grid__visually-hidden{%- endblock visually_hidden_class -%}
+{%- block sort_link_class -%}sylius-grid__sort-link{%- endblock sort_link_class -%}
+
+{%- block sort_link_attributes -%}
+    {%- set query = (app.request.query.all ?? {})|filter((value, name) => name not in ['sorting', 'page']) -%}
+    href="?{{ query|merge({sorting: {(field.name): order}})|url_encode }}"
+{%- endblock sort_link_attributes -%}
+
+{%- block sort_indicator -%}
+    {%- if order == 'asc' %} <span aria-hidden="true">↑</span>{% elseif order == 'desc' %} <span aria-hidden="true">↓</span>{% endif -%}
+{%- endblock sort_indicator -%}
+
+{%- block table_row -%}
+    <tr class="{{ sylius_grid_render_block(grid, 'table_row_class') }}" {{ sylius_test_html_attribute('row') }} {{ sylius_test_html_attribute('resource-id', row.id ?? null) }}>
+        {%- if bulk_actions is not empty -%}
+            {{ sylius_grid_render_block(grid, 'selection_cell') }}
+        {%- endif -%}
+        {%- for field in fields -%}
+            {{ sylius_grid_render_block(grid, 'table_cell', {field: field}) }}
+        {%- endfor -%}
+        {%- if item_actions is not empty or subitem_actions is not empty -%}
+            {{ sylius_grid_render_block(grid, 'row_actions') }}
+        {%- endif -%}
+    </tr>
+{%- endblock table_row -%}
+
+{%- block table_row_class -%}sylius-grid__row{%- endblock table_row_class -%}
+
+{%- block selection_cell -%}
+    <td class="{{ sylius_grid_render_block(grid, 'selection_cell_class') }}">
+        {%- if row.id is defined -%}
+            <input type="checkbox" class="{{ sylius_grid_render_block(grid, 'selection_checkbox_class') }}" {{ sylius_grid_render_block(grid, 'selection_checkbox_attributes') }} aria-label="{{ 'sylius.ui.select'|trans }}">
+        {%- endif -%}
+    </td>
+{%- endblock selection_cell -%}
+
+{#- The checkbox submits the id of the row with the bulk actions form -#}
+{%- block selection_checkbox_attributes -%}
+    name="ids[]" value="{{ row.id }}" form="{{ bulk_form_id }}"
+{%- endblock selection_checkbox_attributes -%}
+{%- block selection_checkbox_class -%}sylius-grid__selection-checkbox{%- endblock selection_checkbox_class -%}
+
+{%- block table_cell -%}
+    {%- set field_class = field.options.vars.td_class ?? null -%}
+    <td class="{{ sylius_grid_render_block(grid, 'table_cell_class') }}{{ field_class ? ' ' ~ field_class }}" {{ sylius_test_html_attribute(field.name) }}>{{ sylius_grid_render_field(grid, field, row) }}</td>
+{%- endblock table_cell -%}
+
+{%- block table_cell_class -%}sylius-grid__cell sylius-grid__cell--{{ field.name }}{%- endblock table_cell_class -%}
+
+{%- block row_actions -%}
+    <td class="{{ sylius_grid_render_block(grid, 'row_actions_class') }}" {{ sylius_test_html_attribute('actions') }}>
+        <div class="{{ sylius_grid_render_block(grid, 'row_actions_content_class') }}">
+            {%~ for action in item_actions ~%}
+                {{ sylius_grid_render_action(grid, action, row) }}
+            {%~ endfor ~%}
+            {%- if subitem_actions is not empty -%}
+                {{ sylius_grid_render_block(grid, 'row_subactions') }}
+            {%- endif -%}
+        </div>
+    </td>
+{%- endblock row_actions -%}
+
+{%- block row_actions_class -%}sylius-grid__actions{%- endblock row_actions_class -%}
+{%- block row_actions_content_class -%}sylius-grid__actions-content{%- endblock row_actions_content_class -%}
+
+{#- The "subitem" actions, in a disclosure widget that needs no JavaScript -#}
+{%- block row_subactions -%}
+    <details class="{{ sylius_grid_render_block(grid, 'row_subactions_class') }}" {{ sylius_test_html_attribute('subitem-actions') }}>
+        <summary class="{{ sylius_grid_render_block(grid, 'row_subactions_toggle_class') }}">{{ 'sylius.ui.more'|trans }}</summary>
+        <div class="{{ sylius_grid_render_block(grid, 'row_subactions_menu_class') }}">
+            {%~ for action in subitem_actions ~%}
+                {{ sylius_grid_render_action(grid, action, row) }}
+            {%~ endfor ~%}
+        </div>
+    </details>
+{%- endblock row_subactions -%}
+
+{%- block row_subactions_class -%}sylius-grid__subactions{%- endblock row_subactions_class -%}
+{%- block row_subactions_toggle_class -%}sylius-grid__subactions-toggle{%- endblock row_subactions_toggle_class -%}
+{%- block row_subactions_menu_class -%}sylius-grid__subactions-menu{%- endblock row_subactions_menu_class -%}
+
+{%- block no_results -%}
+    <p class="{{ sylius_grid_render_block(grid, 'no_results_class') }}" {{ sylius_test_html_attribute('no-results') }}>{{ 'sylius.ui.no_results'|trans }}</p>
+{%- endblock no_results -%}
+
+{%- block no_results_class -%}sylius-grid__no-results{%- endblock no_results_class -%}
+
+{# Pagination: a list of pages, each item having a link or, for the current page, a text #}
+
+{%- block footer -%}
+    {%- if grid.data|length > 0 -%}
+        <div class="{{ sylius_grid_render_block(grid, 'footer_class') }}">
+            {{- sylius_grid_render_block(grid, 'results_count') -}}
+            {{- sylius_grid_render_block(grid, 'pagination') -}}
+        </div>
+    {%- endif -%}
+{%- endblock footer -%}
+
+{%- block footer_class -%}sylius-grid__footer{%- endblock footer_class -%}
+
+{%- block results_count -%}
+    {%- set pager = grid.data -%}
+    {%- if pager.nbResults is defined -%}
+        {%- set from = (pager.currentPage - 1) * pager.maxPerPage + 1 -%}
+        {%- set to = min(pager.currentPage * pager.maxPerPage, pager.nbResults) -%}
+        <p class="{{ sylius_grid_render_block(grid, 'results_count_class') }}" {{ sylius_test_html_attribute('results-count') }}>
+            {{- 'sylius.ui.pagination.number_of_results'|trans({'%from%': from, '%to%': to, '%total%': pager.nbResults, '%count%': pager.nbResults}) -}}
+        </p>
+    {%- endif -%}
+{%- endblock results_count -%}
+
+{%- block results_count_class -%}sylius-grid__results-count{%- endblock results_count_class -%}
+
+{%- block pagination -%}
+    {%- set pager = grid.data -%}
+    {%- if pager.haveToPaginate is defined and pager.haveToPaginate -%}
+        {%- set current = pager.currentPage -%}
+        {%- set last = pager.nbPages -%}
+        {%- set first_shown = max(1, current - 2) -%}
+        {%- set last_shown = min(last, current + 2) -%}
+        <nav class="{{ sylius_grid_render_block(grid, 'pagination_class') }}" aria-label="{{ 'sylius.ui.pagination.label'|trans }}" {{ sylius_test_html_attribute('pagination') }}>
+            <ul class="{{ sylius_grid_render_block(grid, 'pagination_list_class') }}">
+                {%- if pager.hasPreviousPage -%}
+                    {{ sylius_grid_render_block(grid, 'pagination_item', {page: pager.previousPage, label: 'sylius.ui.previous'|trans, rel: 'prev'}) }}
+                {%- else -%}
+                    {{ sylius_grid_render_block(grid, 'pagination_item', {page: null, label: 'sylius.ui.previous'|trans, rel: 'prev', is_disabled: true}) }}
+                {%- endif -%}
+                {%- if first_shown > 1 -%}
+                    {{ sylius_grid_render_block(grid, 'pagination_item', {page: 1}) }}
+                    {%- if first_shown > 2 -%}{{ sylius_grid_render_block(grid, 'pagination_ellipsis') }}{%- endif -%}
+                {%- endif -%}
+                {%- for page in first_shown..last_shown -%}
+                    {{ sylius_grid_render_block(grid, 'pagination_item', {page: page, is_current: page == current}) }}
+                {%- endfor -%}
+                {%- if last_shown < last -%}
+                    {%- if last_shown < last - 1 -%}{{ sylius_grid_render_block(grid, 'pagination_ellipsis') }}{%- endif -%}
+                    {{ sylius_grid_render_block(grid, 'pagination_item', {page: last}) }}
+                {%- endif -%}
+                {%- if pager.hasNextPage -%}
+                    {{ sylius_grid_render_block(grid, 'pagination_item', {page: pager.nextPage, label: 'sylius.ui.next'|trans, rel: 'next'}) }}
+                {%- else -%}
+                    {{ sylius_grid_render_block(grid, 'pagination_item', {page: null, label: 'sylius.ui.next'|trans, rel: 'next', is_disabled: true}) }}
+                {%- endif -%}
+            </ul>
+        </nav>
+    {%- endif -%}
+{%- endblock pagination -%}
+
+{#- The previous and next items ("rel") are disabled ("is_disabled") on the first and last pages: only a link gets the "rel" attribute -#}
+{%- block pagination_item -%}
+    {%- set is_current = is_current ?? false -%}
+    {%- set is_disabled = is_disabled ?? false -%}
+    <li class="{{ sylius_grid_render_block(grid, is_current ? 'current_pagination_item_class' : (is_disabled ? 'disabled_pagination_item_class' : 'pagination_item_class')) }}">
+        {%- if is_current -%}
+            <span class="{{ sylius_grid_render_block(grid, 'current_page_class') }}" aria-current="page">{{ page }}</span>
+        {%- elseif is_disabled -%}
+            <span class="{{ sylius_grid_render_block(grid, 'disabled_page_class') }}" aria-disabled="true">{{ label }}</span>
+        {%- else -%}
+            <a class="{{ sylius_grid_render_block(grid, 'page_link_class') }}"{% if rel ?? null %} rel="{{ rel }}"{% endif %} {{ sylius_grid_render_block(grid, 'page_link_attributes') }}>{{ label ?? page }}</a>
+        {%- endif -%}
+    </li>
+{%- endblock pagination_item -%}
+
+{%- block pagination_ellipsis -%}
+    <li class="{{ sylius_grid_render_block(grid, 'pagination_ellipsis_class') }}" aria-hidden="true"><span class="{{ sylius_grid_render_block(grid, 'ellipsis_class') }}">…</span></li>
+{%- endblock pagination_ellipsis -%}
+
+{%- block pagination_class -%}sylius-grid__pagination{%- endblock pagination_class -%}
+{%- block pagination_list_class -%}sylius-grid__pages{%- endblock pagination_list_class -%}
+{%- block pagination_item_class -%}sylius-grid__page{%- endblock pagination_item_class -%}
+{%- block current_pagination_item_class -%}sylius-grid__page sylius-grid__page--current{%- endblock current_pagination_item_class -%}
+{%- block disabled_pagination_item_class -%}sylius-grid__page sylius-grid__page--disabled{%- endblock disabled_pagination_item_class -%}
+{%- block pagination_ellipsis_class -%}sylius-grid__page sylius-grid__page--ellipsis{%- endblock pagination_ellipsis_class -%}
+{%- block page_link_class -%}sylius-grid__page-link{%- endblock page_link_class -%}
+{%- block current_page_class -%}sylius-grid__page-link{%- endblock current_page_class -%}
+{%- block disabled_page_class -%}sylius-grid__page-link{%- endblock disabled_page_class -%}
+{%- block ellipsis_class -%}sylius-grid__page-link{%- endblock ellipsis_class -%}
+
+{%- block page_link_attributes -%}
+    href="?{{ (app.request.query.all ?? {})|merge({page: page})|url_encode }}"
+{%- endblock page_link_attributes -%}

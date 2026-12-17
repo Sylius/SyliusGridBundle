@@ -1,0 +1,11 @@
+{#
+ # A button of the bulk actions form (see the "bulk_actions" block), which submits the selected ids to its URL.
+ # The "bulk_form_id" variable is the id of the form, given by the renderer (see GridThemeEngine::getBulkFormId()).
+ # The "action_class" block lets the other themes extend this template to restyle the action.
+ #}
+{% set link = (options ?? action.options).link ?? {} %}
+{% set url = link.url ?? (link.route is defined ? path(link.route, link.parameters ?? {}) : null) %}
+
+<button type="submit" form="{{ bulk_form_id }}" formaction="{{ url }}" class="{% block action_class %}sylius-grid__bulk-action sylius-grid__bulk-action--{{ action.type }}{% endblock %}" {% if url is empty %}disabled{% endif %} {{ sylius_test_html_attribute('bulk-action', action.name) }}>
+    {{- (action.label ?? action.name)|trans -}}
+</button>
