@@ -51,9 +51,15 @@ final class ExpressionBuilder implements MemberOfAwareExpressionBuilderInterface
         return $this->queryBuilder->expr()->orX(...$expressions);
     }
 
+    /**
+     * The value is bound, the field and the operator are put into the query as they are.
+     */
     public function comparison(string $field, string $operator, $value)
     {
-        return new Comparison($field, $operator, $value);
+        $parameterName = $this->getParameterName($field);
+        $this->queryBuilder->setParameter($parameterName, $value);
+
+        return new Comparison($field, $operator, ':' . $parameterName);
     }
 
     public function equals(string $field, $value)
@@ -116,8 +122,10 @@ final class ExpressionBuilder implements MemberOfAwareExpressionBuilderInterface
     public function memberOf($value, string $field)
     {
         $field = $this->adjustField($field);
+        $parameterName = $this->getParameterName($field);
+        $this->queryBuilder->setParameter($parameterName, $value);
 
-        return $this->queryBuilder->expr()->isMemberOf($value, $this->resolveFieldByAddingJoins($field));
+        return $this->queryBuilder->expr()->isMemberOf(':' . $parameterName, $this->resolveFieldByAddingJoins($field));
     }
 
     public function in(string $field, array $values)
@@ -184,7 +192,7 @@ final class ExpressionBuilder implements MemberOfAwareExpressionBuilderInterface
 
     private function getParameterName(string $field): string
     {
-        $parameterName = str_replace('.', '_', $field);
+        $parameterName = (string) preg_replace('/\W/', '_', $field);
 
         $i = 1;
         while ($this->hasParameterName($parameterName)) {

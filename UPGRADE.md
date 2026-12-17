@@ -1,5 +1,32 @@
 ## UPGRADE FOR `1.16.x`
 
+### FROM `1.16.2` TO `1.16.3`
+
+### Expression builders
+
+The Doctrine expression builders now bind the values they receive instead of putting them into the query:
+
+| Driver          | Methods                           |
+|-----------------|-----------------------------------|
+| `doctrine/dbal` | `in()`, `notIn()`, `comparison()` |
+| `doctrine/orm`  | `memberOf()`, `comparison()`      |
+
+Grids configured with the built-in filters need no changes.
+A custom filter that passed a query fragment as a value to one of these methods, such as a placeholder,
+an already quoted literal or another field, has to pass the raw value instead:
+
+```diff
+- $expressionBuilder->in('state', [$connection->quote('new'), $connection->quote('paid')]);
++ $expressionBuilder->in('state', ['new', 'paid']);
+```
+
+To compare a field with a query fragment, restrict the data source with your own expression:
+
+```diff
+- $dataSource->restrict($expressionBuilder->comparison('o.createdAt', '<', 'o.updatedAt'));
++ $dataSource->restrict('o.createdAt < o.updatedAt');
+```
+
 ### FROM `1.15.x` TO `1.16.x`
 
 ### Grid builder
