@@ -78,7 +78,7 @@ final class DefaultGridBuilder implements DefaultGridBuilderInterface
 
                 return true;
             })
-            ->setDefault('limits', [10, 25, 50])
+            ->setDefault('limits', [])
             ->setAllowedTypes('limits', 'int[]')
             ->setDefault('boolean_template', null)
             ->setAllowedTypes('boolean_template', ['null', 'string'])

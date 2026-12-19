@@ -121,6 +121,31 @@ decorating a new alias only replaces the alias, so the services that inject the 
 | `sylius.twig.extension.bulk_action_grid`     | `sylius_grid.twig.extension.bulk_action_grid` |
 | `sylius.twig.extension.grid`                 | `sylius_grid.twig.extension.grid`             |
 
+### Default pagination limits
+
+The pagination limits of the grids which do not define any limits can now be configured for all grids at once:
+
+```yaml
+sylius_grid:
+    defaults:
+        limits: [20, 50, 100]
+```
+
+They default to `[10, 25, 50]`, the limits the YAML grids already had. The limits of a grid always take precedence, and an empty list of limits counts as no limits.
+
+This changes the following behaviors:
+
+* The PHP grids (`#[AsGrid]` and the grids registered as services) which do not call `setLimits()` had no limits:
+  no number of results selector, and at most 10 items per page. They now use the default limits.
+  To keep the previous behavior for such a grid, call `setLimits([10])` on it.
+* A grid extending another grid now inherits its limits when it does not define any. When it does, its limits replace the parent ones
+  instead of being merged with them by index: for instance, `[10, 25, 50]` over `[5, 15, 30, 60]` gave `[10, 25, 50, 60]`, and now gives `[10, 25, 50]`.
+* The default grid uses the default limits when `sylius_grid.default_grid.limits` is not configured, instead of its own `[10, 25, 50]`.
+* In the processed configuration (e.g. the `sylius.grids_definitions` parameter), `limits` is now `[]` instead of `[10, 25, 50]` when a grid does not define it.
+
+`Sylius\Component\Grid\Definition\ArrayToDefinitionConverter` has a new optional `$defaultLimits` constructor argument.
+Without it, the grids which do not define any limits keep having none, as before.
+
 ## UPGRADE FOR `1.16.x`
 
 ### FROM `1.16.2` TO `1.16.3`
