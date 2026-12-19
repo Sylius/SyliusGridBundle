@@ -147,6 +147,7 @@ final class DefaultGridProviderTest extends TestCase
         array $defaultOptions = [],
         ?DefaultGridActionsResolverInterface $actionsResolver = null,
         GridMutatorCollection $mutatorCollection = new GridMutatorCollection(),
+        array $defaultLimits = [10, 25, 50],
     ): DefaultGridProvider {
         $fieldGuesser = new InMemoryFieldGuesser([
             Movie::class => [
@@ -156,7 +157,7 @@ final class DefaultGridProviderTest extends TestCase
         ]);
 
         return new DefaultGridProvider(
-            new ArrayToDefinitionConverter(new EventDispatcher()),
+            new ArrayToDefinitionConverter(new EventDispatcher(), $defaultLimits),
             $fieldGuesser,
             new DefaultGridBuilder($fieldGuesser),
             /** @phpstan-ignore argument.type */
@@ -164,5 +165,13 @@ final class DefaultGridProviderTest extends TestCase
             $actionsResolver,
             $mutatorCollection,
         );
+    }
+
+    #[Test]
+    public function it_uses_the_global_default_limits_when_the_default_grid_has_no_limits(): void
+    {
+        $grid = $this->createProvider(defaultLimits: [20, 50])->get(Movie::class);
+
+        $this->assertSame([20, 50], $grid->getLimits());
     }
 }

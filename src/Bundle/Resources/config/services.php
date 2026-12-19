@@ -87,7 +87,10 @@ return static function (ContainerConfigurator $container) {
     $services->alias(DataExtractorInterface::class, 'sylius.grid.data_extractor.property_access');
 
     $services->set('sylius.grid.array_to_definition_converter', ArrayToDefinitionConverter::class)
-        ->args([service('event_dispatcher')]);
+        ->args([
+            service('event_dispatcher'),
+            '%sylius_grid.defaults.limits%',
+        ]);
 
     $services->alias('sylius_grid.array_to_definition_converter', 'sylius.grid.array_to_definition_converter');
     $services->alias(ArrayToDefinitionConverterInterface::class, 'sylius.grid.array_to_definition_converter');

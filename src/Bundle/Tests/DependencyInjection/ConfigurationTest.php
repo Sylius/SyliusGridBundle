@@ -40,7 +40,7 @@ final class ConfigurationTest extends TestCase
                             'options' => [],
                         ],
                         'sorting' => [],
-                        'limits' => [10, 25, 50],
+                        'limits' => [],
                         'fields' => [],
                         'filters' => [],
                         'actions' => [],
@@ -298,6 +298,41 @@ final class ConfigurationTest extends TestCase
     }
 
     #[Test]
+    public function it_has_default_limits(): void
+    {
+        $this->assertProcessedConfigurationEquals(
+            [[]],
+            ['defaults' => ['limits' => [10, 25, 50]]],
+            'defaults',
+        );
+    }
+
+    #[Test]
+    public function it_replaces_default_limits_instead_of_merging_them(): void
+    {
+        $this->assertProcessedConfigurationEquals(
+            [
+                ['defaults' => ['limits' => [10, 25, 50, 100]]],
+                ['defaults' => ['limits' => [20, 40]]],
+            ],
+            ['defaults' => ['limits' => [20, 40]]],
+            'defaults.limits',
+        );
+    }
+
+    #[Test]
+    public function its_default_limits_can_only_be_a_collection_of_positive_integers(): void
+    {
+        $this->assertConfigurationIsValid([['defaults' => ['limits' => []]]]);
+        $this->assertConfigurationIsValid([['defaults' => ['limits' => [5, 15]]]]);
+
+        $this->assertPartialConfigurationIsInvalid([['defaults' => ['limits' => [0, 10]]]], 'defaults');
+        $this->assertPartialConfigurationIsInvalid([['defaults' => ['limits' => [-10]]]], 'defaults');
+        $this->assertPartialConfigurationIsInvalid([['defaults' => ['limits' => [10.0]]]], 'defaults');
+        $this->assertPartialConfigurationIsInvalid([['defaults' => ['limits' => ['surprise!']]]], 'defaults');
+    }
+
+    #[Test]
     public function it_has_default_grid_defaults(): void
     {
         $this->assertProcessedConfigurationEquals(
@@ -305,7 +340,7 @@ final class ConfigurationTest extends TestCase
             [
                 'default_grid' => [
                     'actions' => ['create', 'update', 'delete', 'bulk_delete'],
-                    'limits' => [10, 25, 50],
+                    'limits' => [],
                     'boolean_template' => null,
                     'search_filter' => true,
                 ],

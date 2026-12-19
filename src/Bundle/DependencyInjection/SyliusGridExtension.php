@@ -68,6 +68,11 @@ final class SyliusGridExtension extends Extension
 
         $container->setParameter('sylius_grid.default_grid', $defaultGrid);
 
+        /** @var array{limits: list<int>} $defaults */
+        $defaults = $config['defaults'];
+
+        $container->setParameter('sylius_grid.defaults.limits', $defaults['limits']);
+
         $container->setAlias('sylius.grid.renderer', 'sylius.grid.renderer.twig');
         $container->setAlias('sylius.grid.bulk_action_renderer', 'sylius.grid.bulk_action_renderer.twig');
         $container->setAlias('sylius.grid.data_extractor', 'sylius.grid.data_extractor.property_access');
