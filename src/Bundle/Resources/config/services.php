@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Sylius\Bundle\GridBundle\Command\DebugGridCommand;
+use Sylius\Bundle\GridBundle\Command\GridTuiCommand;
 use Sylius\Bundle\GridBundle\Maker\MakeGrid;
 use Sylius\Bundle\GridBundle\Parser\ActionOptionsParser;
 use Sylius\Bundle\GridBundle\Parser\ActionOptionsParserInterface;
@@ -22,6 +23,9 @@ use Sylius\Bundle\GridBundle\Parser\OptionsParserInterface;
 use Sylius\Bundle\GridBundle\Provider\ServiceGridProvider;
 use Sylius\Bundle\GridBundle\Registry\GridRegistry;
 use Sylius\Bundle\GridBundle\Registry\GridRegistryInterface;
+use Sylius\Bundle\GridBundle\Tui\DoctrineDataRefresher;
+use Sylius\Bundle\GridBundle\Tui\FieldRenderer;
+use Sylius\Bundle\GridBundle\Tui\GridCodesProvider;
 use Sylius\Component\Grid\Attribute\AsExpressionFunctionProvider;
 use Sylius\Component\Grid\Attribute\AsExpressionVariables;
 use Sylius\Component\Grid\Configuration\GridConfigurationExtender;
@@ -60,6 +64,21 @@ use Sylius\Component\Grid\Sanitizing\ParametersSanitizer;
 use Sylius\Component\Grid\Sanitizing\ParametersSanitizerInterface;
 use Sylius\Component\Grid\Sorting\Sorter;
 use Sylius\Component\Grid\Sorting\SorterInterface;
+use Sylius\Component\Grid\Tui\AutocompleteSearch;
+use Sylius\Component\Grid\Tui\ChoiceSearchInterface;
+use Sylius\Component\Grid\Tui\DataRefresherInterface;
+use Sylius\Component\Grid\Tui\FieldRendererInterface;
+use Sylius\Component\Grid\Tui\FormInputs;
+use Sylius\Component\Grid\Tui\FormInputsInterface;
+use Sylius\Component\Grid\Tui\GridBrowser;
+use Sylius\Component\Grid\Tui\GridBrowserInterface;
+use Sylius\Component\Grid\Tui\GridCodesProviderInterface;
+use Sylius\Component\Grid\Tui\GridFilters;
+use Sylius\Component\Grid\Tui\GridFiltersInterface;
+use Sylius\Component\Grid\Tui\GridPageLoader;
+use Sylius\Component\Grid\Tui\GridPageLoaderInterface;
+use Sylius\Component\Grid\Tui\ObjectProperties;
+use Sylius\Component\Grid\Tui\ObjectPropertiesInterface;
 use Sylius\Component\Grid\Validation\FieldValidator;
 use Sylius\Component\Grid\Validation\FieldValidatorInterface;
 use Sylius\Component\Grid\Validation\SortingParametersValidator;
@@ -270,6 +289,82 @@ return static function (ContainerConfigurator $container) {
         ->tag('console.command');
 
     $services->alias('sylius_grid.console.command.grid_debug', 'sylius.grid.console.command.grid_debug');
+
+    $services->set('sylius_grid.tui.grid_codes_provider', GridCodesProvider::class)
+        ->args([
+            tagged_locator('sylius.grid'),
+            '%sylius.grids_definitions%',
+        ]);
+
+    $services->alias(GridCodesProviderInterface::class, 'sylius_grid.tui.grid_codes_provider');
+
+    $services->set('sylius_grid.tui.field_renderer', FieldRenderer::class)
+        ->args([
+            service('sylius.registry.grid_field'),
+            service('sylius.grid.options_parser'),
+        ]);
+
+    $services->alias(FieldRendererInterface::class, 'sylius_grid.tui.field_renderer');
+
+    $services->set('sylius_grid.tui.choice_search', AutocompleteSearch::class)
+        ->args([
+            service('ux.autocomplete.autocompleter_registry')->nullOnInvalid(),
+            service('ux.autocomplete.results_executor')->nullOnInvalid(),
+        ]);
+
+    $services->alias(ChoiceSearchInterface::class, 'sylius_grid.tui.choice_search');
+
+    $services->set('sylius_grid.tui.form_inputs', FormInputs::class)
+        ->args([
+            service('translator')->nullOnInvalid(),
+            service('sylius_grid.tui.choice_search'),
+        ]);
+
+    $services->alias(FormInputsInterface::class, 'sylius_grid.tui.form_inputs');
+
+    $services->set('sylius_grid.tui.filters', GridFilters::class)
+        ->args([
+            service('form.factory')->nullOnInvalid(),
+            service('sylius.form_registry.grid_filter'),
+            service('sylius_grid.tui.form_inputs'),
+        ]);
+
+    $services->alias(GridFiltersInterface::class, 'sylius_grid.tui.filters');
+
+    $services->set('sylius_grid.tui.data_refresher', DoctrineDataRefresher::class)
+        ->args([service('doctrine')->nullOnInvalid()]);
+
+    $services->alias(DataRefresherInterface::class, 'sylius_grid.tui.data_refresher');
+
+    $services->set('sylius_grid.tui.page_loader', GridPageLoader::class)
+        ->args([
+            service('sylius_grid.tui.grid_codes_provider'),
+            service('sylius.grid.provider'),
+            service('sylius.grid.view_factory'),
+            service('sylius_grid.tui.field_renderer'),
+            service('translator')->nullOnInvalid(),
+            service('sylius_grid.tui.filters'),
+            service('sylius_grid.tui.data_refresher'),
+        ]);
+
+    $services->alias(GridPageLoaderInterface::class, 'sylius_grid.tui.page_loader');
+
+    $services->set('sylius_grid.tui.object_properties', ObjectProperties::class)
+        ->args([service('property_accessor')]);
+
+    $services->alias(ObjectPropertiesInterface::class, 'sylius_grid.tui.object_properties');
+
+    $services->set('sylius_grid.tui.browser', GridBrowser::class)
+        ->args([
+            service('sylius_grid.tui.page_loader'),
+            service('sylius_grid.tui.object_properties'),
+        ]);
+
+    $services->alias(GridBrowserInterface::class, 'sylius_grid.tui.browser');
+
+    $services->set('sylius_grid.console.command.grid_tui', GridTuiCommand::class)
+        ->args([service('sylius_grid.tui.browser')])
+        ->tag('console.command');
 
     $services->set('sylius.grid.options_parser', OptionsParser::class)
         ->private();

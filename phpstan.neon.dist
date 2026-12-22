@@ -1,5 +1,6 @@
 includes:
     - phpstan-baseline.neon
+    - phpstan-tui.php
 
 parameters:
     reportUnmatchedIgnoredErrors: false

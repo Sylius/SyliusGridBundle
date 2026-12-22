@@ -79,6 +79,12 @@ jobs:
                     composer remove --dev doctrine/phpcr-odm --no-update --no-scripts
 
             -
+                name: Require Symfony TUI on Symfony 8
+                if: startsWith(matrix.symfony, '8.')
+                run: |
+                    composer require --dev "symfony/tui:^8.1" --no-update --no-scripts
+
+            -
                 name: Require sylius/currency-bundle
                 if: matrix.currency-bundle != ''
                 run: |
