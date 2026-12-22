@@ -24,10 +24,20 @@ abstract class StubCommand extends Command
     {
         (new SymfonyStyle($input, $output))
             ->error(
-                \sprintf("To run command you need the \"%s\" which is currently not installed.\n\nTry running \"composer require %s\".", 'MakerBundle', 'symfony/maker-bundle --dev'),
+                \sprintf("To run command you need the \"%s\" which is currently not installed.\n\nTry running \"composer require %s\".", $this->getMissingDependencyName(), $this->getMissingDependencyPackage()),
             )
         ;
 
         return Command::SUCCESS;
+    }
+
+    protected function getMissingDependencyName(): string
+    {
+        return 'MakerBundle';
+    }
+
+    protected function getMissingDependencyPackage(): string
+    {
+        return 'symfony/maker-bundle --dev';
     }
 }

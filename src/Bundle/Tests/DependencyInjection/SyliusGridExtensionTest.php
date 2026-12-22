@@ -17,6 +17,15 @@ use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractExtensionTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Sylius\Bundle\GridBundle\DependencyInjection\SyliusGridExtension;
+use Sylius\Component\Grid\Tui\ChoiceSearchInterface;
+use Sylius\Component\Grid\Tui\DataRefresherInterface;
+use Sylius\Component\Grid\Tui\FieldRendererInterface;
+use Sylius\Component\Grid\Tui\FormInputsInterface;
+use Sylius\Component\Grid\Tui\GridBrowserInterface;
+use Sylius\Component\Grid\Tui\GridCodesProviderInterface;
+use Sylius\Component\Grid\Tui\GridFiltersInterface;
+use Sylius\Component\Grid\Tui\GridPageLoaderInterface;
+use Sylius\Component\Grid\Tui\ObjectPropertiesInterface;
 use Sylius\UiTranslations\Symfony\SyliusUiTranslationsBundle;
 use Symfony\Bundle\FrameworkBundle\DependencyInjection\FrameworkExtension;
 
@@ -167,6 +176,29 @@ final class SyliusGridExtensionTest extends AbstractExtensionTestCase
         yield ['sylius_grid.twig.extension.grid', 'sylius.twig.extension.grid'];
         yield ['sylius_grid.variables_resolver', 'sylius.grid.variables_resolver'];
         yield ['sylius_grid.view_factory', 'sylius.grid.view_factory'];
+    }
+
+    #[Test]
+    #[DataProvider('provideTuiInterfaces')]
+    public function it_aliases_the_tui_interfaces_to_their_services(string $interface, string $id): void
+    {
+        $this->load([]);
+
+        $this->assertContainerBuilderHasAlias($interface, $id);
+    }
+
+    /** @return iterable<array{class-string, string}> */
+    public static function provideTuiInterfaces(): iterable
+    {
+        yield [ChoiceSearchInterface::class, 'sylius_grid.tui.choice_search'];
+        yield [DataRefresherInterface::class, 'sylius_grid.tui.data_refresher'];
+        yield [FieldRendererInterface::class, 'sylius_grid.tui.field_renderer'];
+        yield [FormInputsInterface::class, 'sylius_grid.tui.form_inputs'];
+        yield [GridBrowserInterface::class, 'sylius_grid.tui.browser'];
+        yield [GridCodesProviderInterface::class, 'sylius_grid.tui.grid_codes_provider'];
+        yield [GridFiltersInterface::class, 'sylius_grid.tui.filters'];
+        yield [GridPageLoaderInterface::class, 'sylius_grid.tui.page_loader'];
+        yield [ObjectPropertiesInterface::class, 'sylius_grid.tui.object_properties'];
     }
 
     #[Test]
