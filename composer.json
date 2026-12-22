@@ -83,7 +83,7 @@
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
         "phpstan/phpstan-webmozart-assert": "^2.0",
-        "phpunit/phpunit": "^11.0",
+        "phpunit/phpunit": "^13.5",
         "rector/rector": "^2.0",
         "sylius-labs/coding-standard": "^4.0",
         "sylius/twig-extra": "^0.16",
