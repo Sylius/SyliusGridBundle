@@ -17,6 +17,8 @@ use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractExtensionTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Sylius\Bundle\GridBundle\DependencyInjection\SyliusGridExtension;
+use Sylius\UiTranslations\Symfony\SyliusUiTranslationsBundle;
+use Symfony\Bundle\FrameworkBundle\DependencyInjection\FrameworkExtension;
 
 final class SyliusGridExtensionTest extends AbstractExtensionTestCase
 {
@@ -51,6 +53,31 @@ final class SyliusGridExtensionTest extends AbstractExtensionTestCase
                 'actions' => [],
             ],
         ]);
+    }
+
+    #[Test]
+    public function it_loads_the_ui_translations_when_their_bundle_is_not_registered(): void
+    {
+        $this->container->registerExtension(new FrameworkExtension());
+        $this->container->setParameter('kernel.bundles', []);
+
+        (new SyliusGridExtension())->prepend($this->container);
+
+        $this->assertSame(
+            [['translator' => ['paths' => [(new SyliusUiTranslationsBundle())->getPath() . '/translations']]]],
+            $this->container->getExtensionConfig('framework'),
+        );
+    }
+
+    #[Test]
+    public function it_does_not_load_the_ui_translations_again_when_their_bundle_is_registered(): void
+    {
+        $this->container->registerExtension(new FrameworkExtension());
+        $this->container->setParameter('kernel.bundles', ['SyliusUiTranslationsBundle' => SyliusUiTranslationsBundle::class]);
+
+        (new SyliusGridExtension())->prepend($this->container);
+
+        $this->assertSame([], $this->container->getExtensionConfig('framework'));
     }
 
     #[Test]
