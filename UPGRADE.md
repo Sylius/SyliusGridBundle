@@ -34,7 +34,8 @@ The grid builders have been moved into the Grid component, next to the builder i
 | `Sylius\Bundle\GridBundle\Builder\Filter\SelectFilter`            | `Sylius\Component\Grid\Builder\Filter\SelectFilter`            |
 | `Sylius\Bundle\GridBundle\Builder\Filter\StringFilter`            | `Sylius\Component\Grid\Builder\Filter\StringFilter`            |
 
-The previous classes are kept as deprecated aliases, so no changes are required. They will be removed in 2.0.
+The previous classes are kept as aliases, so no changes are required. They will be removed in 2.0.
+Their deprecation is not triggered at runtime: it is reported by IDEs and by PHPStan with `phpstan/phpstan-deprecation-rules`.
 
 ### Grid maker command
 
