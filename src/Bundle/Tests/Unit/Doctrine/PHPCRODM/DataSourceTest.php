@@ -27,8 +27,8 @@ use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\Doctrine\PHPCRODM\DataSource;
 use Sylius\Bundle\GridBundle\Doctrine\PHPCRODM\ExpressionBuilder;
 use Sylius\Bundle\GridBundle\Doctrine\PHPCRODM\ExpressionBuilderInterface;
-use Sylius\Component\Grid\Data\DataSourceInterface;
-use Sylius\Component\Grid\Parameters;
+use Sylius\Grid\Data\DataSourceInterface;
+use Sylius\Grid\Parameters;
 
 /**
  * @require Doctrine\ODM\PHPCR\DocumentManagerInterface

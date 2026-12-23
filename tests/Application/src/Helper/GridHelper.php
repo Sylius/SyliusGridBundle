@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace App\Helper;
 
-use Sylius\Component\Grid\Annotation\AsGridFieldCallableService;
+use Sylius\Grid\Annotation\AsGridFieldCallableService;
 
 #[AsGridFieldCallableService]
 final class GridHelper

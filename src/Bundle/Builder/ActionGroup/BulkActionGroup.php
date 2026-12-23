@@ -13,12 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\ActionGroup;
 
-\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', BulkActionGroup::class, \Sylius\Component\Grid\Builder\ActionGroup\BulkActionGroup::class);
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', BulkActionGroup::class, \Sylius\Grid\Builder\ActionGroup\BulkActionGroup::class);
 
-class_exists(\Sylius\Component\Grid\Builder\ActionGroup\BulkActionGroup::class);
+class_exists(\Sylius\Grid\Builder\ActionGroup\BulkActionGroup::class);
 
 if (false) {
-    final class BulkActionGroup extends \Sylius\Component\Grid\Builder\ActionGroup\BulkActionGroup
+    final class BulkActionGroup extends \Sylius\Grid\Builder\ActionGroup\BulkActionGroup
     {
     }
 }

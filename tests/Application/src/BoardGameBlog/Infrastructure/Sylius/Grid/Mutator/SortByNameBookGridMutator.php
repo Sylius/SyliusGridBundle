@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace App\BoardGameBlog\Infrastructure\Sylius\Grid\Mutator;
 
-use Sylius\Component\Grid\Attribute\AsGridMutator;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
-use Sylius\Component\Grid\Mutator\GridMutatorInterface;
+use Sylius\Grid\Attribute\AsGridMutator;
+use Sylius\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Mutator\GridMutatorInterface;
 
 #[AsGridMutator(grid: 'app_board_game')]
 class SortByNameBookGridMutator implements GridMutatorInterface

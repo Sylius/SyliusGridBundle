@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace Sylius\Bundle\GridBundle\Renderer;
 
 use Sylius\Bundle\GridBundle\Parser\ActionOptionsParserInterface;
-use Sylius\Component\Grid\Definition\Action;
-use Sylius\Component\Grid\Renderer\BulkActionGridRendererInterface;
-use Sylius\Component\Grid\Theme\GridThemeEngine;
-use Sylius\Component\Grid\View\GridViewInterface;
+use Sylius\Grid\Definition\Action;
+use Sylius\Grid\Renderer\BulkActionGridRendererInterface;
+use Sylius\Grid\Theme\GridThemeEngine;
+use Sylius\Grid\View\GridViewInterface;
 use Twig\Environment;
 
 final class TwigBulkActionGridRenderer implements BulkActionGridRendererInterface

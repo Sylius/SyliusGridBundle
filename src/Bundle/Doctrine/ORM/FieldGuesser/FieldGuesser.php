@@ -17,9 +17,9 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\Persistence\ManagerRegistry;
-use Sylius\Component\Grid\FieldGuesser\FieldGuesserInterface;
-use Sylius\Component\Grid\FieldGuesser\GuessedField;
-use Sylius\Component\Grid\FieldGuesser\GuessedFieldType;
+use Sylius\Grid\FieldGuesser\FieldGuesserInterface;
+use Sylius\Grid\FieldGuesser\GuessedField;
+use Sylius\Grid\FieldGuesser\GuessedFieldType;
 
 /**
  * Guesses fields from the Doctrine ORM mapping of an entity (embeddables are guessed as embedded fields).

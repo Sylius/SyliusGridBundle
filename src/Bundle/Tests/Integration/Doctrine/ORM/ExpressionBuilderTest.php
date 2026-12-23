@@ -19,7 +19,7 @@ use App\Story\AppStory;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
 use Sylius\Bundle\GridBundle\Doctrine\ORM\DataSource;
-use Sylius\Component\Grid\Filter\StringFilter;
+use Sylius\Grid\Filter\StringFilter;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Test\Factories;
 use Zenstruck\Foundry\Test\ResetDatabase;

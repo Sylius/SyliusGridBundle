@@ -20,8 +20,8 @@ use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\Doctrine\ORM\DataSource;
 use Sylius\Bundle\GridBundle\Doctrine\ORM\Driver;
-use Sylius\Component\Grid\Data\DriverInterface;
-use Sylius\Component\Grid\Parameters;
+use Sylius\Grid\Data\DriverInterface;
+use Sylius\Grid\Parameters;
 
 final class DriverTest extends TestCase
 {

@@ -22,9 +22,9 @@ use App\Enum\AdminUserStatusEnum;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use Sylius\Bundle\GridBundle\Doctrine\ORM\FieldGuesser\FieldGuesser;
-use Sylius\Component\Grid\FieldGuesser\FieldGuesserInterface;
-use Sylius\Component\Grid\FieldGuesser\GuessedField;
-use Sylius\Component\Grid\FieldGuesser\GuessedFieldType;
+use Sylius\Grid\FieldGuesser\FieldGuesserInterface;
+use Sylius\Grid\FieldGuesser\GuessedField;
+use Sylius\Grid\FieldGuesser\GuessedFieldType;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 #[CoversClass(FieldGuesser::class)]

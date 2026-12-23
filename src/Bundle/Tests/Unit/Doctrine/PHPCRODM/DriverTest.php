@@ -19,8 +19,8 @@ use Doctrine\ODM\PHPCR\Query\Builder\QueryBuilder;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\Doctrine\PHPCRODM\DataSource;
 use Sylius\Bundle\GridBundle\Doctrine\PHPCRODM\Driver;
-use Sylius\Component\Grid\Data\DriverInterface;
-use Sylius\Component\Grid\Parameters;
+use Sylius\Grid\Data\DriverInterface;
+use Sylius\Grid\Parameters;
 
 /**
  * @require Doctrine\ODM\PHPCR\DocumentManagerInterface

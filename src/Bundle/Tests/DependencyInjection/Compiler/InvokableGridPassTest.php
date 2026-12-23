@@ -16,7 +16,7 @@ namespace Sylius\Bundle\GridBundle\Tests\DependencyInjection\Compiler;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\InvokableGridPass;
 use Sylius\Bundle\GridBundle\Grid\InvokableGrid;
-use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Grid\Attribute\AsGrid;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;

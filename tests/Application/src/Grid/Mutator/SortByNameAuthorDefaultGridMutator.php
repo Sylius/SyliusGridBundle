@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace App\Grid\Mutator;
 
 use App\Entity\Author;
-use Sylius\Component\Grid\Attribute\AsGridMutator;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
-use Sylius\Component\Grid\Mutator\GridMutatorInterface;
+use Sylius\Grid\Attribute\AsGridMutator;
+use Sylius\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Mutator\GridMutatorInterface;
 
 /** Customizes the default grid of the Author entity, which has no grid configured with this code. */
 #[AsGridMutator(grid: Author::class)]

@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Parser;
 
-use Sylius\Component\Grid\Exception\InvalidArgumentException;
+use Sylius\Grid\Exception\InvalidArgumentException;
 
 final class OptionsParser implements OptionsParserInterface
 {

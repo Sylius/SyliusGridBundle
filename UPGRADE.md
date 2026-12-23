@@ -2,37 +2,73 @@
 
 ### FROM `1.16.x` TO `1.17.x`
 
+### Grid namespace
+
+The Grid component has moved from the `Sylius\Component\Grid` namespace to `Sylius\Grid`,
+as SyliusResourceBundle did with `Sylius\Resource`. This prepares the merge of the bundle into the component:
+the bundle's classes will move into the `Sylius\Grid` namespace too.
+
+| Before                    | After           |
+|---------------------------|-----------------|
+| `Sylius\Component\Grid\*` | `Sylius\Grid\*` |
+
+The previous names are kept as aliases, so no changes are required. They will be removed in 2.0:
+
+- the classes, interfaces, traits and enums of `Sylius\Component\Grid` can still be used, extended and implemented;
+- the attributes of `Sylius\Component\Grid\Attribute`, such as `#[AsFilter]` or `#[AsGrid]`, are still autoconfigured;
+- the service ids named after a class of `Sylius\Component\Grid`, such as `Sylius\Component\Grid\Data\DataProviderInterface`,
+  are kept as deprecated aliases, so the services autowired with the previous names still work;
+- the services registered by an application with an id of `Sylius\Component\Grid`, such as
+  `Sylius\Component\Grid\DefaultGrid\DefaultGridActionsResolverInterface`, are still used by the bundle;
+- decorating one of these ids, or binding one of these types with `bind`, also applies to the new names;
+- overriding one of these ids, such as `Sylius\Component\Grid\View\GridViewFactoryInterface`, also overrides the alias
+  named after the new class, unless the application overrides that alias too.
+
+The services whose id is a class name keep their current id, with an alias named after the new class:
+
+| Current ID                                               | New alias                                      |
+|----------------------------------------------------------|------------------------------------------------|
+| `Sylius\Component\Grid\Data\DataSourceProviderInterface` | `Sylius\Grid\Data\DataSourceProviderInterface` |
+| `Sylius\Component\Grid\Data\Provider`                    | `Sylius\Grid\Data\Provider`                    |
+| `Sylius\Component\Grid\Filter\NumericRangeFilter`        | `Sylius\Grid\Filter\NumericRangeFilter`        |
+
+As for the service ids prefixed with `sylius_grid.`, the new aliases will become the services' ids in the next major version.
+To decorate or override one of these services, keep targeting the current id until then.
+Using these three ids does not trigger a deprecation, but their `Sylius\Component\Grid` names will be removed in 2.0 too.
+
+We recommend replacing `Sylius\Component\Grid\` by `Sylius\Grid\` in your code.
+
 ### Grid builders
 
 The grid builders have been moved into the Grid component, next to the builder interfaces moved in 1.16:
 
-| Before                                                            | After                                                          |
-|-------------------------------------------------------------------|----------------------------------------------------------------|
-| `Sylius\Bundle\GridBundle\Builder\Action\Action`                  | `Sylius\Component\Grid\Builder\Action\Action`                  |
-| `Sylius\Bundle\GridBundle\Builder\Action\ApplyTransitionAction`   | `Sylius\Component\Grid\Builder\Action\ApplyTransitionAction`   |
-| `Sylius\Bundle\GridBundle\Builder\Action\CreateAction`            | `Sylius\Component\Grid\Builder\Action\CreateAction`            |
-| `Sylius\Bundle\GridBundle\Builder\Action\DeleteAction`            | `Sylius\Component\Grid\Builder\Action\DeleteAction`            |
-| `Sylius\Bundle\GridBundle\Builder\Action\ShowAction`              | `Sylius\Component\Grid\Builder\Action\ShowAction`              |
-| `Sylius\Bundle\GridBundle\Builder\Action\UpdateAction`            | `Sylius\Component\Grid\Builder\Action\UpdateAction`            |
-| `Sylius\Bundle\GridBundle\Builder\ActionGroup\BulkActionGroup`    | `Sylius\Component\Grid\Builder\ActionGroup\BulkActionGroup`    |
-| `Sylius\Bundle\GridBundle\Builder\ActionGroup\ItemActionGroup`    | `Sylius\Component\Grid\Builder\ActionGroup\ItemActionGroup`    |
-| `Sylius\Bundle\GridBundle\Builder\ActionGroup\MainActionGroup`    | `Sylius\Component\Grid\Builder\ActionGroup\MainActionGroup`    |
-| `Sylius\Bundle\GridBundle\Builder\ActionGroup\SubItemActionGroup` | `Sylius\Component\Grid\Builder\ActionGroup\SubItemActionGroup` |
-| `Sylius\Bundle\GridBundle\Builder\Field\CallableField`            | `Sylius\Component\Grid\Builder\Field\CallableField`            |
-| `Sylius\Bundle\GridBundle\Builder\Field\DateTimeField`            | `Sylius\Component\Grid\Builder\Field\DateTimeField`            |
-| `Sylius\Bundle\GridBundle\Builder\Field\EnumField`                | `Sylius\Component\Grid\Builder\Field\EnumField`                |
-| `Sylius\Bundle\GridBundle\Builder\Field\Field`                    | `Sylius\Component\Grid\Builder\Field\Field`                    |
-| `Sylius\Bundle\GridBundle\Builder\Field\StringField`              | `Sylius\Component\Grid\Builder\Field\StringField`              |
-| `Sylius\Bundle\GridBundle\Builder\Field\TwigField`                | `Sylius\Component\Grid\Builder\Field\TwigField`                |
-| `Sylius\Bundle\GridBundle\Builder\Filter\BooleanFilter`           | `Sylius\Component\Grid\Builder\Filter\BooleanFilter`           |
-| `Sylius\Bundle\GridBundle\Builder\Filter\DateFilter`              | `Sylius\Component\Grid\Builder\Filter\DateFilter`              |
-| `Sylius\Bundle\GridBundle\Builder\Filter\EntityFilter`            | `Sylius\Component\Grid\Builder\Filter\EntityFilter`            |
-| `Sylius\Bundle\GridBundle\Builder\Filter\EnumFilter`              | `Sylius\Component\Grid\Builder\Filter\EnumFilter`              |
-| `Sylius\Bundle\GridBundle\Builder\Filter\ExistsFilter`            | `Sylius\Component\Grid\Builder\Filter\ExistsFilter`            |
-| `Sylius\Bundle\GridBundle\Builder\Filter\Filter`                  | `Sylius\Component\Grid\Builder\Filter\Filter`                  |
-| `Sylius\Bundle\GridBundle\Builder\Filter\MoneyFilter`             | `Sylius\Component\Grid\Builder\Filter\MoneyFilter`             |
-| `Sylius\Bundle\GridBundle\Builder\Filter\SelectFilter`            | `Sylius\Component\Grid\Builder\Filter\SelectFilter`            |
-| `Sylius\Bundle\GridBundle\Builder\Filter\StringFilter`            | `Sylius\Component\Grid\Builder\Filter\StringFilter`            |
+| Before                                                            | After                                                |
+|-------------------------------------------------------------------|------------------------------------------------------|
+| `Sylius\Bundle\GridBundle\Builder\Action\Action`                  | `Sylius\Grid\Builder\Action\Action`                  |
+| `Sylius\Bundle\GridBundle\Builder\Action\ApplyTransitionAction`   | `Sylius\Grid\Builder\Action\ApplyTransitionAction`   |
+| `Sylius\Bundle\GridBundle\Builder\Action\CreateAction`            | `Sylius\Grid\Builder\Action\CreateAction`            |
+| `Sylius\Bundle\GridBundle\Builder\Action\DeleteAction`            | `Sylius\Grid\Builder\Action\DeleteAction`            |
+| `Sylius\Bundle\GridBundle\Builder\Action\ShowAction`              | `Sylius\Grid\Builder\Action\ShowAction`              |
+| `Sylius\Bundle\GridBundle\Builder\Action\UpdateAction`            | `Sylius\Grid\Builder\Action\UpdateAction`            |
+| `Sylius\Bundle\GridBundle\Builder\ActionGroup\BulkActionGroup`    | `Sylius\Grid\Builder\ActionGroup\BulkActionGroup`    |
+| `Sylius\Bundle\GridBundle\Builder\ActionGroup\ItemActionGroup`    | `Sylius\Grid\Builder\ActionGroup\ItemActionGroup`    |
+| `Sylius\Bundle\GridBundle\Builder\ActionGroup\MainActionGroup`    | `Sylius\Grid\Builder\ActionGroup\MainActionGroup`    |
+| `Sylius\Bundle\GridBundle\Builder\ActionGroup\SubItemActionGroup` | `Sylius\Grid\Builder\ActionGroup\SubItemActionGroup` |
+| `Sylius\Bundle\GridBundle\Builder\Field\CallableField`            | `Sylius\Grid\Builder\Field\CallableField`            |
+| `Sylius\Bundle\GridBundle\Builder\Field\DateTimeField`            | `Sylius\Grid\Builder\Field\DateTimeField`            |
+| `Sylius\Bundle\GridBundle\Builder\Field\EnumField`                | `Sylius\Grid\Builder\Field\EnumField`                |
+| `Sylius\Bundle\GridBundle\Builder\Field\Field`                    | `Sylius\Grid\Builder\Field\Field`                    |
+| `Sylius\Bundle\GridBundle\Builder\Field\StringField`              | `Sylius\Grid\Builder\Field\StringField`              |
+| `Sylius\Bundle\GridBundle\Builder\Field\TwigField`                | `Sylius\Grid\Builder\Field\TwigField`                |
+| `Sylius\Bundle\GridBundle\Builder\Filter\BooleanFilter`           | `Sylius\Grid\Builder\Filter\BooleanFilter`           |
+| `Sylius\Bundle\GridBundle\Builder\Filter\DateFilter`              | `Sylius\Grid\Builder\Filter\DateFilter`              |
+| `Sylius\Bundle\GridBundle\Builder\Filter\EntityFilter`            | `Sylius\Grid\Builder\Filter\EntityFilter`            |
+| `Sylius\Bundle\GridBundle\Builder\Filter\EnumFilter`              | `Sylius\Grid\Builder\Filter\EnumFilter`              |
+| `Sylius\Bundle\GridBundle\Builder\Filter\ExistsFilter`            | `Sylius\Grid\Builder\Filter\ExistsFilter`            |
+| `Sylius\Bundle\GridBundle\Builder\Filter\Filter`                  | `Sylius\Grid\Builder\Filter\Filter`                  |
+| `Sylius\Bundle\GridBundle\Builder\Filter\MoneyFilter`             | `Sylius\Grid\Builder\Filter\MoneyFilter`             |
+| `Sylius\Bundle\GridBundle\Builder\Filter\SelectFilter`            | `Sylius\Grid\Builder\Filter\SelectFilter`            |
+| `Sylius\Bundle\GridBundle\Builder\Filter\StringFilter`            | `Sylius\Grid\Builder\Filter\StringFilter`            |
 
 The previous classes are kept as deprecated aliases, so no changes are required. They will be removed in 2.0.
 

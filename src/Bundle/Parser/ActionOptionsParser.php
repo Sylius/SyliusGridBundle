@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Parser;
 
-use Sylius\Component\Grid\View\GridViewInterface;
-use Sylius\Component\Grid\View\VariablesAwareGridViewInterface;
-use Sylius\Component\Grid\View\VariablesResolver;
-use Sylius\Component\Grid\View\VariablesResolverInterface;
+use Sylius\Grid\View\GridViewInterface;
+use Sylius\Grid\View\VariablesAwareGridViewInterface;
+use Sylius\Grid\View\VariablesResolver;
+use Sylius\Grid\View\VariablesResolverInterface;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 
 /**

@@ -16,9 +16,9 @@ namespace Sylius\Bundle\GridBundle\Tests\Unit\FieldTypes;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\FieldTypes\TwigFieldType;
-use Sylius\Component\Grid\DataExtractor\DataExtractorInterface;
-use Sylius\Component\Grid\Definition\Field;
-use Sylius\Component\Grid\FieldTypes\FieldTypeInterface;
+use Sylius\Grid\DataExtractor\DataExtractorInterface;
+use Sylius\Grid\Definition\Field;
+use Sylius\Grid\FieldTypes\FieldTypeInterface;
 use Twig\Environment;
 
 final class TwigFieldTypeTest extends TestCase

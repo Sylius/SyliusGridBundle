@@ -16,9 +16,9 @@ namespace Sylius\Bundle\GridBundle\Tests\Unit\Parser;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\Parser\ActionOptionsParser;
 use Sylius\Bundle\GridBundle\Parser\ActionOptionsParserInterface;
-use Sylius\Component\Grid\Definition\Grid;
-use Sylius\Component\Grid\Parameters;
-use Sylius\Component\Grid\View\GridView;
+use Sylius\Grid\Definition\Grid;
+use Sylius\Grid\Parameters;
+use Sylius\Grid\View\GridView;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 
 final class ActionOptionsParserTest extends TestCase

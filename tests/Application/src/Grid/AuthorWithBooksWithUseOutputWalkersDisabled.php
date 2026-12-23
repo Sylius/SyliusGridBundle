@@ -16,8 +16,8 @@ namespace App\Grid;
 use App\Entity\Author;
 use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
-use Sylius\Component\Grid\Builder\Field\StringField;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Builder\Field\StringField;
+use Sylius\Grid\Builder\GridBuilderInterface;
 
 final class AuthorWithBooksWithUseOutputWalkersDisabled extends AbstractGrid implements ResourceAwareGridInterface
 {

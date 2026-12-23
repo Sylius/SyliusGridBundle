@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use Pagerfanta\PagerfantaInterface;
-use Sylius\Component\Grid\Parameters;
-use Sylius\Component\Grid\Provider\GridProviderInterface;
-use Sylius\Component\Grid\View\GridViewFactoryInterface;
-use Sylius\Component\Grid\View\GridViewInterface;
+use Sylius\Grid\Parameters;
+use Sylius\Grid\Provider\GridProviderInterface;
+use Sylius\Grid\View\GridViewFactoryInterface;
+use Sylius\Grid\View\GridViewInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Contracts\Service\Attribute\Required;

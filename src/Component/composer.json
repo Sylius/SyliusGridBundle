@@ -57,7 +57,14 @@
     },
     "autoload": {
         "psr-4": {
-            "Sylius\\Component\\Grid\\": ""
+            "Sylius\\Component\\Grid\\": "legacy/src/",
+            "Sylius\\Grid\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Sylius\\Component\\Grid\\Tests\\": "legacy/tests/",
+            "Sylius\\Grid\\Tests\\": "tests/"
         }
     },
     "suggest": {

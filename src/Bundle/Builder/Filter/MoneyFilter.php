@@ -13,12 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Filter;
 
-\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', MoneyFilter::class, \Sylius\Component\Grid\Builder\Filter\MoneyFilter::class);
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', MoneyFilter::class, \Sylius\Grid\Builder\Filter\MoneyFilter::class);
 
-class_exists(\Sylius\Component\Grid\Builder\Filter\MoneyFilter::class);
+class_exists(\Sylius\Grid\Builder\Filter\MoneyFilter::class);
 
 if (false) {
-    final class MoneyFilter extends \Sylius\Component\Grid\Builder\Filter\MoneyFilter
+    final class MoneyFilter extends \Sylius\Grid\Builder\Filter\MoneyFilter
     {
     }
 }

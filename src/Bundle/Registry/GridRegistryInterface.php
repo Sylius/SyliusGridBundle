@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Sylius\Bundle\GridBundle\Registry;
 
 use Sylius\Bundle\GridBundle\Grid\GridInterface as LegacyGridInterface;
-use Sylius\Component\Grid\GridInterface;
+use Sylius\Grid\GridInterface;
 
 interface GridRegistryInterface
 {

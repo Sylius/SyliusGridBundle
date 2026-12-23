@@ -16,10 +16,10 @@ namespace Sylius\Bundle\GridBundle\Doctrine\ORM;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
-use Sylius\Component\Grid\Data\DataSourceInterface;
-use Sylius\Component\Grid\Data\DriverInterface;
-use Sylius\Component\Grid\Exception\RuntimeException;
-use Sylius\Component\Grid\Parameters;
+use Sylius\Grid\Data\DataSourceInterface;
+use Sylius\Grid\Data\DriverInterface;
+use Sylius\Grid\Exception\RuntimeException;
+use Sylius\Grid\Parameters;
 
 final class Driver implements DriverInterface
 {

@@ -16,7 +16,7 @@ namespace Sylius\Bundle\GridBundle\Tests\Unit\Parser;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\Parser\OptionsParser;
 use Sylius\Bundle\GridBundle\Parser\OptionsParserInterface;
-use Sylius\Component\Grid\Exception\InvalidArgumentException;
+use Sylius\Grid\Exception\InvalidArgumentException;
 
 final class OptionsParserTest extends TestCase
 {

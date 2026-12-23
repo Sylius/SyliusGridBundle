@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace App\Twig;
 
-use Sylius\Component\Grid\Definition\Grid;
-use Sylius\Component\Grid\Twig\Component\ComponentWithGridTrait;
+use Sylius\Grid\Definition\Grid;
+use Sylius\Grid\Twig\Component\ComponentWithGridTrait;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;

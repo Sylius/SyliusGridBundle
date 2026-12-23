@@ -16,7 +16,7 @@ namespace Sylius\Bundle\GridBundle\Doctrine\DBAL;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Query\Expression\CompositeExpression;
 use Doctrine\DBAL\Query\QueryBuilder;
-use Sylius\Component\Grid\Data\ExpressionBuilderInterface;
+use Sylius\Grid\Data\ExpressionBuilderInterface;
 
 final class ExpressionBuilder implements ExpressionBuilderInterface
 {

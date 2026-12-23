@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Config;
 
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Builder\GridBuilderInterface;
 use Symfony\Component\Config\Builder\ConfigBuilderInterface;
 
 /**

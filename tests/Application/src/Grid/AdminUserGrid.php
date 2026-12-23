@@ -15,12 +15,12 @@ namespace App\Grid;
 
 use App\Entity\AdminUser;
 use App\Enum\AdminUserStatusEnum;
-use Sylius\Component\Grid\Attribute\AsGrid;
-use Sylius\Component\Grid\Builder\Field\EnumField;
-use Sylius\Component\Grid\Builder\Field\StringField;
-use Sylius\Component\Grid\Builder\Filter\EnumFilter;
-use Sylius\Component\Grid\Builder\Filter\Filter;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Attribute\AsGrid;
+use Sylius\Grid\Builder\Field\EnumField;
+use Sylius\Grid\Builder\Field\StringField;
+use Sylius\Grid\Builder\Filter\EnumFilter;
+use Sylius\Grid\Builder\Filter\Filter;
+use Sylius\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(resourceClass: AdminUser::class, name: 'app_admin_user')]
 final class AdminUserGrid

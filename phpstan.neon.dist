@@ -15,7 +15,8 @@ parameters:
         - src/Bundle/Resources/*
         - src/Bundle/spec/*
         - src/Bundle/Tests/*
-        - src/Component/Tests/*
+        - src/Component/tests/*
+        - src/Component/legacy/*
         - src/Component/vendor/*
 
         # Legacy code maintained for backward compatibility
@@ -53,11 +54,15 @@ parameters:
           count: 1
           path: src/Bundle/Doctrine/DataSourceInterface.php
         # The traits are not used on the codebase
-        - message: '#^Trait Sylius\\Component\\Grid\\Twig\\Component\\ComponentWithGridTrait is used zero times and is not analysed\.$#'
+        - message: '#^Trait Sylius\\Grid\\Twig\\Component\\ComponentWithGridTrait is used zero times and is not analysed\.$#'
           identifier: trait.unused
           count: 1
-          path: src/Component/Twig/Component/ComponentWithGridTrait.php
-        - message: '#^Trait Sylius\\Component\\Grid\\Twig\\Component\\ComponentWithFilterTrait is used zero times and is not analysed\.$#'
+          path: src/Component/src/Twig/Component/ComponentWithGridTrait.php
+        - message: '#^Trait Sylius\\Grid\\Twig\\Component\\ComponentWithFilterTrait is used zero times and is not analysed\.$#'
           identifier: trait.unused
           count: 1
-          path: src/Component/Twig/Component/ComponentWithFilterTrait.php
+          path: src/Component/src/Twig/Component/ComponentWithFilterTrait.php
+        # The guards of the legacy aliases also check class_exists() for the interfaces, traits and enums, like in SyliusResourceBundle
+        - message: '#^Call to function class_exists\(\) with ''Sylius\\\\Component\\\\Grid\\\\[^'']+'' and false will always evaluate to false\.$#'
+          identifier: function.impossibleType
+          path: src/Component/src/*

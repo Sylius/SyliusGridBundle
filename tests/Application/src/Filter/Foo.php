@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace App\Filter;
 
-use Sylius\Component\Grid\Data\DataSourceInterface;
-use Sylius\Component\Grid\Filtering\FilterInterface;
+use Sylius\Grid\Data\DataSourceInterface;
+use Sylius\Grid\Filtering\FilterInterface;
 
 final class Foo implements FilterInterface
 {
