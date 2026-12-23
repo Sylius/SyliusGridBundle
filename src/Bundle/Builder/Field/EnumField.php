@@ -13,11 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Field;
 
-\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', EnumField::class, \Sylius\Component\Grid\Builder\Field\EnumField::class);
-
 class_exists(\Sylius\Component\Grid\Builder\Field\EnumField::class);
 
 if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Component\Grid\Builder\Field\EnumField" instead. */
     final class EnumField extends \Sylius\Component\Grid\Builder\Field\EnumField
     {
     }
