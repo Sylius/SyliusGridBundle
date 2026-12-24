@@ -20,6 +20,7 @@ use Sylius\Bundle\GridBundle\Parser\OptionsParserInterface;
 use Sylius\Bundle\GridBundle\Renderer\TwigGridRenderer;
 use Sylius\Component\Grid\Definition\Action;
 use Sylius\Component\Grid\Definition\Field;
+use Sylius\Component\Grid\Definition\Filter;
 use Sylius\Component\Grid\Definition\Grid;
 use Sylius\Component\Grid\FieldTypes\FieldTypeInterface;
 use Sylius\Component\Grid\Filter\StringFilter;
@@ -28,9 +29,13 @@ use Sylius\Component\Grid\Renderer\GridRendererInterface;
 use Sylius\Component\Grid\View\GridView;
 use Sylius\Component\Grid\View\GridViewInterface;
 use Sylius\Component\Registry\ServiceRegistryInterface;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\FormFactoryInterface;
+use Symfony\Component\Form\Forms;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\PropertyAccess\PropertyAccess;
+use Symfony\Component\Validator\Validation;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 
@@ -264,5 +269,48 @@ final class TwigGridRendererTest extends TestCase
         };
 
         $this->assertSame('42-7', $renderer->renderAction($gridView, $action, $data));
+    }
+
+    public function testRendersAFilterWhenTheFormsHaveNoCsrfProtection(): void
+    {
+        $formFactory = Forms::createFormFactoryBuilder()
+            ->addExtension(new ValidatorExtension(Validation::createValidator()))
+            ->getFormFactory()
+        ;
+
+        $twig = $this->createMock(Environment::class);
+        $formTypeRegistry = $this->createMock(FormTypeRegistryInterface::class);
+        $gridView = $this->createMock(GridViewInterface::class);
+        $filter = Filter::fromNameAndType('title', StringFilter::NAME);
+
+        $formTypeRegistry->method('get')->with(StringFilter::NAME, 'default')->willReturn(TextType::class);
+        $gridView->method('getParameters')->willReturn(new Parameters(['criteria' => ['title' => 'Jurassic']]));
+
+        $twig
+            ->expects($this->once())
+            ->method('render')
+            ->with('@SyliusGrid/Filter/_string.html.twig', $this->callback(function (array $context) use ($gridView, $filter): bool {
+                $this->assertSame($gridView, $context['grid']);
+                $this->assertSame($filter, $context['filter']);
+                $this->assertSame('Jurassic', $context['form']->vars['value']);
+                $this->assertArrayNotHasKey('_token', $context['form']->parent->children);
+
+                return true;
+            }))
+            ->willReturn('<input>')
+        ;
+
+        $renderer = new TwigGridRenderer(
+            $twig,
+            $this->fieldsRegistry,
+            $formFactory,
+            $formTypeRegistry,
+            '"@SyliusGrid/default"',
+            [],
+            [StringFilter::NAME => '@SyliusGrid/Filter/_string.html.twig'],
+            $this->optionsParser,
+        );
+
+        $this->assertSame('<input>', $renderer->renderFilter($gridView, $filter));
     }
 }

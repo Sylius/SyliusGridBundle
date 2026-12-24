@@ -23,6 +23,7 @@ use Sylius\Component\Grid\Parameters;
 use Sylius\Component\Grid\Provider\GridProviderInterface;
 use Sylius\Component\Grid\Sanitizing\ParametersSanitizer;
 use Sylius\Component\Grid\Sanitizing\ParametersSanitizerInterface;
+use Sylius\Component\Grid\Symfony\Form\FiltersFormOptions;
 use Sylius\Component\Grid\Symfony\Form\Registry\FormTypeRegistryInterface;
 use Sylius\Component\Grid\View\GridView;
 use Sylius\Component\Grid\View\GridViewFactoryInterface;
@@ -627,12 +628,7 @@ trait ComponentWithGridTrait
             return [];
         }
 
-        // Same form as the one built by the TwigGridRenderer to render each filter
-        $form = $this->filtersFormFactory->createNamed('criteria', FormType::class, null, [
-            'allow_extra_fields' => true,
-            'csrf_protection' => false,
-            'required' => false,
-        ]);
+        $form = $this->filtersFormFactory->createNamed('criteria', FormType::class, null, FiltersFormOptions::get($this->filtersFormFactory));
 
         foreach ($filters as $filter) {
             $form->add($filter->getName(), $this->filterFormTypeRegistry->get($filter->getType(), 'default'), $filter->getFormOptions());
