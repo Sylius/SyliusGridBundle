@@ -21,6 +21,7 @@ use Sylius\Component\Grid\Definition\Field;
 use Sylius\Component\Grid\Definition\Filter;
 use Sylius\Component\Grid\FieldTypes\FieldTypeInterface;
 use Sylius\Component\Grid\Renderer\GridRendererInterface;
+use Sylius\Component\Grid\Symfony\Form\FiltersFormOptions;
 use Sylius\Component\Grid\Theme\GridThemeEngine;
 use Sylius\Component\Grid\View\GridViewInterface;
 use Sylius\Component\Registry\ServiceRegistryInterface;
@@ -106,11 +107,7 @@ final class TwigGridRenderer implements GridRendererInterface
     {
         $template = $this->getFilterTemplate($gridView, $filter);
 
-        $form = $this->formFactory->createNamed('criteria', FormType::class, [], [
-            'allow_extra_fields' => true,
-            'csrf_protection' => false,
-            'required' => false,
-        ]);
+        $form = $this->formFactory->createNamed('criteria', FormType::class, [], FiltersFormOptions::get($this->formFactory));
         $form->add(
             $filter->getName(),
             $this->formTypeRegistry->get($filter->getType(), 'default'),

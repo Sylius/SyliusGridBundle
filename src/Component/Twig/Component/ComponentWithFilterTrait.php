@@ -15,6 +15,7 @@ namespace Sylius\Component\Grid\Twig\Component;
 
 use Sylius\Component\Grid\Definition\Filter;
 use Sylius\Component\Grid\Provider\GridProviderInterface;
+use Sylius\Component\Grid\Symfony\Form\FiltersFormOptions;
 use Sylius\Component\Grid\Symfony\Form\Registry\FormTypeRegistryInterface;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\FormFactoryInterface;
@@ -156,15 +157,8 @@ trait ComponentWithFilterTrait
             throw new \InvalidArgumentException(sprintf('No form type registered for filter type "%s".', $this->filter->getType()));
         }
 
-        // Same options as the ones used by the TwigGridRenderer to render filters.
-        $options = [
-            'allow_extra_fields' => true,
-            'csrf_protection' => false,
-            'required' => false,
-        ];
-
         // No initial data: it would lock the form data and make the setData() call below a no-op.
-        $form = $this->formFactory->createNamed('criteria', FormType::class, null, $options);
+        $form = $this->formFactory->createNamed('criteria', FormType::class, null, FiltersFormOptions::get($this->formFactory));
         $form->add($this->filter->getName(), $formType, $this->filter->getFormOptions());
 
         // The filter value is stored as view data (e.g. an entity identifier), but the form expects model data
