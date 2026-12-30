@@ -15,7 +15,7 @@ namespace Sylius\Bundle\GridBundle\Tests\Integration\Provider;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Bundle\GridBundle\Provider\ServiceGridProvider;
+use Sylius\Grid\Provider\ServiceGridProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 #[CoversClass(ServiceGridProvider::class)]

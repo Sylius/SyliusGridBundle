@@ -16,7 +16,7 @@ namespace App\Grid;
 use App\Entity\Author;
 use Sylius\Bundle\GridBundle\Grid\AbstractGrid;
 use Sylius\Bundle\GridBundle\Grid\ResourceAwareGridInterface;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Builder\GridBuilderInterface;
 
 final class AuthorWithBooksWithFetchJoinCollectionDisabled extends AbstractGrid implements ResourceAwareGridInterface
 {

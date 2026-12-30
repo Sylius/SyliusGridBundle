@@ -13,54 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Templating\Helper;
 
-use Sylius\Component\Grid\Definition\Action;
-use Sylius\Component\Grid\Definition\Field;
-use Sylius\Component\Grid\Definition\Filter;
-use Sylius\Component\Grid\Renderer\GridRendererInterface;
-use Sylius\Component\Grid\View\GridView;
+class_exists(\Sylius\Grid\Templating\Helper\GridHelper::class);
 
-class GridHelper
-{
-    private GridRendererInterface $gridRenderer;
-
-    public function __construct(GridRendererInterface $gridRenderer)
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Templating\Helper\GridHelper" instead. */
+    class GridHelper extends \Sylius\Grid\Templating\Helper\GridHelper
     {
-        $this->gridRenderer = $gridRenderer;
-    }
-
-    /**
-     * @return string
-     */
-    public function renderGrid(GridView $gridView, ?string $template = null)
-    {
-        return $this->gridRenderer->render($gridView, $template);
-    }
-
-    /**
-     * @param mixed $data
-     *
-     * @return string
-     */
-    public function renderField(GridView $gridView, Field $field, $data)
-    {
-        return $this->gridRenderer->renderField($gridView, $field, $data);
-    }
-
-    /**
-     * @param mixed|null $data
-     *
-     * @return string
-     */
-    public function renderAction(GridView $gridView, Action $action, $data = null)
-    {
-        return $this->gridRenderer->renderAction($gridView, $action, $data);
-    }
-
-    /**
-     * @return string
-     */
-    public function renderFilter(GridView $gridView, Filter $filter)
-    {
-        return $this->gridRenderer->renderFilter($gridView, $filter);
     }
 }

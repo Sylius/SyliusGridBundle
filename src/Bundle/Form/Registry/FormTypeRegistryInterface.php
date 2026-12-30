@@ -13,8 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Form\Registry;
 
-use Sylius\Component\Grid\Symfony\Form\Registry\FormTypeRegistryInterface as ComponentFormTypeRegistryInterface;
+interface_exists(\Sylius\Grid\Symfony\Form\Registry\FormTypeRegistryInterface::class);
 
-interface FormTypeRegistryInterface extends ComponentFormTypeRegistryInterface
-{
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\Form\Registry\FormTypeRegistryInterface" instead. */
+    interface FormTypeRegistryInterface extends \Sylius\Grid\Symfony\Form\Registry\FormTypeRegistryInterface
+    {
+    }
 }

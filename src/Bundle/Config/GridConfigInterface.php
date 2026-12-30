@@ -13,33 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Config;
 
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
-use Symfony\Component\Config\Builder\ConfigBuilderInterface;
+interface_exists(\Sylius\Grid\Symfony\Config\GridConfigInterface::class);
 
-/**
- * @psalm-suppress UnrecognizedStatement
- * @psalm-suppress UndefinedClass
- */
-if (interface_exists(ConfigBuilderInterface::class)) {
-    interface GridConfigInterface extends ConfigBuilderInterface
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\Config\GridConfigInterface" instead. */
+    interface GridConfigInterface extends \Sylius\Grid\Symfony\Config\GridConfigInterface
     {
-        public function addGrid(GridBuilderInterface $gridBuilder): self;
-    }
-} else {
-    interface GridConfigInterface
-    {
-        public function addGrid(GridBuilderInterface $gridBuilder): self;
-
-        /**
-         * Gets all configuration represented as an array.
-         *
-         * @return array<string, mixed>
-         */
-        public function toArray(): array;
-
-        /**
-         * Gets the alias for the extension which config we are building.
-         */
-        public function getExtensionAlias(): string;
     }
 }

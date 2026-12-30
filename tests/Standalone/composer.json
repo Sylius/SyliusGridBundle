@@ -1,0 +1,38 @@
+{
+    "name": "sylius/grid-standalone-application",
+    "type": "project",
+    "description": "Checks that sylius/grid works without sylius/grid-bundle.",
+    "license": "MIT",
+    "require": {
+        "doctrine/doctrine-bundle": "^2.13 || ^3.0 || ^4.0",
+        "doctrine/orm": "^2.18 || ^3.3",
+        "pagerfanta/doctrine-orm-adapter": "^4.0",
+        "sylius/grid": "*@dev",
+        "symfony/console": "^6.4 || ^7.2 || ^8.0",
+        "symfony/security-csrf": "^6.4 || ^7.2 || ^8.0",
+        "symfony/translation": "^6.4 || ^7.2 || ^8.0",
+        "symfony/twig-bundle": "^6.4 || ^7.2 || ^8.0",
+        "symfony/yaml": "^6.4 || ^7.2 || ^8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "symfony/browser-kit": "^6.4 || ^7.2 || ^8.0",
+        "symfony/css-selector": "^6.4 || ^7.2 || ^8.0"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../src/Component"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Standalone\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Standalone\\Tests\\": "tests/"
+        }
+    }
+}

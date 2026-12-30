@@ -31,20 +31,42 @@
         "php": "^8.2",
         "sylius/registry": "^1.5",
         "symfony/config": "^6.4 || ^7.2 || ^8.0",
-        "symfony/deprecation-contracts": "^2.2",
+        "symfony/dependency-injection": "^6.4 || ^7.2 || ^8.0",
+        "symfony/deprecation-contracts": "^2.2 || ^3.1",
         "symfony/event-dispatcher": "^6.4 || ^7.2 || ^8.0",
+        "symfony/form": "^6.4 || ^7.2 || ^8.0",
+        "symfony/framework-bundle": "^6.4 || ^7.2 || ^8.0",
         "symfony/http-kernel": "^6.4 || ^7.2 || ^8.0",
         "symfony/options-resolver": "^6.4 || ^7.2 || ^8.0",
+        "symfony/property-access": "^6.4 || ^7.2 || ^8.0",
         "symfony/property-info": "^6.4 || ^7.2 || ^8.0",
-        "webmozart/assert": "^1.9"
+        "symfony/validator": "^6.4 || ^7.2 || ^8.0",
+        "webmozart/assert": "^1.9 || ^2.3"
     },
     "require-dev": {
-        "symfony/form": "^6.4 || ^7.2 || ^8.0",
-        "symfony/property-access": "^6.4 || ^7.2 || ^8.0",
+        "doctrine/dbal": "^2.11 || ^3.0 || ^4.0",
+        "doctrine/orm": "^2.8 || ^3.0",
+        "doctrine/persistence": "^1.3 || ^2.0 || ^3.1 || ^4.0",
+        "matthiasnoback/symfony-config-test": "^6.1",
+        "matthiasnoback/symfony-dependency-injection-test": "^6.1",
+        "pagerfanta/pagerfanta": "^3.7 || ^4.0",
+        "symfony/maker-bundle": "^1.36",
         "symfony/ux-live-component": "^2.32 || ^3.0",
-        "symfony/expression-language": "^6.4 || ^7.2 || ^8.0"
+        "symfony/expression-language": "^6.4 || ^7.2 || ^8.0",
+        "twig/twig": "^2.12 || ^3.0"
     },
     "conflict": {
+        "babdev/pagerfanta-bundle": "<4.4",
+        "doctrine/dbal": "<2.11",
+        "doctrine/doctrine-bundle": "<2.0",
+        "doctrine/orm": "<2.8",
+        "doctrine/persistence": "<2.0",
+        "pagerfanta/core": "<3.7",
+        "pagerfanta/doctrine-dbal-adapter": "<3.7",
+        "pagerfanta/doctrine-orm-adapter": "<3.7",
+        "pagerfanta/pagerfanta": "<3.7",
+        "sylius/twig-extra": "<0.4",
+        "sylius/ui-translations": "<0.16",
         "symfony/expression-language": "<6.4 || >=7.0,<7.2",
         "symfony/security-csrf": "<6.4 || >=7.0,<7.2",
         "symfony/ux-live-component": "<2.32",
@@ -57,12 +79,23 @@
     },
     "autoload": {
         "psr-4": {
-            "Sylius\\Component\\Grid\\": ""
+            "Sylius\\Component\\Grid\\": "legacy/src/",
+            "Sylius\\Grid\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Sylius\\Component\\Grid\\Tests\\": "legacy/tests/",
+            "Sylius\\Grid\\Tests\\": "tests/"
         }
     },
     "suggest": {
+        "pagerfanta/doctrine-dbal-adapter": "To paginate the grids of Doctrine DBAL tables",
+        "pagerfanta/doctrine-orm-adapter": "To paginate the grids of Doctrine ORM entities",
+        "sylius/grid-bundle": "To use the deprecated classes of the bundle, such as AbstractGrid and the Doctrine PHPCR ODM driver",
         "symfony/expression-language": "To evaluate the \"@=\" expressions of the grid configuration",
         "symfony/security-csrf": "To protect the \"delete\" actions of the grid themes with a CSRF token",
-        "twig/twig": "To render the grids with Twig themes"
+        "symfony/translation": "To render the grid themes",
+        "symfony/twig-bundle": "To render the grids with Twig themes"
     }
 }

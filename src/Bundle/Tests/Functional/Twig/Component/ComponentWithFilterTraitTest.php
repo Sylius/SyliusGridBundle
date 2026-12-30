@@ -17,7 +17,7 @@ use App\Entity\Author;
 use App\Factory\AuthorFactory;
 use App\Twig\FilterComponent;
 use PHPUnit\Framework\Attributes\CoversClass;
-use Sylius\Component\Grid\Twig\Component\ComponentWithFilterTrait;
+use Sylius\Grid\Twig\Component\ComponentWithFilterTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;

@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Reference;
+class_exists(\Sylius\Grid\Symfony\DependencyInjection\Compiler\RegisterDriversPass::class);
 
-final class RegisterDriversPass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\DependencyInjection\Compiler\RegisterDriversPass" instead. */
+    final class RegisterDriversPass extends \Sylius\Grid\Symfony\DependencyInjection\Compiler\RegisterDriversPass
     {
-        if (!$container->hasDefinition('sylius.registry.grid_driver')) {
-            return;
-        }
-
-        $registry = $container->findDefinition('sylius.registry.grid_driver');
-
-        /** @var array<string, array<string, string>> $attributes */
-        foreach ($container->findTaggedServiceIds('sylius.grid_driver') as $id => $attributes) {
-            foreach ($attributes as $attribute) {
-                if (!isset($attribute['alias'])) {
-                    throw new \InvalidArgumentException('Tagged grid drivers needs to have `alias` attribute.');
-                }
-
-                $registry->addMethodCall('register', [$attribute['alias'], new Reference($id)]);
-            }
-        }
     }
 }

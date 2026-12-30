@@ -12,8 +12,8 @@
 declare(strict_types=1);
 
 use App\Kernel;
-use Sylius\Bundle\GridBundle\Config\GridConfig;
-use Sylius\Component\Grid\Builder\GridBuilder;
+use Sylius\Grid\Builder\GridBuilder;
+use Sylius\Grid\Symfony\Config\GridConfig;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
 
 $gridBuilder = GridBuilder::create('app_author_with_books_with_fetch_join_collection_disabled')

@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Command;
 
-use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Console\Style\SymfonyStyle;
+class_exists(\Sylius\Grid\Symfony\Command\StubCommand::class);
 
-abstract class StubCommand extends Command
-{
-    protected function execute(InputInterface $input, OutputInterface $output): int
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\Command\StubCommand" instead. */
+    abstract class StubCommand extends \Sylius\Grid\Symfony\Command\StubCommand
     {
-        (new SymfonyStyle($input, $output))
-            ->error(
-                \sprintf("To run command you need the \"%s\" which is currently not installed.\n\nTry running \"composer require %s\".", 'MakerBundle', 'symfony/maker-bundle --dev'),
-            )
-        ;
-
-        return Command::SUCCESS;
     }
 }

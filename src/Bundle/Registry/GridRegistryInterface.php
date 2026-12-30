@@ -13,10 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Registry;
 
-use Sylius\Bundle\GridBundle\Grid\GridInterface as LegacyGridInterface;
-use Sylius\Component\Grid\GridInterface;
+interface_exists(\Sylius\Grid\Registry\GridRegistryInterface::class);
 
-interface GridRegistryInterface
-{
-    public function getGrid(string $code): LegacyGridInterface|GridInterface|null;
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Registry\GridRegistryInterface" instead. */
+    interface GridRegistryInterface extends \Sylius\Grid\Registry\GridRegistryInterface
+    {
+    }
 }

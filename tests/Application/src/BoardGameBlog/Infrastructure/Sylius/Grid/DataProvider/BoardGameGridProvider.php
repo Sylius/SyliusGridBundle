@@ -16,9 +16,9 @@ namespace App\BoardGameBlog\Infrastructure\Sylius\Grid\DataProvider;
 use App\BoardGameBlog\Domain\Model\BoardGame;
 use Pagerfanta\Adapter\ArrayAdapter;
 use Pagerfanta\Pagerfanta;
-use Sylius\Component\Grid\Data\DataProviderInterface;
-use Sylius\Component\Grid\Definition\Grid;
-use Sylius\Component\Grid\Parameters;
+use Sylius\Grid\Data\DataProviderInterface;
+use Sylius\Grid\Definition\Grid;
+use Sylius\Grid\Parameters;
 use Webmozart\Assert\Assert;
 
 final class BoardGameGridProvider implements DataProviderInterface

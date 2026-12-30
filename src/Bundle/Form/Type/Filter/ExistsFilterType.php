@@ -13,42 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Form\Type\Filter;
 
-use Sylius\Component\Grid\Filter\ExistsFilter;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Grid\Symfony\Form\Type\Filter\ExistsFilterType::class);
 
-/**
- * @extends AbstractType<mixed>
- */
-final class ExistsFilterType extends AbstractType
-{
-    public function configureOptions(OptionsResolver $resolver): void
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\Form\Type\Filter\ExistsFilterType" instead. */
+    final class ExistsFilterType extends \Sylius\Grid\Symfony\Form\Type\Filter\ExistsFilterType
     {
-        $resolver
-            ->setDefaults([
-                'choices' => [
-                    'sylius.ui.no_label' => ExistsFilter::FALSE,
-                    'sylius.ui.yes_label' => ExistsFilter::TRUE,
-                ],
-                'choice_values' => [
-                    ExistsFilter::FALSE,
-                    ExistsFilter::TRUE,
-                ],
-                'data_class' => null,
-                'required' => false,
-                'placeholder' => false,
-            ])
-        ;
-    }
-
-    public function getParent(): string
-    {
-        return ChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_grid_filter_exists';
     }
 }

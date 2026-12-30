@@ -4,34 +4,34 @@ parameters:
 			message: '#^Cannot access an offset on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 2
-			path: src/Component/Builder/GridBuilder.php
+			path: src/Component/src/Builder/GridBuilder.php
 
 		-
 			message: '#^Class Sylius\\Bundle\\CurrencyBundle\\Form\\Type\\CurrencyChoiceType not found\.$#'
 			identifier: class.notFound
 			count: 1
-			path: src/Bundle/Form/Type/Filter/MoneyFilterType.php
+			path: src/Component/src/Symfony/Form/Type/Filter/MoneyFilterType.php
 
 		-
 			message: '#^Parameter \#2 \$type of method Symfony\\Component\\Form\\FormBuilderInterface(\<mixed\>)?\:\:add\(\) expects class\-string\<Symfony\\Component\\Form\\FormTypeInterface\>\|null, string given\.$#'
 			identifier: argument.type
 			count: 1
-			path: src/Bundle/Form/Type/Filter/MoneyFilterType.php
+			path: src/Component/src/Symfony/Form/Type/Filter/MoneyFilterType.php
 
 		-
 			message: '#^Possibly invalid array key type mixed\.$#'
 			identifier: offsetAccess.invalidOffset
 			count: 1
-			path: src/Component/Configuration/GridConfigurationRemovalsHandler.php
+			path: src/Component/src/Configuration/GridConfigurationRemovalsHandler.php
 
 		-
-			message: '#^Method Sylius\\Component\\Grid\\Definition\\Filter\:\:setCriteria\(\) has no return type specified\.$#'
+			message: '#^Method Sylius\\Grid\\Definition\\Filter\:\:setCriteria\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: src/Component/Definition/Filter.php
+			path: src/Component/src/Definition/Filter.php
 
 		-
-			message: '#^Method Sylius\\Component\\Grid\\FieldTypes\\CallableFieldType\:\:getCallable\(\) should return callable\(\)\: mixed but returns mixed\.$#'
+			message: '#^Method Sylius\\Grid\\FieldTypes\\CallableFieldType\:\:getCallable\(\) should return callable\(\)\: mixed but returns mixed\.$#'
 			identifier: return.type
 			count: 1
-			path: src/Component/FieldTypes/CallableFieldType.php
+			path: src/Component/src/FieldTypes/CallableFieldType.php

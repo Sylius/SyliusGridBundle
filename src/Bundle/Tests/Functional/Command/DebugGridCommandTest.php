@@ -49,83 +49,83 @@ final class DebugGridCommandTest extends KernelTestCase
 
             Definition of "app_author" Grid
             ===============================
-            
-             --------------------- ------------------------------------------------------------- 
-              Option                Value                                                        
-             --------------------- ------------------------------------------------------------- 
-              code                  "app_author"                                                 
-              driver                "doctrine/orm"                                               
-              driverConfiguration   [                                                            
-                                      "class" => "App\Entity\Author"                             
-                                    ]                                                            
-              provider              null                                                         
-              sorting               [                                                            
-                                      "name" => "asc"                                            
-                                    ]                                                            
-              limits                [                                                            
-                                      10,                                                        
-                                      5,                                                         
-                                      15,                                                        
-                                      100                                                        
-                                    ]                                                            
-              fields                [                                                            
-                                      "id" => Sylius\Component\Grid\Definition\Field {           
-                                        -name: "id"                                              
-                                        -type: "callable"                                        
-                                        -path: "id"                                              
-                                        -label: "id"                                             
-                                        -enabled: true                                           
-                                        -sortable: "id"                                          
-                                        -options: [                                              
-                                          "callable" => [                                        
-                                            "App\Helper\GridHelper",                             
-                                            "addHashPrefix"                                      
-                                          ],                                                     
-                                          "htmlspecialchars" => true                             
-                                        ]                                                        
-                                        -position: 100                                           
-                                      },                                                         
-                                      "name" => Sylius\Component\Grid\Definition\Field {         
-                                        -name: "name"                                            
-                                        -type: "string"                                          
-                                        -path: "name"                                            
-                                        -label: "Name"                                           
-                                        -enabled: true                                           
-                                        -sortable: "name"                                        
-                                        -options: []                                             
-                                        -position: 100                                           
-                                      },                                                         
-                                      "nationality" => Sylius\Component\Grid\Definition\Field {  
-                                        -name: "nationality"                                     
-                                        -type: "callable"                                        
-                                        -path: "nationality"                                     
-                                        -label: "Nationality"                                    
-                                        -enabled: true                                           
-                                        -sortable: "nationality.name"                            
-                                        -options: [                                              
-                                          "service" => "App\Helper\GridHelper",                  
-                                          "htmlspecialchars" => true                             
-                                        ]                                                        
-                                        -position: 100                                           
-                                      }                                                          
-                                    ]                                                            
-              filters               [                                                            
-                                      "name" => Sylius\Component\Grid\Definition\Filter {        
-                                        -name: "name"                                            
-                                        -type: "string"                                          
-                                        -label: "name"                                           
-                                        -enabled: true                                           
-                                        -template: null                                          
-                                        -options: []                                             
-                                        -formOptions: []                                         
-                                        -criteria: null                                          
-                                        -position: 100                                           
-                                      }                                                          
-                                    ]                                                            
-              actionGroups          []                                                           
-             --------------------- ------------------------------------------------------------- 
-            
-            
+
+             --------------------- --------------------------------------------------- 
+              Option                Value                                              
+             --------------------- --------------------------------------------------- 
+              code                  "app_author"                                       
+              driver                "doctrine/orm"                                     
+              driverConfiguration   [                                                  
+                                      "class" => "App\Entity\Author"                   
+                                    ]                                                  
+              provider              null                                               
+              sorting               [                                                  
+                                      "name" => "asc"                                  
+                                    ]                                                  
+              limits                [                                                  
+                                      10,                                              
+                                      5,                                               
+                                      15,                                              
+                                      100                                              
+                                    ]                                                  
+              fields                [                                                  
+                                      "id" => Sylius\Grid\Definition\Field {           
+                                        -name: "id"                                    
+                                        -type: "callable"                              
+                                        -path: "id"                                    
+                                        -label: "id"                                   
+                                        -enabled: true                                 
+                                        -sortable: "id"                                
+                                        -options: [                                    
+                                          "callable" => [                              
+                                            "App\Helper\GridHelper",                   
+                                            "addHashPrefix"                            
+                                          ],                                           
+                                          "htmlspecialchars" => true                   
+                                        ]                                              
+                                        -position: 100                                 
+                                      },                                               
+                                      "name" => Sylius\Grid\Definition\Field {         
+                                        -name: "name"                                  
+                                        -type: "string"                                
+                                        -path: "name"                                  
+                                        -label: "Name"                                 
+                                        -enabled: true                                 
+                                        -sortable: "name"                              
+                                        -options: []                                   
+                                        -position: 100                                 
+                                      },                                               
+                                      "nationality" => Sylius\Grid\Definition\Field {  
+                                        -name: "nationality"                           
+                                        -type: "callable"                              
+                                        -path: "nationality"                           
+                                        -label: "Nationality"                          
+                                        -enabled: true                                 
+                                        -sortable: "nationality.name"                  
+                                        -options: [                                    
+                                          "service" => "App\Helper\GridHelper",        
+                                          "htmlspecialchars" => true                   
+                                        ]                                              
+                                        -position: 100                                 
+                                      }                                                
+                                    ]                                                  
+              filters               [                                                  
+                                      "name" => Sylius\Grid\Definition\Filter {        
+                                        -name: "name"                                  
+                                        -type: "string"                                
+                                        -label: "name"                                 
+                                        -enabled: true                                 
+                                        -template: null                                
+                                        -options: []                                   
+                                        -formOptions: []                               
+                                        -criteria: null                                
+                                        -position: 100                                 
+                                      }                                                
+                                    ]                                                  
+              actionGroups          []                                                 
+             --------------------- --------------------------------------------------- 
+
+
             TXT
             ,
             $display,

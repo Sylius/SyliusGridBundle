@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace App\ExpressionLanguage;
 
-use Sylius\Component\Grid\Attribute\AsExpressionFunctionProvider;
+use Sylius\Grid\Attribute\AsExpressionFunctionProvider;
 use Symfony\Component\ExpressionLanguage\ExpressionFunction;
 use Symfony\Component\ExpressionLanguage\ExpressionFunctionProviderInterface;
 

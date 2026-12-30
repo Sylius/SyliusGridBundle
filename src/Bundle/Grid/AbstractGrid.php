@@ -13,13 +13,13 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Grid;
 
-use Sylius\Component\Grid\Attribute\AsGrid;
-use Sylius\Component\Grid\Builder\GridBuilder;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
-use Sylius\Component\Grid\Exception\LogicException;
+use Sylius\Grid\Attribute\AsGrid;
+use Sylius\Grid\Builder\GridBuilder;
+use Sylius\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Exception\LogicException;
 
 /**
- * @deprecated since Sylius Grid 1.16, will be removed in 2.0, use the Sylius\Component\Grid\Attribute\AsGrid attribute only.
+ * @deprecated since Sylius Grid 1.16, will be removed in 2.0, use the Sylius\Grid\Attribute\AsGrid attribute only.
  */
 abstract class AbstractGrid implements GridInterface
 {
@@ -72,7 +72,7 @@ abstract class AbstractGrid implements GridInterface
 
     private static function getAsGridAttribute(): ?AsGrid
     {
-        $reflection = (new \ReflectionClass(static::class))->getAttributes(AsGrid::class)[0] ?? null;
+        $reflection = (new \ReflectionClass(static::class))->getAttributes(AsGrid::class, \ReflectionAttribute::IS_INSTANCEOF)[0] ?? null;
 
         return $reflection?->newInstance();
     }

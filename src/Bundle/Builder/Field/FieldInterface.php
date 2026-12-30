@@ -13,12 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Field;
 
-\trigger_deprecation('sylius/grid-bundle', '1.16', '"%s" is deprecated, use "%s" instead.', FieldInterface::class, \Sylius\Component\Grid\Builder\Field\FieldInterface::class);
+\trigger_deprecation('sylius/grid-bundle', '1.16', '"%s" is deprecated, use "%s" instead.', FieldInterface::class, \Sylius\Grid\Builder\Field\FieldInterface::class);
 
-interface_exists(\Sylius\Component\Grid\Builder\Field\FieldInterface::class);
+interface_exists(\Sylius\Grid\Builder\Field\FieldInterface::class);
 
 if (false) {
-    interface FieldInterface extends \Sylius\Component\Grid\Builder\Field\FieldInterface
+    interface FieldInterface extends \Sylius\Grid\Builder\Field\FieldInterface
     {
     }
 }

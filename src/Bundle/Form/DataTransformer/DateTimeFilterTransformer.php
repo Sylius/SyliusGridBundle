@@ -13,47 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Form\DataTransformer;
 
-use Symfony\Component\Form\DataTransformerInterface;
-use Webmozart\Assert\Assert;
+class_exists(\Sylius\Grid\Symfony\Form\DataTransformer\DateTimeFilterTransformer::class);
 
-/**
- * @implements DataTransformerInterface<array<string, mixed>, array<string, mixed>>
- */
-final class DateTimeFilterTransformer implements DataTransformerInterface
-{
-    /** @var array<string, array{hour: string, minute: string}> */
-    private static array $defaultTime = [
-        'from' => ['hour' => '00', 'minute' => '00'],
-        'to' => ['hour' => '23', 'minute' => '59'],
-    ];
-
-    public function __construct(private readonly string $type)
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\Form\DataTransformer\DateTimeFilterTransformer" instead. */
+    final class DateTimeFilterTransformer extends \Sylius\Grid\Symfony\Form\DataTransformer\DateTimeFilterTransformer
     {
-        Assert::oneOf($type, array_keys(self::$defaultTime));
-    }
-
-    public function transform(mixed $value): mixed
-    {
-        return $value;
-    }
-
-    public function reverseTransform(mixed $value): mixed
-    {
-        if (!is_array($value)) {
-            return $value;
-        }
-
-        if (!isset($value['date']) || !is_array($value['date']) || !($value['date']['year'] ?? false)) {
-            return $value;
-        }
-
-        if (!isset($value['time']) || !is_array($value['time'])) {
-            return $value;
-        }
-
-        $value['time']['hour'] = $value['time']['hour'] === '' ? self::$defaultTime[$this->type]['hour'] : $value['time']['hour'];
-        $value['time']['minute'] = $value['time']['minute'] === '' ? self::$defaultTime[$this->type]['minute'] : $value['time']['minute'];
-
-        return $value;
     }
 }

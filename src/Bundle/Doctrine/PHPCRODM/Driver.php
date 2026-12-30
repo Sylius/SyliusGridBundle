@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace Sylius\Bundle\GridBundle\Doctrine\PHPCRODM;
 
 use Doctrine\ODM\PHPCR\DocumentManagerInterface;
-use Sylius\Component\Grid\Data\DataSourceInterface;
-use Sylius\Component\Grid\Data\DriverInterface;
-use Sylius\Component\Grid\Parameters;
+use Sylius\Grid\Data\DataSourceInterface;
+use Sylius\Grid\Data\DriverInterface;
+use Sylius\Grid\Parameters;
 
 @trigger_error(sprintf('The "%s" class is deprecated since Sylius 1.3. Doctrine MongoDB and PHPCR support will no longer be supported in Sylius 2.0.', Driver::class), \E_USER_DEPRECATED);
 

@@ -13,17 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Storage;
 
-interface FilterStorageInterface
-{
-    /**
-     * @param array<string, mixed> $filters
-     */
-    public function set(array $filters): void;
+interface_exists(\Sylius\Grid\Storage\FilterStorageInterface::class);
 
-    /**
-     * @return array<string, mixed>
-     */
-    public function all(): array;
-
-    public function hasFilters(): bool;
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Storage\FilterStorageInterface" instead. */
+    interface FilterStorageInterface extends \Sylius\Grid\Storage\FilterStorageInterface
+    {
+    }
 }

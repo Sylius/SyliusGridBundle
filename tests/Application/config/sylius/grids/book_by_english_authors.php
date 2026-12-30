@@ -15,11 +15,11 @@ use App\Entity\Author;
 use App\Entity\Book;
 use App\Grid\Builder\NationalityFilter;
 use App\Kernel;
-use Sylius\Bundle\GridBundle\Config\GridConfig;
-use Sylius\Component\Grid\Builder\Field\StringField;
-use Sylius\Component\Grid\Builder\Filter\EntityFilter;
-use Sylius\Component\Grid\Builder\Filter\StringFilter;
-use Sylius\Component\Grid\Builder\GridBuilder;
+use Sylius\Grid\Builder\Field\StringField;
+use Sylius\Grid\Builder\Filter\EntityFilter;
+use Sylius\Grid\Builder\Filter\StringFilter;
+use Sylius\Grid\Builder\GridBuilder;
+use Sylius\Grid\Symfony\Config\GridConfig;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
 
 $gridBuilder = GridBuilder::create('app_book_by_english_authors', Book::class)

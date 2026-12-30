@@ -17,10 +17,10 @@ use App\Entity\Author;
 use App\Entity\Book;
 use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Grid\Attribute\AsGrid;
-use Sylius\Component\Grid\Builder\Field\StringField;
-use Sylius\Component\Grid\Builder\Filter\Filter;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Attribute\AsGrid;
+use Sylius\Grid\Builder\Field\StringField;
+use Sylius\Grid\Builder\Filter\Filter;
+use Sylius\Grid\Builder\GridBuilderInterface;
 
 /**
  * Registered in every environment (see services.yaml), for the filters rendered as live components,

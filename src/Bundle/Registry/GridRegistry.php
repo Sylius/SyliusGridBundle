@@ -13,20 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Registry;
 
-use Sylius\Bundle\GridBundle\Grid\GridInterface as LegacyGridInterface;
-use Sylius\Component\Grid\GridInterface;
-use Symfony\Component\DependencyInjection\ServiceLocator;
+class_exists(\Sylius\Grid\Registry\GridRegistry::class);
 
-final class GridRegistry implements GridRegistryInterface
-{
-    public function __construct(
-        /** @var ServiceLocator<LegacyGridInterface|GridInterface> */
-        private readonly ServiceLocator $gridLocator,
-    ) {
-    }
-
-    public function getGrid(string $code): LegacyGridInterface|GridInterface|null
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Registry\GridRegistry" instead. */
+    final class GridRegistry extends \Sylius\Grid\Registry\GridRegistry
     {
-        return $this->gridLocator->has($code) ? $this->gridLocator->get($code) : null;
     }
 }

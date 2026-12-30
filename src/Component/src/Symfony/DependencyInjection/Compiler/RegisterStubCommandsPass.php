@@ -1,0 +1,49 @@
+<?php
+
+/*
+ * This file is part of the Sylius package.
+ *
+ * (c) Sylius Sp. z o.o.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
+namespace Sylius\Grid\Symfony\DependencyInjection\Compiler;
+
+use Sylius\Grid\Symfony\Command\StubMakeGrid;
+use Sylius\Grid\Symfony\Maker\MakeGrid;
+use Symfony\Bundle\MakerBundle\MakerBundle;
+use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+
+final class RegisterStubCommandsPass implements CompilerPassInterface
+{
+    public function process(ContainerBuilder $container): void
+    {
+        if (!$this->isMakerEnabled($container)) {
+            $container->register(StubMakeGrid::class)->setClass(StubMakeGrid::class)->addTag('console.command');
+            $container->removeDefinition('sylius.grid.maker');
+            $container->removeAlias('sylius_grid.maker');
+            $container->removeAlias(MakeGrid::class);
+        }
+    }
+
+    private function isMakerEnabled(ContainerBuilder $container): bool
+    {
+        if (!class_exists(MakerBundle::class)) {
+            return false;
+        }
+
+        /** @var array<string, class-string> $bundles */
+        $bundles = $container->getParameter('kernel.bundles');
+
+        return in_array(MakerBundle::class, $bundles, true);
+    }
+}
+
+if (!class_exists(\Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterStubCommandsPass::class, false)) {
+    class_alias(RegisterStubCommandsPass::class, \Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterStubCommandsPass::class);
+}

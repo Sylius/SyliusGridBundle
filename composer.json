@@ -123,11 +123,14 @@
     "autoload": {
         "psr-4": {
             "Sylius\\Bundle\\GridBundle\\": "src/Bundle/",
-            "Sylius\\Component\\Grid\\": "src/Component/"
+            "Sylius\\Component\\Grid\\": "src/Component/legacy/src/",
+            "Sylius\\Grid\\": "src/Component/src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
+            "Sylius\\Component\\Grid\\Tests\\": "src/Component/legacy/tests/",
+            "Sylius\\Grid\\Tests\\": "src/Component/tests/",
             "App\\": "tests/Application/src/",
             "AppBundle\\": "src/Bundle/test/src/AppBundle/",
             "App\\Tests\\Tmp\\": "tests/Application/tmp/"

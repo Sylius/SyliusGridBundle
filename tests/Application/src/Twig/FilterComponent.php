@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace App\Twig;
 
-use Sylius\Component\Grid\Twig\Component\ComponentWithFilterTrait;
+use Sylius\Grid\Twig\Component\ComponentWithFilterTrait;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
 use Symfony\UX\LiveComponent\DefaultActionTrait;

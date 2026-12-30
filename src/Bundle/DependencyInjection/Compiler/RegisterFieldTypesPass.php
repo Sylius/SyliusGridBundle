@@ -13,29 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\DependencyInjection\Compiler;
 
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Reference;
+class_exists(\Sylius\Grid\Symfony\DependencyInjection\Compiler\RegisterFieldTypesPass::class);
 
-final class RegisterFieldTypesPass implements CompilerPassInterface
-{
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\DependencyInjection\Compiler\RegisterFieldTypesPass" instead. */
+    final class RegisterFieldTypesPass extends \Sylius\Grid\Symfony\DependencyInjection\Compiler\RegisterFieldTypesPass
     {
-        if (!$container->hasDefinition('sylius.registry.grid_field')) {
-            return;
-        }
-
-        $registry = $container->getDefinition('sylius.registry.grid_field');
-
-        /** @var array<string, array<string, string>> $attributes */
-        foreach ($container->findTaggedServiceIds('sylius.grid_field') as $id => $attributes) {
-            foreach ($attributes as $attribute) {
-                if (!isset($attribute['type'])) {
-                    throw new \InvalidArgumentException('Tagged grid fields needs to have `type` attribute.');
-                }
-
-                $registry->addMethodCall('register', [$attribute['type'], new Reference($id)]);
-            }
-        }
     }
 }

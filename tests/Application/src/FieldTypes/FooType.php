@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace App\FieldTypes;
 
-use Sylius\Component\Grid\Definition\Field;
-use Sylius\Component\Grid\FieldTypes\FieldTypeInterface;
+use Sylius\Grid\Definition\Field;
+use Sylius\Grid\FieldTypes\FieldTypeInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 final class FooType implements FieldTypeInterface
