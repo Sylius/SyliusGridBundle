@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Templating\Helper;
 
-use Sylius\Component\Grid\Definition\Action;
-use Sylius\Component\Grid\Definition\Field;
-use Sylius\Component\Grid\Definition\Filter;
-use Sylius\Component\Grid\Renderer\GridRendererInterface;
-use Sylius\Component\Grid\View\GridView;
+use Sylius\Grid\Definition\Action;
+use Sylius\Grid\Definition\Field;
+use Sylius\Grid\Definition\Filter;
+use Sylius\Grid\Renderer\GridRendererInterface;
+use Sylius\Grid\View\GridView;
 
 class GridHelper
 {

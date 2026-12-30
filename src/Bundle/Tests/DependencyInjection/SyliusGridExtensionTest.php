@@ -17,6 +17,9 @@ use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractExtensionTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Sylius\Bundle\GridBundle\DependencyInjection\SyliusGridExtension;
+use Sylius\Grid\Data\DataSourceProvider;
+use Sylius\Grid\Data\Provider;
+use Sylius\Grid\Filter\NumericRangeFilter;
 use Sylius\UiTranslations\Symfony\SyliusUiTranslationsBundle;
 use Symfony\Bundle\FrameworkBundle\DependencyInjection\FrameworkExtension;
 
@@ -212,6 +215,62 @@ final class SyliusGridExtensionTest extends AbstractExtensionTestCase
             'create' => 'Grid/Filter/create.html.twig',
             'update' => 'Grid/Filter/update.html.twig',
         ]);
+    }
+
+    #[Test]
+    public function it_keeps_the_services_named_after_a_class_under_their_former_id(): void
+    {
+        $this->load();
+
+        foreach ([
+            'Data\DataSourceProviderInterface' => DataSourceProvider::class,
+            'Data\Provider' => Provider::class,
+            'Filter\NumericRangeFilter' => NumericRangeFilter::class,
+        ] as $name => $class) {
+            $this->assertContainerBuilderHasService('Sylius\Component\Grid\\' . $name, $class);
+            $this->assertContainerBuilderHasAlias('Sylius\Grid\\' . $name, 'Sylius\Component\Grid\\' . $name);
+        }
+
+        $this->assertContainerBuilderHasAlias('sylius.grid.data_source_provider', 'Sylius\Component\Grid\Data\DataSourceProviderInterface');
+        $this->assertContainerBuilderHasAlias('sylius.grid_filter.numeric_range', 'Sylius\Component\Grid\Filter\NumericRangeFilter');
+    }
+
+    #[Test]
+    public function it_keeps_the_targets_of_the_aliases_named_after_a_class(): void
+    {
+        $this->load();
+
+        $aliases = $this->container->getParameter('.sylius_grid.bundle_aliases');
+
+        self::assertIsArray($aliases);
+        self::assertSame('sylius.grid.view_factory', $aliases['Sylius\Grid\View\GridViewFactoryInterface'] ?? null);
+        self::assertSame('Sylius\Component\Grid\Data\DataSourceProviderInterface', $aliases['Sylius\Grid\Data\DataSourceProviderInterface'] ?? null);
+        self::assertSame([], array_filter(array_keys($aliases), static fn (string $id): bool => !str_starts_with($id, 'Sylius\Grid\\')));
+    }
+
+    #[Test]
+    public function it_autoconfigures_the_attributes_with_their_legacy_names(): void
+    {
+        $this->load();
+
+        // Symfony <7.3
+        $attributes = method_exists($this->container, 'getAttributeAutoconfigurators')
+            ? $this->container->getAttributeAutoconfigurators()
+            : $this->container->getAutoconfiguredAttributes();
+
+        foreach ([
+            'Annotation\AsGridFieldCallableService',
+            'Attribute\AsExpressionFunctionProvider',
+            'Attribute\AsExpressionVariables',
+            'Attribute\AsField',
+            'Attribute\AsFilter',
+            'Attribute\AsGrid',
+            'Attribute\AsGridMutator',
+        ] as $attribute) {
+            self::assertArrayHasKey('Sylius\Grid\\' . $attribute, $attributes);
+            self::assertArrayHasKey('Sylius\Component\Grid\\' . $attribute, $attributes);
+            self::assertSame($attributes['Sylius\Grid\\' . $attribute], $attributes['Sylius\Component\Grid\\' . $attribute]);
+        }
     }
 
     protected function getContainerExtensions(): array

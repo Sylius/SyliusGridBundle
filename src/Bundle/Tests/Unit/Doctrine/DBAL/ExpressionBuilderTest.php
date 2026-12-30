@@ -19,9 +19,9 @@ use Doctrine\DBAL\Query\QueryBuilder;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\Doctrine\DBAL\DataSource;
-use Sylius\Component\Grid\Filter\SelectFilter;
-use Sylius\Component\Grid\Filter\StringFilter;
-use Sylius\Component\Grid\Parameters;
+use Sylius\Grid\Filter\SelectFilter;
+use Sylius\Grid\Filter\StringFilter;
+use Sylius\Grid\Parameters;
 
 final class ExpressionBuilderTest extends TestCase
 {

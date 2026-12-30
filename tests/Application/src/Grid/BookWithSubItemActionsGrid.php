@@ -14,14 +14,14 @@ declare(strict_types=1);
 namespace App\Grid;
 
 use App\Entity\Book;
-use Sylius\Component\Grid\Attribute\AsGrid;
-use Sylius\Component\Grid\Builder\Action\Action;
-use Sylius\Component\Grid\Builder\ActionGroup\BulkActionGroup;
-use Sylius\Component\Grid\Builder\ActionGroup\ItemActionGroup;
-use Sylius\Component\Grid\Builder\ActionGroup\MainActionGroup;
-use Sylius\Component\Grid\Builder\ActionGroup\SubItemActionGroup;
-use Sylius\Component\Grid\Builder\Field\StringField;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Attribute\AsGrid;
+use Sylius\Grid\Builder\Action\Action;
+use Sylius\Grid\Builder\ActionGroup\BulkActionGroup;
+use Sylius\Grid\Builder\ActionGroup\ItemActionGroup;
+use Sylius\Grid\Builder\ActionGroup\MainActionGroup;
+use Sylius\Grid\Builder\ActionGroup\SubItemActionGroup;
+use Sylius\Grid\Builder\Field\StringField;
+use Sylius\Grid\Builder\GridBuilderInterface;
 
 /**
  * Registered in every environment (see services.yaml), for the main, bulk and "subitem" actions and the field classes

@@ -16,7 +16,7 @@ namespace Sylius\Bundle\GridBundle\Tests\Unit\Config;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\Config\GridConfig;
 use Sylius\Bundle\GridBundle\Config\GridConfigInterface;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Builder\GridBuilderInterface;
 
 final class GridConfigTest extends TestCase
 {

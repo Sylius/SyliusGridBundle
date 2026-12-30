@@ -138,15 +138,15 @@ final class MakeGridTest extends MakerTestCase
 namespace App\Tests\Tmp\Grid;
 
 use App\Entity\Book;
-use Sylius\Component\Grid\Attribute\AsGrid;
-use Sylius\Component\Grid\Builder\Action\CreateAction;
-use Sylius\Component\Grid\Builder\Action\DeleteAction;
-use Sylius\Component\Grid\Builder\Action\ShowAction;
-use Sylius\Component\Grid\Builder\Action\UpdateAction;
-use Sylius\Component\Grid\Builder\Field\DateTimeField;
-use Sylius\Component\Grid\Builder\Field\StringField;
-use Sylius\Component\Grid\Builder\Field\TwigField;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Attribute\AsGrid;
+use Sylius\Grid\Builder\Action\CreateAction;
+use Sylius\Grid\Builder\Action\DeleteAction;
+use Sylius\Grid\Builder\Action\ShowAction;
+use Sylius\Grid\Builder\Action\UpdateAction;
+use Sylius\Grid\Builder\Field\DateTimeField;
+use Sylius\Grid\Builder\Field\StringField;
+use Sylius\Grid\Builder\Field\TwigField;
+use Sylius\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     resourceClass: Book::class,
@@ -211,13 +211,13 @@ EOF
 namespace App\Tests\Tmp\Grid;
 
 use App\Entity\Price;
-use Sylius\Component\Grid\Attribute\AsGrid;
-use Sylius\Component\Grid\Builder\Action\CreateAction;
-use Sylius\Component\Grid\Builder\Action\DeleteAction;
-use Sylius\Component\Grid\Builder\Action\ShowAction;
-use Sylius\Component\Grid\Builder\Action\UpdateAction;
-use Sylius\Component\Grid\Builder\Field\StringField;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Attribute\AsGrid;
+use Sylius\Grid\Builder\Action\CreateAction;
+use Sylius\Grid\Builder\Action\DeleteAction;
+use Sylius\Grid\Builder\Action\ShowAction;
+use Sylius\Grid\Builder\Action\UpdateAction;
+use Sylius\Grid\Builder\Field\StringField;
+use Sylius\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     resourceClass: Price::class,
@@ -268,13 +268,13 @@ EOF
 namespace App\Tests\Tmp\Grid;
 
 use App\Entity\AdminUser;
-use Sylius\Component\Grid\Attribute\AsGrid;
-use Sylius\Component\Grid\Builder\Action\CreateAction;
-use Sylius\Component\Grid\Builder\Action\DeleteAction;
-use Sylius\Component\Grid\Builder\Action\ShowAction;
-use Sylius\Component\Grid\Builder\Action\UpdateAction;
-use Sylius\Component\Grid\Builder\Field\StringField;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Attribute\AsGrid;
+use Sylius\Grid\Builder\Action\CreateAction;
+use Sylius\Grid\Builder\Action\DeleteAction;
+use Sylius\Grid\Builder\Action\ShowAction;
+use Sylius\Grid\Builder\Action\UpdateAction;
+use Sylius\Grid\Builder\Field\StringField;
+use Sylius\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     resourceClass: AdminUser::class,
@@ -328,13 +328,13 @@ EOF
 namespace App\Tests\Tmp\Grid;
 
 use App\BoardGameBlog\Domain\Model\BoardGame;
-use Sylius\Component\Grid\Attribute\AsGrid;
-use Sylius\Component\Grid\Builder\Action\CreateAction;
-use Sylius\Component\Grid\Builder\Action\DeleteAction;
-use Sylius\Component\Grid\Builder\Action\ShowAction;
-use Sylius\Component\Grid\Builder\Action\UpdateAction;
-use Sylius\Component\Grid\Builder\Field\StringField;
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Attribute\AsGrid;
+use Sylius\Grid\Builder\Action\CreateAction;
+use Sylius\Grid\Builder\Action\DeleteAction;
+use Sylius\Grid\Builder\Action\ShowAction;
+use Sylius\Grid\Builder\Action\UpdateAction;
+use Sylius\Grid\Builder\Field\StringField;
+use Sylius\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     resourceClass: BoardGame::class,

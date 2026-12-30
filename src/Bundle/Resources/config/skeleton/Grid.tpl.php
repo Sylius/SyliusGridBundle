@@ -24,19 +24,19 @@ foreach ($defaultFields as $type) {
 namespace <?= $namespace; ?>;
 
 use <?= $entity->getName() ?>;
-use Sylius\Component\Grid\Attribute\AsGrid;
-use Sylius\Component\Grid\Builder\Action\CreateAction;
-use Sylius\Component\Grid\Builder\Action\DeleteAction;
-use Sylius\Component\Grid\Builder\Action\ShowAction;
-use Sylius\Component\Grid\Builder\Action\UpdateAction;
+use Sylius\Grid\Attribute\AsGrid;
+use Sylius\Grid\Builder\Action\CreateAction;
+use Sylius\Grid\Builder\Action\DeleteAction;
+use Sylius\Grid\Builder\Action\ShowAction;
+use Sylius\Grid\Builder\Action\UpdateAction;
 <?php if ($hasDateTimeFields): ?>
-use Sylius\Component\Grid\Builder\Field\DateTimeField;
+use Sylius\Grid\Builder\Field\DateTimeField;
 <?php endif; ?>
-use Sylius\Component\Grid\Builder\Field\StringField;
+use Sylius\Grid\Builder\Field\StringField;
 <?php if ($hasBooleanFields): ?>
-use Sylius\Component\Grid\Builder\Field\TwigField;
+use Sylius\Grid\Builder\Field\TwigField;
 <?php endif; ?>
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Builder\GridBuilderInterface;
 
 #[AsGrid(
     resourceClass: <?= $entity->getShortName() ?>::class,

@@ -22,7 +22,8 @@
         <testsuite name="SyliusGridBundle Test Suite">
             <directory>./tests/</directory>
             <directory>./src/Bundle/Tests/</directory>
-            <directory>./src/Component/Tests/</directory>
+            <directory>./src/Component/tests/</directory>
+            <directory>./src/Component/legacy/tests/</directory>
         </testsuite>
     </testsuites>
 </phpunit>

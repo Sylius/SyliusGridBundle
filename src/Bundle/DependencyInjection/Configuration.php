@@ -15,7 +15,7 @@ namespace Sylius\Bundle\GridBundle\DependencyInjection;
 
 use Sylius\Bundle\GridBundle\Doctrine\ORM\Driver as DoctrineORMDriver;
 use Sylius\Bundle\GridBundle\SyliusGridBundle;
-use Sylius\Component\Grid\DefaultGrid\DefaultGridBuilder;
+use Sylius\Grid\DefaultGrid\DefaultGridBuilder;
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;

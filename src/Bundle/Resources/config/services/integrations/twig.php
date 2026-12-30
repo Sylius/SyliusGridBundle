@@ -18,8 +18,8 @@ use Sylius\Bundle\GridBundle\Renderer\TwigBulkActionGridRenderer;
 use Sylius\Bundle\GridBundle\Renderer\TwigGridRenderer;
 use Sylius\Bundle\GridBundle\Twig\BulkActionGridExtension;
 use Sylius\Bundle\GridBundle\Twig\GridExtension;
-use Sylius\Component\Grid\Theme\GridThemeEngine;
-use Sylius\Component\Grid\Twig\GridThemeExtension;
+use Sylius\Grid\Theme\GridThemeEngine;
+use Sylius\Grid\Twig\GridThemeExtension;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

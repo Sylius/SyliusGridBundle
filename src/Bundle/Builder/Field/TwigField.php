@@ -13,12 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Field;
 
-\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', TwigField::class, \Sylius\Component\Grid\Builder\Field\TwigField::class);
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', TwigField::class, \Sylius\Grid\Builder\Field\TwigField::class);
 
-class_exists(\Sylius\Component\Grid\Builder\Field\TwigField::class);
+class_exists(\Sylius\Grid\Builder\Field\TwigField::class);
 
 if (false) {
-    final class TwigField extends \Sylius\Component\Grid\Builder\Field\TwigField
+    final class TwigField extends \Sylius\Grid\Builder\Field\TwigField
     {
     }
 }

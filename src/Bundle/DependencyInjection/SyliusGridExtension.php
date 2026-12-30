@@ -17,18 +17,19 @@ use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Doctrine\Bundle\PHPCRBundle\DoctrinePHPCRBundle;
 use Sylius\Bundle\CurrencyBundle\SyliusCurrencyBundle;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\InvokableGridPass;
+use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterLegacyServiceAliasesPass;
 use Sylius\Bundle\GridBundle\Grid\GridInterface;
 use Sylius\Bundle\GridBundle\SyliusGridBundle;
-use Sylius\Component\Grid\Annotation\AsGridFieldCallableService;
-use Sylius\Component\Grid\Attribute\AsExpressionFunctionProvider;
-use Sylius\Component\Grid\Attribute\AsExpressionVariables;
-use Sylius\Component\Grid\Attribute\AsField;
-use Sylius\Component\Grid\Attribute\AsFilter;
-use Sylius\Component\Grid\Attribute\AsGrid;
-use Sylius\Component\Grid\Attribute\AsGridMutator;
-use Sylius\Component\Grid\Data\DataProviderInterface;
-use Sylius\Component\Grid\Filtering\ConfigurableFilterInterface;
-use Sylius\Component\Grid\Mutator\GridMutatorInterface;
+use Sylius\Grid\Annotation\AsGridFieldCallableService;
+use Sylius\Grid\Attribute\AsExpressionFunctionProvider;
+use Sylius\Grid\Attribute\AsExpressionVariables;
+use Sylius\Grid\Attribute\AsField;
+use Sylius\Grid\Attribute\AsFilter;
+use Sylius\Grid\Attribute\AsGrid;
+use Sylius\Grid\Attribute\AsGridMutator;
+use Sylius\Grid\Data\DataProviderInterface;
+use Sylius\Grid\Filtering\ConfigurableFilterInterface;
+use Sylius\Grid\Mutator\GridMutatorInterface;
 use Sylius\UiTranslations\Symfony\SyliusUiTranslationsBundle;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ChildDefinition;
@@ -125,11 +126,14 @@ final class SyliusGridExtension extends Extension implements PrependExtensionInt
             $loader->load('services/integrations/doctrine/phpcr-odm.php');
         }
 
+        $this->registerBundleServiceAliases($container);
+
         $container->registerForAutoconfiguration(GridInterface::class)
             ->addTag('sylius.grid')
         ;
 
-        $container->registerAttributeForAutoconfiguration(
+        $this->registerAttributeForAutoconfiguration(
+            $container,
             AsFilter::class,
             static function (ChildDefinition $definition, AsFilter $attribute, \ReflectionClass $reflector): void {
                 $definition->addTag(AsFilter::SERVICE_TAG, [
@@ -140,9 +144,10 @@ final class SyliusGridExtension extends Extension implements PrependExtensionInt
             },
         );
 
-        $container->registerAttributeForAutoconfiguration(AsGrid::class, InvokableGridPass::autoconfigureFromAttribute(...));
+        $this->registerAttributeForAutoconfiguration($container, AsGrid::class, InvokableGridPass::autoconfigureFromAttribute(...));
 
-        $container->registerAttributeForAutoconfiguration(
+        $this->registerAttributeForAutoconfiguration(
+            $container,
             AsField::class,
             static function (ChildDefinition $definition, AsField $attribute, \ReflectionClass $reflector): void {
                 $definition->addTag(AsField::SERVICE_TAG, [
@@ -151,7 +156,8 @@ final class SyliusGridExtension extends Extension implements PrependExtensionInt
             },
         );
 
-        $container->registerAttributeForAutoconfiguration(
+        $this->registerAttributeForAutoconfiguration(
+            $container,
             AsGridMutator::class,
             static function (ChildDefinition $definition, AsGridMutator $attribute, \ReflectionClass $reflector): void {
                 if (!is_a($reflector->name, GridMutatorInterface::class, true)) {
@@ -173,26 +179,64 @@ final class SyliusGridExtension extends Extension implements PrependExtensionInt
             ->addTag('sylius.grid_data_provider')
         ;
 
-        $container->registerAttributeForAutoconfiguration(
+        $this->registerAttributeForAutoconfiguration(
+            $container,
             AsExpressionFunctionProvider::class,
             static function (ChildDefinition $definition, AsExpressionFunctionProvider $attribute, \Reflector $reflector): void {
                 $definition->addTag(AsExpressionFunctionProvider::SERVICE_TAG);
             },
         );
 
-        $container->registerAttributeForAutoconfiguration(
+        $this->registerAttributeForAutoconfiguration(
+            $container,
             AsExpressionVariables::class,
             static function (ChildDefinition $definition, AsExpressionVariables $attribute, \Reflector $reflector): void {
                 $definition->addTag(AsExpressionVariables::SERVICE_TAG);
             },
         );
 
-        $container->registerAttributeForAutoconfiguration(
+        $this->registerAttributeForAutoconfiguration(
+            $container,
             AsGridFieldCallableService::class,
             static function (ChildDefinition $definition, AsGridFieldCallableService $attribute, \Reflector $reflector): void {
                 $definition->addTag('sylius.grid_field_callable_service');
             },
         );
+    }
+
+    /**
+     * Keeps the targets of the bundle's aliases named after a class of the "Sylius\Grid" namespace,
+     * so that RegisterLegacyServiceAliasesPass can tell them from the aliases overridden by the application.
+     * Will be removed in 2.0, with the "Sylius\Component\Grid" aliases.
+     */
+    private function registerBundleServiceAliases(ContainerBuilder $container): void
+    {
+        $aliases = [];
+        foreach ($container->getAliases() as $id => $alias) {
+            if (str_starts_with($id, RegisterLegacyServiceAliasesPass::NAMESPACE)) {
+                $aliases[$id] = (string) $alias;
+            }
+        }
+
+        $container->setParameter(RegisterLegacyServiceAliasesPass::BUNDLE_ALIASES_PARAMETER, $aliases);
+    }
+
+    /**
+     * Registers the configurator for the attribute, and for its legacy name in the "Sylius\Component\Grid" namespace:
+     * Symfony matches the attributes by the name written in the code, which class aliases do not resolve.
+     * The legacy names will be removed in 2.0.
+     *
+     * @param class-string $attributeClass
+     */
+    private function registerAttributeForAutoconfiguration(ContainerBuilder $container, string $attributeClass, callable $configurator): void
+    {
+        $container->registerAttributeForAutoconfiguration($attributeClass, $configurator);
+
+        if (str_starts_with($attributeClass, 'Sylius\\Grid\\')) {
+            /** @var class-string $legacyAttributeClass */
+            $legacyAttributeClass = 'Sylius\\Component\\Grid\\' . substr($attributeClass, \strlen('Sylius\\Grid\\'));
+            $container->registerAttributeForAutoconfiguration($legacyAttributeClass, $configurator);
+        }
     }
 
     /**

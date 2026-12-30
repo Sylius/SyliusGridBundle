@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Grid;
 
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Builder\GridBuilderInterface;
 
 /**
- * @deprecated since Sylius Grid 1.16, will be removed in 2.0, use Sylius\Component\Grid\GridInterface instead
+ * @deprecated since Sylius Grid 1.16, will be removed in 2.0, use Sylius\Grid\GridInterface instead
  */
 interface GridInterface
 {

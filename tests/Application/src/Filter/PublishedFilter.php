@@ -14,9 +14,9 @@ declare(strict_types=1);
 namespace App\Filter;
 
 use App\Entity\Book;
-use Sylius\Component\Grid\Attribute\AsFilter;
-use Sylius\Component\Grid\Data\DataSourceInterface;
-use Sylius\Component\Grid\Filtering\FilterInterface;
+use Sylius\Grid\Attribute\AsFilter;
+use Sylius\Grid\Data\DataSourceInterface;
+use Sylius\Grid\Filtering\FilterInterface;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 
 /** A filter rendered as a checkbox: only the published books when it is checked. */

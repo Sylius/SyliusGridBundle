@@ -15,9 +15,9 @@ namespace Sylius\Bundle\GridBundle\Tests\Unit\Templating\Helper;
 
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\Templating\Helper\BulkActionGridHelper;
-use Sylius\Component\Grid\Definition\Action;
-use Sylius\Component\Grid\Renderer\BulkActionGridRendererInterface;
-use Sylius\Component\Grid\View\GridView;
+use Sylius\Grid\Definition\Action;
+use Sylius\Grid\Renderer\BulkActionGridRendererInterface;
+use Sylius\Grid\View\GridView;
 
 final class BulkActionGridHelperTest extends TestCase
 {

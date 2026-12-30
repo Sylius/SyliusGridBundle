@@ -15,10 +15,10 @@ namespace Sylius\Bundle\GridBundle\Tests\Unit\Templating\Helper;
 
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\Templating\Helper\GridHelper;
-use Sylius\Component\Grid\Definition\Action;
-use Sylius\Component\Grid\Definition\Field;
-use Sylius\Component\Grid\Renderer\GridRendererInterface;
-use Sylius\Component\Grid\View\GridView;
+use Sylius\Grid\Definition\Action;
+use Sylius\Grid\Definition\Field;
+use Sylius\Grid\Renderer\GridRendererInterface;
+use Sylius\Grid\View\GridView;
 
 final class GridHelperTest extends TestCase
 {

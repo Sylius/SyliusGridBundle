@@ -17,10 +17,10 @@ use App\Entity\Author;
 use App\Entity\Book;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Component\Grid\DefaultGrid\DefaultGridProvider;
-use Sylius\Component\Grid\Exception\UndefinedGridException;
-use Sylius\Component\Grid\Provider\ChainProvider;
-use Sylius\Component\Grid\Provider\GridProviderInterface;
+use Sylius\Grid\DefaultGrid\DefaultGridProvider;
+use Sylius\Grid\Exception\UndefinedGridException;
+use Sylius\Grid\Provider\ChainProvider;
+use Sylius\Grid\Provider\GridProviderInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 #[CoversClass(DefaultGridProvider::class)]

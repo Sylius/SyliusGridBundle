@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Grid;
 
-use Sylius\Component\Grid\Builder\GridBuilderInterface;
-use Sylius\Component\Grid\Exception\LogicException;
-use Sylius\Component\Grid\GridInterface;
+use Sylius\Grid\Builder\GridBuilderInterface;
+use Sylius\Grid\Exception\LogicException;
+use Sylius\Grid\GridInterface;
 
 /**
  * @internal

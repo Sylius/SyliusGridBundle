@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace App\ExpressionLanguage;
 
-use Sylius\Component\Grid\Attribute\AsExpressionVariables;
-use Sylius\Component\Grid\ExpressionLanguage\VariablesCollectionInterface;
+use Sylius\Grid\Attribute\AsExpressionVariables;
+use Sylius\Grid\ExpressionLanguage\VariablesCollectionInterface;
 
 #[AsExpressionVariables]
 final class AppVariables implements VariablesCollectionInterface

@@ -15,7 +15,7 @@ namespace Sylius\Bundle\GridBundle\DependencyInjection\Compiler;
 
 use Sylius\Bundle\GridBundle\Grid\GridInterface;
 use Sylius\Bundle\GridBundle\Grid\InvokableGrid;
-use Sylius\Component\Grid\Attribute\AsGrid;
+use Sylius\Grid\Attribute\AsGrid;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -78,7 +78,7 @@ final class InvokableGridPass implements CompilerPassInterface
             return new AsGrid();
         }
 
-        $attributes = (new \ReflectionClass($class))->getAttributes(AsGrid::class);
+        $attributes = (new \ReflectionClass($class))->getAttributes(AsGrid::class, \ReflectionAttribute::IS_INSTANCEOF);
 
         return ($attributes[0] ?? null)?->newInstance() ?? new AsGrid();
     }

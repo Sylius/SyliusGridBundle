@@ -24,14 +24,14 @@ use Sylius\Bundle\GridBundle\Form\Type\Filter\SelectFilterType;
 use Sylius\Bundle\GridBundle\Form\Type\Filter\StringFilterType;
 use Sylius\Bundle\GridBundle\Storage\FilterStorageInterface;
 use Sylius\Bundle\GridBundle\Storage\SessionFilterStorage;
-use Sylius\Component\Grid\Filter\BooleanFilter;
-use Sylius\Component\Grid\Filter\DateFilter;
-use Sylius\Component\Grid\Filter\EntityFilter;
-use Sylius\Component\Grid\Filter\ExistsFilter;
-use Sylius\Component\Grid\Filter\NumericRangeFilter;
-use Sylius\Component\Grid\Filter\SelectFilter;
-use Sylius\Component\Grid\Filter\StringFilter;
-use Sylius\Component\Grid\Symfony\Form\Registry\FormTypeRegistryInterface;
+use Sylius\Grid\Filter\BooleanFilter;
+use Sylius\Grid\Filter\DateFilter;
+use Sylius\Grid\Filter\EntityFilter;
+use Sylius\Grid\Filter\ExistsFilter;
+use Sylius\Grid\Filter\NumericRangeFilter;
+use Sylius\Grid\Filter\SelectFilter;
+use Sylius\Grid\Filter\StringFilter;
+use Sylius\Grid\Symfony\Form\Registry\FormTypeRegistryInterface;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();
@@ -118,10 +118,12 @@ return static function (ContainerConfigurator $container) {
     $services->alias('sylius_grid.form.type.filter.exists', 'sylius.form.type.grid_filter.exists');
     $services->alias(ExistsFilterType::class, 'sylius.form.type.grid_filter.exists');
 
-    $services->set(NumericRangeFilter::class)
+    // Kept under its former id until 2.0, so that the applications decorating or overriding it keep working
+    $services->set('Sylius\\Component\\Grid\\Filter\\NumericRangeFilter', NumericRangeFilter::class)
         ->tag('sylius.grid_filter', ['type' => 'numeric_range', 'form_type' => NumericRangeFilterType::class]);
 
-    $services->alias('sylius.grid_filter.numeric_range', NumericRangeFilter::class);
+    $services->alias(NumericRangeFilter::class, 'Sylius\\Component\\Grid\\Filter\\NumericRangeFilter');
+    $services->alias('sylius.grid_filter.numeric_range', 'Sylius\\Component\\Grid\\Filter\\NumericRangeFilter');
 
     $services->alias('sylius_grid.filter.numeric_range', 'sylius.grid_filter.numeric_range');
 

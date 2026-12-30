@@ -15,7 +15,7 @@ namespace Sylius\Bundle\GridBundle\Tests\DependencyInjection\Compiler;
 
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractCompilerPassTestCase;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterTestHtmlAttributeExtensionPass;
-use Sylius\Component\Grid\Twig\StubTestHtmlAttributeExtension;
+use Sylius\Grid\Twig\StubTestHtmlAttributeExtension;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Twig\Environment;

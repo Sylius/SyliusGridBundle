@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Templating\Helper;
 
-use Sylius\Component\Grid\Definition\Action;
-use Sylius\Component\Grid\Renderer\BulkActionGridRendererInterface;
-use Sylius\Component\Grid\View\GridView;
+use Sylius\Grid\Definition\Action;
+use Sylius\Grid\Renderer\BulkActionGridRendererInterface;
+use Sylius\Grid\View\GridView;
 
 /**
  * @final

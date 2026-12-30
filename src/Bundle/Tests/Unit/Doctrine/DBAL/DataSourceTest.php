@@ -17,8 +17,8 @@ use Doctrine\DBAL\Query\QueryBuilder;
 use Pagerfanta\Pagerfanta;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\GridBundle\Doctrine\DBAL\DataSource;
-use Sylius\Component\Grid\Data\DataSourceInterface;
-use Sylius\Component\Grid\Parameters;
+use Sylius\Grid\Data\DataSourceInterface;
+use Sylius\Grid\Parameters;
 
 final class DataSourceTest extends TestCase
 {

@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use Sylius\Component\Grid\FieldTypes\CallableFieldType;
-use Sylius\Component\Grid\FieldTypes\DatetimeFieldType;
-use Sylius\Component\Grid\FieldTypes\EnumFieldType;
-use Sylius\Component\Grid\FieldTypes\StringFieldType;
+use Sylius\Grid\FieldTypes\CallableFieldType;
+use Sylius\Grid\FieldTypes\DatetimeFieldType;
+use Sylius\Grid\FieldTypes\EnumFieldType;
+use Sylius\Grid\FieldTypes\StringFieldType;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

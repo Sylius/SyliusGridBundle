@@ -13,14 +13,14 @@ declare(strict_types=1);
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use Sylius\Component\Grid\DefaultGrid\DefaultGridActionsResolverInterface;
-use Sylius\Component\Grid\DefaultGrid\DefaultGridBuilder;
-use Sylius\Component\Grid\DefaultGrid\DefaultGridBuilderInterface;
-use Sylius\Component\Grid\DefaultGrid\DefaultGridProvider;
-use Sylius\Component\Grid\FieldGuesser\ChainFieldGuesser;
-use Sylius\Component\Grid\FieldGuesser\FieldGuesserInterface;
-use Sylius\Component\Grid\FieldGuesser\LabelPropertyGuesser;
-use Sylius\Component\Grid\FieldGuesser\LabelPropertyGuesserInterface;
+use Sylius\Grid\DefaultGrid\DefaultGridActionsResolverInterface;
+use Sylius\Grid\DefaultGrid\DefaultGridBuilder;
+use Sylius\Grid\DefaultGrid\DefaultGridBuilderInterface;
+use Sylius\Grid\DefaultGrid\DefaultGridProvider;
+use Sylius\Grid\FieldGuesser\ChainFieldGuesser;
+use Sylius\Grid\FieldGuesser\FieldGuesserInterface;
+use Sylius\Grid\FieldGuesser\LabelPropertyGuesser;
+use Sylius\Grid\FieldGuesser\LabelPropertyGuesserInterface;
 
 return static function (ContainerConfigurator $container): void {
     $services = $container->services();

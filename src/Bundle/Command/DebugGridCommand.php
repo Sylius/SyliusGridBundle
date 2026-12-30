@@ -15,8 +15,8 @@ namespace Sylius\Bundle\GridBundle\Command;
 
 use Sylius\Bundle\GridBundle\Grid\GridInterface as LegacyGridInterface;
 use Sylius\Bundle\GridBundle\Grid\InvokableGrid;
-use Sylius\Component\Grid\GridInterface;
-use Sylius\Component\Grid\Provider\GridProviderInterface;
+use Sylius\Grid\GridInterface;
+use Sylius\Grid\Provider\GridProviderInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Helper\Dumper;

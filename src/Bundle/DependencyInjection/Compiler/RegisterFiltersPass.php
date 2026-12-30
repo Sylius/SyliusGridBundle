@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\DependencyInjection\Compiler;
 
-use Sylius\Component\Grid\Attribute\AsFilter;
-use Sylius\Component\Grid\Filtering\FormTypeAwareFilterInterface;
-use Sylius\Component\Grid\Filtering\TypeAwareFilterInterface;
+use Sylius\Grid\Attribute\AsFilter;
+use Sylius\Grid\Filtering\FormTypeAwareFilterInterface;
+use Sylius\Grid\Filtering\TypeAwareFilterInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;

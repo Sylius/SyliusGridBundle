@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Parser;
 
-use Sylius\Component\Grid\View\GridViewInterface;
+use Sylius\Grid\View\GridViewInterface;
 
 /**
  * @experimental

@@ -14,7 +14,7 @@ declare(strict_types=1);
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Sylius\Bundle\GridBundle\Form\Type\Filter\MoneyFilterType;
-use Sylius\Component\Grid\Filter\MoneyFilter;
+use Sylius\Grid\Filter\MoneyFilter;
 
 return static function (ContainerConfigurator $container) {
     $services = $container->services();

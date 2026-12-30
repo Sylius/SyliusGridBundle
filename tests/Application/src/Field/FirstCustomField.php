@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace App\Field;
 
-use Sylius\Component\Grid\Attribute\AsField;
-use Sylius\Component\Grid\Definition\Field;
-use Sylius\Component\Grid\FieldTypes\FieldTypeInterface;
+use Sylius\Grid\Attribute\AsField;
+use Sylius\Grid\Definition\Field;
+use Sylius\Grid\FieldTypes\FieldTypeInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 #[AsField]

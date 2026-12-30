@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace App\Filter;
 
 use App\Grid\Type\NationalityFilterType;
-use Sylius\Component\Grid\Attribute\AsFilter;
-use Sylius\Component\Grid\Data\DataSourceInterface;
-use Sylius\Component\Grid\Filter\EntityFilter;
-use Sylius\Component\Grid\Filtering\FilterInterface;
+use Sylius\Grid\Attribute\AsFilter;
+use Sylius\Grid\Data\DataSourceInterface;
+use Sylius\Grid\Filter\EntityFilter;
+use Sylius\Grid\Filtering\FilterInterface;
 
 #[AsFilter(
     formType: NationalityFilterType::class,

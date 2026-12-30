@@ -20,7 +20,7 @@ use Doctrine\ORM\Query\Expr\Func;
 use Doctrine\ORM\Query\Expr\Join;
 use Doctrine\ORM\Query\Expr\Orx;
 use Doctrine\ORM\QueryBuilder;
-use Sylius\Component\Grid\Data\MemberOfAwareExpressionBuilderInterface;
+use Sylius\Grid\Data\MemberOfAwareExpressionBuilderInterface;
 
 final class ExpressionBuilder implements MemberOfAwareExpressionBuilderInterface
 {

@@ -18,6 +18,7 @@ use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\InvokableGridPass;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterDriversPass;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterFieldTypesPass;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterFiltersPass;
+use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterLegacyServiceAliasesPass;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterMakerCommandAliasesPass;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterStubCommandsPass;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterTestHtmlAttributeExtensionPass;
@@ -49,6 +50,9 @@ final class SyliusGridBundle extends Bundle
         $container->addCompilerPass(new GridMutatorPass());
         // Must run before TwigBundle's TwigEnvironmentPass, which registers the Twig extensions
         $container->addCompilerPass(new RegisterTestHtmlAttributeExtensionPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 10);
+        // Must run before the passes of the application, which may use the former ids, and again after them, as they may register services named after a class
+        $container->addCompilerPass(new RegisterLegacyServiceAliasesPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 1024);
+        $container->addCompilerPass(new RegisterLegacyServiceAliasesPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, -1024);
     }
 
     /**

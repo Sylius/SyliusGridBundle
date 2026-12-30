@@ -9,6 +9,7 @@
 /rector.php
 /src/Bundle/test export-ignore
 /src/Bundle/Tests export-ignore
-/src/Component/Tests export-ignore
+/src/Component/legacy/tests export-ignore
+/src/Component/tests export-ignore
 /src/Component/phpspec.yml.dist export-ignore
 /tests export-ignore

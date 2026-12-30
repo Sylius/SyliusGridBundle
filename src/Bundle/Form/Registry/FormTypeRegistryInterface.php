@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Form\Registry;
 
-use Sylius\Component\Grid\Symfony\Form\Registry\FormTypeRegistryInterface as ComponentFormTypeRegistryInterface;
+use Sylius\Grid\Symfony\Form\Registry\FormTypeRegistryInterface as ComponentFormTypeRegistryInterface;
 
 interface FormTypeRegistryInterface extends ComponentFormTypeRegistryInterface
 {

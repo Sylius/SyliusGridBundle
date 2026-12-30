@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Doctrine\PHPCRODM;
 
-use Sylius\Component\Grid\Data\MemberOfAwareExpressionBuilderInterface;
+use Sylius\Grid\Data\MemberOfAwareExpressionBuilderInterface;
 
 @trigger_error(sprintf('The "%s" class is deprecated since Sylius 1.3. Doctrine MongoDB and PHPCR support will no longer be supported in Sylius 2.0.', ExpressionBuilderInterface::class), \E_USER_DEPRECATED);
 

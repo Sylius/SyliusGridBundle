@@ -22,53 +22,53 @@ use Sylius\Bundle\GridBundle\Parser\OptionsParserInterface;
 use Sylius\Bundle\GridBundle\Provider\ServiceGridProvider;
 use Sylius\Bundle\GridBundle\Registry\GridRegistry;
 use Sylius\Bundle\GridBundle\Registry\GridRegistryInterface;
-use Sylius\Component\Grid\Attribute\AsExpressionFunctionProvider;
-use Sylius\Component\Grid\Attribute\AsExpressionVariables;
-use Sylius\Component\Grid\Configuration\GridConfigurationExtender;
-use Sylius\Component\Grid\Configuration\GridConfigurationExtenderInterface;
-use Sylius\Component\Grid\Configuration\GridConfigurationRemovalsHandler;
-use Sylius\Component\Grid\Configuration\GridConfigurationRemovalsHandlerInterface;
-use Sylius\Component\Grid\Configuration\GridConfigurationSortingHandler;
-use Sylius\Component\Grid\Configuration\GridConfigurationSortingHandlerInterface;
-use Sylius\Component\Grid\Data\DataProvider;
-use Sylius\Component\Grid\Data\DataProviderInterface;
-use Sylius\Component\Grid\Data\DataSourceProvider;
-use Sylius\Component\Grid\Data\DataSourceProviderInterface;
-use Sylius\Component\Grid\Data\DriverInterface;
-use Sylius\Component\Grid\Data\Provider;
-use Sylius\Component\Grid\DataExtractor\DataExtractorInterface;
-use Sylius\Component\Grid\DataExtractor\PropertyAccessDataExtractor;
-use Sylius\Component\Grid\Definition\ArrayToDefinitionConverter;
-use Sylius\Component\Grid\Definition\ArrayToDefinitionConverterInterface;
-use Sylius\Component\Grid\ExpressionLanguage\ExpressionEvaluator;
-use Sylius\Component\Grid\ExpressionLanguage\ExpressionEvaluatorInterface;
-use Sylius\Component\Grid\ExpressionLanguage\ExpressionLanguageFactory;
-use Sylius\Component\Grid\ExpressionLanguage\VariablesCollectionAggregate;
-use Sylius\Component\Grid\FieldTypes\FieldTypeInterface;
-use Sylius\Component\Grid\Filtering\FilterInterface;
-use Sylius\Component\Grid\Filtering\FiltersApplicator;
-use Sylius\Component\Grid\Filtering\FiltersApplicatorInterface;
-use Sylius\Component\Grid\Filtering\FiltersCriteriaResolver;
-use Sylius\Component\Grid\Filtering\FiltersCriteriaResolverInterface;
-use Sylius\Component\Grid\Mutator\GridMutatorCollection;
-use Sylius\Component\Grid\Pagination\MaxPerPageResolver;
-use Sylius\Component\Grid\Pagination\MaxPerPageResolverInterface;
-use Sylius\Component\Grid\Provider\ArrayGridProvider;
-use Sylius\Component\Grid\Provider\ChainProvider;
-use Sylius\Component\Grid\Provider\GridProviderInterface;
-use Sylius\Component\Grid\Sanitizing\ParametersSanitizer;
-use Sylius\Component\Grid\Sanitizing\ParametersSanitizerInterface;
-use Sylius\Component\Grid\Sorting\Sorter;
-use Sylius\Component\Grid\Sorting\SorterInterface;
-use Sylius\Component\Grid\Validation\FieldValidator;
-use Sylius\Component\Grid\Validation\FieldValidatorInterface;
-use Sylius\Component\Grid\Validation\SortingParametersValidator;
-use Sylius\Component\Grid\Validation\SortingParametersValidatorInterface;
-use Sylius\Component\Grid\View\GridViewFactory;
-use Sylius\Component\Grid\View\GridViewFactoryInterface;
-use Sylius\Component\Grid\View\VariablesResolver;
-use Sylius\Component\Grid\View\VariablesResolverInterface;
 use Sylius\Component\Registry\ServiceRegistry;
+use Sylius\Grid\Attribute\AsExpressionFunctionProvider;
+use Sylius\Grid\Attribute\AsExpressionVariables;
+use Sylius\Grid\Configuration\GridConfigurationExtender;
+use Sylius\Grid\Configuration\GridConfigurationExtenderInterface;
+use Sylius\Grid\Configuration\GridConfigurationRemovalsHandler;
+use Sylius\Grid\Configuration\GridConfigurationRemovalsHandlerInterface;
+use Sylius\Grid\Configuration\GridConfigurationSortingHandler;
+use Sylius\Grid\Configuration\GridConfigurationSortingHandlerInterface;
+use Sylius\Grid\Data\DataProvider;
+use Sylius\Grid\Data\DataProviderInterface;
+use Sylius\Grid\Data\DataSourceProvider;
+use Sylius\Grid\Data\DataSourceProviderInterface;
+use Sylius\Grid\Data\DriverInterface;
+use Sylius\Grid\Data\Provider;
+use Sylius\Grid\DataExtractor\DataExtractorInterface;
+use Sylius\Grid\DataExtractor\PropertyAccessDataExtractor;
+use Sylius\Grid\Definition\ArrayToDefinitionConverter;
+use Sylius\Grid\Definition\ArrayToDefinitionConverterInterface;
+use Sylius\Grid\ExpressionLanguage\ExpressionEvaluator;
+use Sylius\Grid\ExpressionLanguage\ExpressionEvaluatorInterface;
+use Sylius\Grid\ExpressionLanguage\ExpressionLanguageFactory;
+use Sylius\Grid\ExpressionLanguage\VariablesCollectionAggregate;
+use Sylius\Grid\FieldTypes\FieldTypeInterface;
+use Sylius\Grid\Filtering\FilterInterface;
+use Sylius\Grid\Filtering\FiltersApplicator;
+use Sylius\Grid\Filtering\FiltersApplicatorInterface;
+use Sylius\Grid\Filtering\FiltersCriteriaResolver;
+use Sylius\Grid\Filtering\FiltersCriteriaResolverInterface;
+use Sylius\Grid\Mutator\GridMutatorCollection;
+use Sylius\Grid\Pagination\MaxPerPageResolver;
+use Sylius\Grid\Pagination\MaxPerPageResolverInterface;
+use Sylius\Grid\Provider\ArrayGridProvider;
+use Sylius\Grid\Provider\ChainProvider;
+use Sylius\Grid\Provider\GridProviderInterface;
+use Sylius\Grid\Sanitizing\ParametersSanitizer;
+use Sylius\Grid\Sanitizing\ParametersSanitizerInterface;
+use Sylius\Grid\Sorting\Sorter;
+use Sylius\Grid\Sorting\SorterInterface;
+use Sylius\Grid\Validation\FieldValidator;
+use Sylius\Grid\Validation\FieldValidatorInterface;
+use Sylius\Grid\Validation\SortingParametersValidator;
+use Sylius\Grid\Validation\SortingParametersValidatorInterface;
+use Sylius\Grid\View\GridViewFactory;
+use Sylius\Grid\View\GridViewFactoryInterface;
+use Sylius\Grid\View\VariablesResolver;
+use Sylius\Grid\View\VariablesResolverInterface;
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 
 return static function (ContainerConfigurator $container) {
@@ -170,12 +170,15 @@ return static function (ContainerConfigurator $container) {
     $services->alias('sylius_grid.data_provider', 'sylius.grid.data_provider');
     $services->alias(DataProviderInterface::class, 'sylius.grid.data_provider');
 
-    $services->set(Provider::class)
+    // Kept under its former id until 2.0, so that the applications decorating or overriding it keep working
+    $services->set('Sylius\\Component\\Grid\\Data\\Provider', Provider::class)
         ->decorate('sylius.grid.data_provider')
         ->args([
             tagged_locator('sylius.grid_data_provider'),
             service('.inner'),
         ]);
+
+    $services->alias(Provider::class, 'Sylius\\Component\\Grid\\Data\\Provider');
 
     $services->set('sylius.grid.filters_criteria_resolver', FiltersCriteriaResolver::class);
 
@@ -223,10 +226,12 @@ return static function (ContainerConfigurator $container) {
     $services->alias('sylius_grid.parameters_sanitizer', 'sylius.grid.parameters_sanitizer');
     $services->alias(ParametersSanitizerInterface::class, 'sylius.grid.parameters_sanitizer');
 
-    $services->set(DataSourceProviderInterface::class, DataSourceProvider::class)
+    // Kept under its former id until 2.0, so that the applications decorating or overriding it keep working
+    $services->set('Sylius\\Component\\Grid\\Data\\DataSourceProviderInterface', DataSourceProvider::class)
         ->args([service('sylius.registry.grid_driver')]);
 
-    $services->alias('sylius.grid.data_source_provider', DataSourceProviderInterface::class);
+    $services->alias(DataSourceProviderInterface::class, 'Sylius\\Component\\Grid\\Data\\DataSourceProviderInterface');
+    $services->alias('sylius.grid.data_source_provider', 'Sylius\\Component\\Grid\\Data\\DataSourceProviderInterface');
 
     $services->alias('sylius_grid.data_source_provider', 'sylius.grid.data_source_provider');
 

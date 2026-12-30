@@ -26,7 +26,7 @@ final class DeprecatedBuilderAliasesTest extends TestCase
     public function it_keeps_the_previous_builder_class_names_as_aliases(string $subNamespace, string $class): void
     {
         $previousClass = 'Sylius\\Bundle\\GridBundle\\Builder\\' . $subNamespace . '\\' . $class;
-        $newClass = 'Sylius\\Component\\Grid\\Builder\\' . $subNamespace . '\\' . $class;
+        $newClass = 'Sylius\\Grid\\Builder\\' . $subNamespace . '\\' . $class;
 
         $this->assertTrue(class_exists($previousClass));
         $this->assertSame($newClass, (new \ReflectionClass($previousClass))->getName());

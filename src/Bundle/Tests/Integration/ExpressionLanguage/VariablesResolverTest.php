@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Tests\Integration\ExpressionLanguage;
 
-use Sylius\Component\Grid\View\VariablesResolverInterface;
+use Sylius\Grid\View\VariablesResolverInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class VariablesResolverTest extends KernelTestCase

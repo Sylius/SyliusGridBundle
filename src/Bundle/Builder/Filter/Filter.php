@@ -13,12 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Builder\Filter;
 
-\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', Filter::class, \Sylius\Component\Grid\Builder\Filter\Filter::class);
+\trigger_deprecation('sylius/grid-bundle', '1.17', '"%s" is deprecated, use "%s" instead.', Filter::class, \Sylius\Grid\Builder\Filter\Filter::class);
 
-class_exists(\Sylius\Component\Grid\Builder\Filter\Filter::class);
+class_exists(\Sylius\Grid\Builder\Filter\Filter::class);
 
 if (false) {
-    final class Filter extends \Sylius\Component\Grid\Builder\Filter\Filter
+    final class Filter extends \Sylius\Grid\Builder\Filter\Filter
     {
     }
 }
