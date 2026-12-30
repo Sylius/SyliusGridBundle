@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Templating\Helper;
 
-use Sylius\Grid\Definition\Action;
-use Sylius\Grid\Renderer\BulkActionGridRendererInterface;
-use Sylius\Grid\View\GridView;
+class_exists(\Sylius\Grid\Templating\Helper\BulkActionGridHelper::class);
 
-/**
- * @final
- */
-class BulkActionGridHelper
-{
-    private BulkActionGridRendererInterface $bulkActionGridRenderer;
-
-    public function __construct(BulkActionGridRendererInterface $bulkActionGridRenderer)
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Templating\Helper\BulkActionGridHelper" instead. */
+    class BulkActionGridHelper extends \Sylius\Grid\Templating\Helper\BulkActionGridHelper
     {
-        $this->bulkActionGridRenderer = $bulkActionGridRenderer;
-    }
-
-    /**
-     * @param mixed|null $data
-     */
-    public function renderBulkAction(GridView $gridView, Action $bulkAction, $data = null): string
-    {
-        return $this->bulkActionGridRenderer->renderBulkAction($gridView, $bulkAction, $data);
     }
 }

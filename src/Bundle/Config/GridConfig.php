@@ -13,42 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Config;
 
-use Sylius\Grid\Builder\GridBuilderInterface;
+class_exists(\Sylius\Grid\Symfony\Config\GridConfig::class);
 
-final class GridConfig implements GridConfigInterface
-{
-    /** @var array<string, GridBuilderInterface> */
-    private array $grids = [];
-
-    public function addGrid(GridBuilderInterface $gridBuilder): GridConfigInterface
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\Config\GridConfig" instead. */
+    final class GridConfig extends \Sylius\Grid\Symfony\Config\GridConfig
     {
-        $this->grids[$gridBuilder->getName()] = $gridBuilder;
-
-        return $this;
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toArray(): array
-    {
-        if (count($this->grids) <= 0) {
-            return [];
-        }
-
-        $output = [
-            'grids' => [],
-        ];
-
-        foreach ($this->grids as $name => $gridBuilder) {
-            $output['grids'][$name] = $gridBuilder->toArray();
-        }
-
-        return $output;
-    }
-
-    public function getExtensionAlias(): string
-    {
-        return 'sylius_grid';
     }
 }

@@ -13,31 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Form\Type\Filter;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Grid\Symfony\Form\Type\Filter\SelectFilterType::class);
 
-/**
- * @extends AbstractType<mixed>
- */
-final class SelectFilterType extends AbstractType
-{
-    public function configureOptions(OptionsResolver $resolver): void
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\Form\Type\Filter\SelectFilterType" instead. */
+    final class SelectFilterType extends \Sylius\Grid\Symfony\Form\Type\Filter\SelectFilterType
     {
-        $resolver
-            ->setDefault('placeholder', 'sylius.ui.all')
-            ->setDefault('placeholder_attr', [])
-            ->setAllowedTypes('choices', ['array'])
-        ;
-    }
-
-    public function getParent(): string
-    {
-        return ChoiceType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_grid_filter_select';
     }
 }

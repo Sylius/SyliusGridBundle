@@ -11,48 +11,56 @@ parameters:
         - src
 
     excludePaths:
-        - src/Bundle/Doctrine/PHPCRODM/*
-        - src/Bundle/Resources/*
-        - src/Bundle/spec/*
-        - src/Bundle/Tests/*
+        - src/Component/config/*
         - src/Component/tests/*
         - src/Component/legacy/*
         - src/Component/vendor/*
 
-        # Legacy code maintained for backward compatibility
-        # Contains deprecated interfaces and implementations that will be removed in 2.0
-        - 'src/Bundle/Builder/Action/*'
-        - 'src/Bundle/Builder/ActionGroup/*'
-        - 'src/Bundle/Builder/Field/*'
-        - 'src/Bundle/Builder/Filter/*'
-        - 'src/Bundle/Builder/GridBuilder.php'
-        - 'src/Bundle/Builder/GridBuilderInterface.php'
+        # Stubs of the former names and PHPCR ODM classes, that will be removed in 2.0
+        - src/Bundle/Builder/*
+        - src/Bundle/Command/*
+        - src/Bundle/Config/*
+        - src/Bundle/DependencyInjection/*
+        - src/Bundle/Doctrine/*
+        - src/Bundle/FieldTypes/*
+        - src/Bundle/Form/*
+        - src/Bundle/Maker/*
+        - src/Bundle/Parser/*
+        - src/Bundle/Provider/*
+        - src/Bundle/Registry/*
+        - src/Bundle/Renderer/*
+        - src/Bundle/Storage/*
+        - src/Bundle/Templating/*
+        - src/Bundle/Tests/*
+        - src/Bundle/Twig/*
+        - src/Bundle/Grid/InvokableGrid.php
+        - src/Bundle/SyliusGridBundle.php
 
     ignoreErrors:
         # Symfony <7.4
         - message: '#^PHPDoc tag .+ is not generic\.$#'
           identifier: generics.notGeneric
           count: 13
-          path: src/Bundle/DependencyInjection/Configuration.php
+          path: src/Component/src/Symfony/DependencyInjection/Configuration.php
         # Symfony >=7.4
         - message: '#^Call to method .+\.$#'
           identifier: class.notFound
           count: 3
-          path: src/Bundle/DependencyInjection/Configuration.php
+          path: src/Component/src/Symfony/DependencyInjection/Configuration.php
         - message: '#^Cannot call method [^\(]+\(\) on mixed\.$#'
           identifier: method.nonObject
           count: 166
-          path: src/Bundle/DependencyInjection/Configuration.php
+          path: src/Component/src/Symfony/DependencyInjection/Configuration.php
         # Symfony Dependency Injection Reflector
         - message: '#^Parameter \#2 \$configurator of method Symfony\\Component\\DependencyInjection\\ContainerBuilder\:\:registerAttributeForAutoconfiguration\(\)#'
           identifier: argument.type
           count: 4
-          path: src/Bundle/DependencyInjection/SyliusGridExtension.php
+          path: src/Component/src/Symfony/DependencyInjection/SyliusGridExtension.php
         # Symfony 8 without Doctrine PHPCR-ODM
-        - message: '#^Method Sylius\\Bundle\\GridBundle\\Doctrine\\DataSourceInterface\:\:getQueryBuilder\(\) has invalid return type Doctrine\\ODM\\PHPCR\\Query\\Builder\\QueryBuilder\.$#'
+        - message: '#^Method Sylius\\Grid\\Doctrine\\DataSourceInterface\:\:getQueryBuilder\(\) has invalid return type Doctrine\\ODM\\PHPCR\\Query\\Builder\\QueryBuilder\.$#'
           identifier: class.notFound
           count: 1
-          path: src/Bundle/Doctrine/DataSourceInterface.php
+          path: src/Component/src/Doctrine/DataSourceInterface.php
         # The traits are not used on the codebase
         - message: '#^Trait Sylius\\Grid\\Twig\\Component\\ComponentWithGridTrait is used zero times and is not analysed\.$#'
           identifier: trait.unused
@@ -63,6 +71,6 @@ parameters:
           count: 1
           path: src/Component/src/Twig/Component/ComponentWithFilterTrait.php
         # The guards of the legacy aliases also check class_exists() for the interfaces, traits and enums, like in SyliusResourceBundle
-        - message: '#^Call to function class_exists\(\) with ''Sylius\\\\Component\\\\Grid\\\\[^'']+'' and false will always evaluate to false\.$#'
+        - message: '#^Call to function class_exists\(\) with ''Sylius\\\\(Component\\\\Grid|Bundle\\\\GridBundle)\\\\[^'']+'' and false will always evaluate to false\.$#'
           identifier: function.impossibleType
           path: src/Component/src/*

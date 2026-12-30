@@ -13,27 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Twig;
 
-use Sylius\Bundle\GridBundle\Templating\Helper\BulkActionGridHelper;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+class_exists(\Sylius\Grid\Twig\BulkActionGridExtension::class);
 
-final class BulkActionGridExtension extends AbstractExtension
-{
-    private BulkActionGridHelper $bulkActionGridHelper;
-
-    public function __construct(BulkActionGridHelper $bulkActionGridHelper)
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Twig\BulkActionGridExtension" instead. */
+    final class BulkActionGridExtension extends \Sylius\Grid\Twig\BulkActionGridExtension
     {
-        $this->bulkActionGridHelper = $bulkActionGridHelper;
-    }
-
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction(
-                'sylius_grid_render_bulk_action',
-                [$this->bulkActionGridHelper, 'renderBulkAction'],
-                ['is_safe' => ['html']],
-            ),
-        ];
     }
 }

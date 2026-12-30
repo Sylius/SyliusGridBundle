@@ -18,7 +18,7 @@ use App\Entity\Book;
 use App\Story\AppStory;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
-use Sylius\Bundle\GridBundle\Doctrine\ORM\DataSource;
+use Sylius\Grid\Doctrine\ORM\DataSource;
 use Sylius\Grid\Filter\StringFilter;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Test\Factories;

@@ -13,26 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Twig;
 
-use Sylius\Bundle\GridBundle\Templating\Helper\GridHelper;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+class_exists(\Sylius\Grid\Twig\GridExtension::class);
 
-final class GridExtension extends AbstractExtension
-{
-    private GridHelper $gridHelper;
-
-    public function __construct(GridHelper $gridHelper)
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Twig\GridExtension" instead. */
+    final class GridExtension extends \Sylius\Grid\Twig\GridExtension
     {
-        $this->gridHelper = $gridHelper;
-    }
-
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('sylius_grid_render', [$this->gridHelper, 'renderGrid'], ['is_safe' => ['html']]),
-            new TwigFunction('sylius_grid_render_field', [$this->gridHelper, 'renderField'], ['is_safe' => ['html']]),
-            new TwigFunction('sylius_grid_render_action', [$this->gridHelper, 'renderAction'], ['is_safe' => ['html']]),
-            new TwigFunction('sylius_grid_render_filter', [$this->gridHelper, 'renderFilter'], ['is_safe' => ['html']]),
-        ];
     }
 }

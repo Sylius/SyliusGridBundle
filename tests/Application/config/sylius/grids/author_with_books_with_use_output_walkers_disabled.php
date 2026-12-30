@@ -12,9 +12,9 @@
 declare(strict_types=1);
 
 use App\Kernel;
-use Sylius\Bundle\GridBundle\Config\GridConfig;
 use Sylius\Grid\Builder\Field\StringField;
 use Sylius\Grid\Builder\GridBuilder;
+use Sylius\Grid\Symfony\Config\GridConfig;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
 
 $gridBuilder = GridBuilder::create('app_author_with_books_with_use_output_walkers_disabled')

@@ -13,14 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Maker;
 
-/**
- * The method is intentionally not named "getCommandAliases", as MakerBundle registers aliases returned by such a method
- * with a hardcoded 'Deprecated alias of "make:test"' description.
- *
- * @internal
- */
-interface CommandAliasesAwareInterface
-{
-    /** @return iterable<string> */
-    public static function aliases(): iterable;
+interface_exists(\Sylius\Grid\Symfony\Maker\CommandAliasesAwareInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\Maker\CommandAliasesAwareInterface" instead. */
+    interface CommandAliasesAwareInterface extends \Sylius\Grid\Symfony\Maker\CommandAliasesAwareInterface
+    {
+    }
 }

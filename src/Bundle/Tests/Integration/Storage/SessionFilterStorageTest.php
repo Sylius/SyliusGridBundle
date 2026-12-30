@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Tests\Integration\Storage;
 
-use Sylius\Bundle\GridBundle\Storage\FilterStorageInterface;
-use Sylius\Bundle\GridBundle\Storage\SessionFilterStorage;
+use Sylius\Grid\Storage\FilterStorageInterface;
+use Sylius\Grid\Storage\SessionFilterStorage;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 final class SessionFilterStorageTest extends KernelTestCase

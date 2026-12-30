@@ -13,48 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\DependencyInjection\Compiler;
 
-use Sylius\Grid\Twig\StubTestHtmlAttributeExtension;
-use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
-use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Definition;
+class_exists(\Sylius\Grid\Symfony\DependencyInjection\Compiler\RegisterTestHtmlAttributeExtensionPass::class);
 
-/**
- * Registers the "sylius_test_html_attribute" Twig function used by the grid themes, unless sylius/twig-extra does.
- * Twig keeps the last function registered with a name, so both must never be registered.
- */
-final class RegisterTestHtmlAttributeExtensionPass implements CompilerPassInterface
-{
-    public const SERVICE_ID = 'sylius_grid.twig.extension.test_html_attribute';
-
-    private const TWIG_EXTRA_SERVICE_ID = 'sylius_twig_extra.twig.extension.test_html_attribute';
-
-    private const TWIG_EXTRA_CLASS = 'Sylius\TwigExtra\Twig\Extension\TestHtmlAttributeExtension';
-
-    public function process(ContainerBuilder $container): void
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\DependencyInjection\Compiler\RegisterTestHtmlAttributeExtensionPass" instead. */
+    final class RegisterTestHtmlAttributeExtensionPass extends \Sylius\Grid\Symfony\DependencyInjection\Compiler\RegisterTestHtmlAttributeExtensionPass
     {
-        if (!$container->has('twig') || $this->isRegisteredByTwigExtra($container)) {
-            return;
-        }
-
-        $container->setDefinition(
-            self::SERVICE_ID,
-            (new Definition(StubTestHtmlAttributeExtension::class))
-                ->addTag('twig.extension'),
-        );
-    }
-
-    private function isRegisteredByTwigExtra(ContainerBuilder $container): bool
-    {
-        if ($container->has(self::TWIG_EXTRA_SERVICE_ID)) {
-            return true;
-        }
-
-        foreach (array_keys($container->findTaggedServiceIds('twig.extension')) as $id) {
-            if (self::TWIG_EXTRA_CLASS === $container->getDefinition($id)->getClass()) {
-                return true;
-            }
-        }
-
-        return false;
     }
 }

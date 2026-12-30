@@ -14,12 +14,12 @@ declare(strict_types=1);
 use App\Entity\AdminUser;
 use App\Enum\AdminUserStatusEnum;
 use App\Kernel;
-use Sylius\Bundle\GridBundle\Config\GridConfig;
 use Sylius\Grid\Builder\Field\EnumField;
 use Sylius\Grid\Builder\Field\StringField;
 use Sylius\Grid\Builder\Filter\EnumFilter;
 use Sylius\Grid\Builder\Filter\StringFilter;
 use Sylius\Grid\Builder\GridBuilder;
+use Sylius\Grid\Symfony\Config\GridConfig;
 use Symfony\Component\DependencyInjection\Loader\Configurator\App;
 
 $gridBuilder = GridBuilder::create('app_admin_user', AdminUser::class)

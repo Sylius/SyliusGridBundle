@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Doctrine;
 
-use Doctrine\DBAL\Query\QueryBuilder as DBALQueryBuilder;
-use Doctrine\ODM\PHPCR\Query\Builder\QueryBuilder as ODMQueryBuilder;
-use Doctrine\ORM\QueryBuilder as ORMQueryBuilder;
-use Sylius\Grid\Data\DataSourceInterface as BaseDataSourceInterface;
+interface_exists(\Sylius\Grid\Doctrine\DataSourceInterface::class);
 
-interface DataSourceInterface extends BaseDataSourceInterface
-{
-    public function getQueryBuilder(): ORMQueryBuilder|DBALQueryBuilder|ODMQueryBuilder;
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Doctrine\DataSourceInterface" instead. */
+    interface DataSourceInterface extends \Sylius\Grid\Doctrine\DataSourceInterface
+    {
+    }
 }

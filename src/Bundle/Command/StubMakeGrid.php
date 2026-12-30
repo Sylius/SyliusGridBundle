@@ -13,9 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Command;
 
-use Symfony\Component\Console\Attribute\AsCommand;
+class_exists(\Sylius\Grid\Symfony\Command\StubMakeGrid::class);
 
-#[AsCommand(name: 'sylius:make:grid|make:grid')]
-final class StubMakeGrid extends StubCommand
-{
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\Command\StubMakeGrid" instead. */
+    final class StubMakeGrid extends \Sylius\Grid\Symfony\Command\StubMakeGrid
+    {
+    }
 }

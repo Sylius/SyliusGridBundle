@@ -19,7 +19,7 @@ use App\Entity\Book;
 use App\Entity\Price;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
-use Sylius\Bundle\GridBundle\Maker\MakeGrid;
+use Sylius\Grid\Symfony\Maker\MakeGrid;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\MakerBundle\Exception\RuntimeCommandException;
 use Symfony\Component\Console\Tester\CommandTester;

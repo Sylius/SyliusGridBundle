@@ -28,3 +28,7 @@ interface FormTypeRegistryInterface
 if (!class_exists(\Sylius\Component\Grid\Symfony\Form\Registry\FormTypeRegistryInterface::class, false) && !interface_exists(\Sylius\Component\Grid\Symfony\Form\Registry\FormTypeRegistryInterface::class, false)) {
     class_alias(FormTypeRegistryInterface::class, \Sylius\Component\Grid\Symfony\Form\Registry\FormTypeRegistryInterface::class);
 }
+
+if (!class_exists(\Sylius\Bundle\GridBundle\Form\Registry\FormTypeRegistryInterface::class, false) && !interface_exists(\Sylius\Bundle\GridBundle\Form\Registry\FormTypeRegistryInterface::class, false)) {
+    class_alias(FormTypeRegistryInterface::class, \Sylius\Bundle\GridBundle\Form\Registry\FormTypeRegistryInterface::class);
+}

@@ -37,5 +37,6 @@ file that was distributed with this source code.',
         InlineDocCommentDeclarationSniff::class . '.MissingVariable',
         VisibilityRequiredFixer::class => ['*Spec.php'],
         '**/var/*',
+        'tests/Standalone/vendor/*',
     ]);
 };

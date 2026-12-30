@@ -5,8 +5,7 @@
 ### Grid namespace
 
 The Grid component has moved from the `Sylius\Component\Grid` namespace to `Sylius\Grid`,
-as SyliusResourceBundle did with `Sylius\Resource`. This prepares the merge of the bundle into the component:
-the bundle's classes will move into the `Sylius\Grid` namespace too.
+as SyliusResourceBundle did with `Sylius\Resource`. The bundle's classes have moved there too, see below.
 
 | Before                    | After           |
 |---------------------------|-----------------|
@@ -37,6 +36,80 @@ To decorate or override one of these services, keep targeting the current id unt
 Using these three ids does not trigger a deprecation, but their `Sylius\Component\Grid` names will be removed in 2.0 too.
 
 We recommend replacing `Sylius\Component\Grid\` by `Sylius\Grid\` in your code.
+
+### Bundle namespace
+
+The classes of the bundle have moved into the component, in the `Sylius\Grid` namespace:
+
+| Before                                                  | After                                       |
+|---------------------------------------------------------|---------------------------------------------|
+| `Sylius\Bundle\GridBundle\SyliusGridBundle`             | `Sylius\Grid\Symfony\SyliusGridBundle`      |
+| `Sylius\Bundle\GridBundle\Command\*`                    | `Sylius\Grid\Symfony\Command\*`             |
+| `Sylius\Bundle\GridBundle\Config\*`                     | `Sylius\Grid\Symfony\Config\*`              |
+| `Sylius\Bundle\GridBundle\DependencyInjection\*`        | `Sylius\Grid\Symfony\DependencyInjection\*` |
+| `Sylius\Bundle\GridBundle\Form\*`                       | `Sylius\Grid\Symfony\Form\*`                |
+| `Sylius\Bundle\GridBundle\Maker\*`                      | `Sylius\Grid\Symfony\Maker\*`               |
+| `Sylius\Bundle\GridBundle\Doctrine\DataSourceInterface` | `Sylius\Grid\Doctrine\DataSourceInterface`  |
+| `Sylius\Bundle\GridBundle\Doctrine\DBAL\*`              | `Sylius\Grid\Doctrine\DBAL\*`               |
+| `Sylius\Bundle\GridBundle\Doctrine\ORM\*`               | `Sylius\Grid\Doctrine\ORM\*`                |
+| `Sylius\Bundle\GridBundle\FieldTypes\*`                 | `Sylius\Grid\FieldTypes\*`                  |
+| `Sylius\Bundle\GridBundle\Parser\*`                     | `Sylius\Grid\Parser\*`                      |
+| `Sylius\Bundle\GridBundle\Provider\*`                   | `Sylius\Grid\Provider\*`                    |
+| `Sylius\Bundle\GridBundle\Registry\*`                   | `Sylius\Grid\Registry\*`                    |
+| `Sylius\Bundle\GridBundle\Renderer\*`                   | `Sylius\Grid\Renderer\*`                    |
+| `Sylius\Bundle\GridBundle\Storage\*`                    | `Sylius\Grid\Storage\*`                     |
+| `Sylius\Bundle\GridBundle\Templating\*`                 | `Sylius\Grid\Templating\*`                  |
+| `Sylius\Bundle\GridBundle\Twig\*`                       | `Sylius\Grid\Twig\*`                        |
+
+The previous names of the classes are kept as aliases until 2.0, so most applications do not need any change:
+
+- the bundle can still be registered as `Sylius\Bundle\GridBundle\SyliusGridBundle` in `config/bundles.php`;
+- the service ids named after a class of the bundle, such as `Sylius\Bundle\GridBundle\Storage\FilterStorageInterface`,
+  are kept as deprecated aliases: overriding or decorating them still works;
+- `Sylius\Bundle\GridBundle\Form\Type\Filter\StringFilterType` still is the id of its service;
+- the form type extensions of the filter types still apply when `getExtendedTypes()` returns the previous names,
+  after the ones that return the new names, whatever their priorities.
+
+`Sylius\Bundle\GridBundle\Form\Registry\FormTypeRegistryInterface`, that only extended the interface of the component,
+is now an alias of `Sylius\Grid\Symfony\Form\Registry\FormTypeRegistryInterface`: a class cannot implement both anymore.
+
+The classes that are deprecated without replacement stay in the `Sylius\Bundle\GridBundle` namespace until 2.0:
+`Grid\AbstractGrid`, `Grid\GridInterface`, `Grid\ResourceAwareGridInterface` and `Doctrine\PHPCRODM\*`.
+
+Some code compares class names, which aliases do not resolve. Check yours if it:
+
+- looks for `Sylius\Bundle\GridBundle\SyliusGridBundle` in the values of the `kernel.bundles` parameter: use the `SyliusGridBundle` key instead;
+- gets the Twig extensions by their class name, with `$twig->getExtension()`.
+
+The configuration and the templates of the bundle have moved from `src/Bundle/Resources/config` and `src/Bundle/templates`
+to `src/Component/config` and `src/Component/templates`. The `@SyliusGrid` Twig namespace has not changed, but the paths have. Update your application if it:
+
+- imports a file of the bundle, such as `@SyliusGridBundle/Resources/config/services.php`: use `@SyliusGridBundle/config/services.php`;
+- targets the templates of the bundle in the `@source` of its Tailwind CSS configuration.
+
+#### Using sylius/grid without the bundle package
+
+The bundle now works with the `sylius/grid` package only:
+
+```bash
+composer require sylius/grid
+```
+
+```php
+// config/bundles.php
+return [
+    // ...
+    Sylius\Grid\Symfony\SyliusGridBundle::class => ['all' => true],
+];
+```
+
+Doctrine, Twig and the packages they need are optional: see the suggestions of the package.
+
+The `Sylius\Bundle\GridBundle` namespace is only available when `sylius/grid-bundle` is installed. Without it:
+
+- use the new names of the classes, such as `Sylius\Grid\Symfony\SyliusGridBundle`;
+- the classes deprecated without replacement are not available, such as `AbstractGrid`: use the `#[AsGrid]` attribute;
+- the Doctrine PHPCR ODM driver is not available.
 
 ### Grid builders
 

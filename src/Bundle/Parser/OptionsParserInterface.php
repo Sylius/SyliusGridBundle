@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Parser;
 
-interface OptionsParserInterface
-{
-    /**
-     * @param array<string, mixed> $parameters
-     *
-     * @return array<string, mixed>
-     */
-    public function parseOptions(array $parameters): array;
+interface_exists(\Sylius\Grid\Parser\OptionsParserInterface::class);
+
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Parser\OptionsParserInterface" instead. */
+    interface OptionsParserInterface extends \Sylius\Grid\Parser\OptionsParserInterface
+    {
+    }
 }

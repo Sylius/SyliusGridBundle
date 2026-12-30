@@ -13,30 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Form\Type\Filter;
 
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\EnumType;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Grid\Symfony\Form\Type\Filter\EnumFilterType::class);
 
-/**
- * @extends AbstractType<mixed>
- */
-final class EnumFilterType extends AbstractType
-{
-    public function configureOptions(OptionsResolver $resolver): void
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\Form\Type\Filter\EnumFilterType" instead. */
+    final class EnumFilterType extends \Sylius\Grid\Symfony\Form\Type\Filter\EnumFilterType
     {
-        $resolver
-            ->setDefault('placeholder', 'sylius.ui.all')
-            ->setDefault('placeholder_attr', [])
-        ;
-    }
-
-    public function getParent(): string
-    {
-        return EnumType::class;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_grid_filter_enum';
     }
 }

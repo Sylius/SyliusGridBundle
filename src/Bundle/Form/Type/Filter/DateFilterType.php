@@ -13,49 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Form\Type\Filter;
 
-use Sylius\Bundle\GridBundle\Form\DataTransformer\DateTimeFilterTransformer;
-use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
-use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
+class_exists(\Sylius\Grid\Symfony\Form\Type\Filter\DateFilterType::class);
 
-/**
- * @extends AbstractType<mixed>
- */
-final class DateFilterType extends AbstractType
-{
-    public function buildForm(FormBuilderInterface $builder, array $options): void
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Symfony\Form\Type\Filter\DateFilterType" instead. */
+    final class DateFilterType extends \Sylius\Grid\Symfony\Form\Type\Filter\DateFilterType
     {
-        $builder
-            ->add('from', DateTimeType::class, [
-                'label' => 'sylius.ui.from',
-                'date_widget' => 'single_text',
-                'time_widget' => 'single_text',
-                'required' => false,
-            ])
-            ->add('to', DateTimeType::class, [
-                'label' => 'sylius.ui.to',
-                'date_widget' => 'single_text',
-                'time_widget' => 'single_text',
-                'required' => false,
-            ])
-        ;
-
-        $builder->get('from')->addViewTransformer(new DateTimeFilterTransformer('from'));
-        $builder->get('to')->addViewTransformer(new DateTimeFilterTransformer('to'));
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver
-            ->setDefaults([
-                'data_class' => null,
-            ])
-        ;
-    }
-
-    public function getBlockPrefix(): string
-    {
-        return 'sylius_grid_filter_date';
     }
 }

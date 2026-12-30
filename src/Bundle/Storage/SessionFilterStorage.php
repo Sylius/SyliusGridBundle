@@ -13,35 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Storage;
 
-use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\HttpFoundation\Session\SessionInterface;
+class_exists(\Sylius\Grid\Storage\SessionFilterStorage::class);
 
-final class SessionFilterStorage implements FilterStorageInterface
-{
-    public function __construct(private readonly RequestStack $requestStack)
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Storage\SessionFilterStorage" instead. */
+    final class SessionFilterStorage extends \Sylius\Grid\Storage\SessionFilterStorage
     {
-    }
-
-    public function set(array $filters): void
-    {
-        $this->getSession()->set('filters', $filters);
-    }
-
-    public function all(): array
-    {
-        /** @var array<string, mixed> $all */
-        $all = $this->getSession()->all()['filters'] ?? [];
-
-        return $all;
-    }
-
-    public function hasFilters(): bool
-    {
-        return [] !== $this->getSession()->get('filters', []);
-    }
-
-    private function getSession(): SessionInterface
-    {
-        return $this->requestStack->getSession();
     }
 }

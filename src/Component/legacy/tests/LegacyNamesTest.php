@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 /**
- * The types of the "Sylius\Grid" namespace keep their former "Sylius\Component\Grid" name until 2.0.
+ * The types of the "Sylius\Grid" namespace keep their former "Sylius\Component\Grid" and "Sylius\Bundle\GridBundle" names until 2.0.
  */
 final class LegacyNamesTest extends TestCase
 {
@@ -43,28 +43,84 @@ final class LegacyNamesTest extends TestCase
     }
 
     #[Test]
-    #[DataProvider('provideLegacyNames')]
-    public function it_has_a_legacy_name_for_each_new_type(string $legacyName): void
+    public function it_has_a_stub_for_each_legacy_name(): void
     {
-        $path = \dirname(__DIR__) . '/src/' . str_replace('\\', '/', substr($legacyName, \strlen('Sylius\\Component\\Grid\\'))) . '.php';
+        $legacyNames = array_column(iterator_to_array(self::provideLegacyNames(), false), 0);
 
-        self::assertFileExists($path);
+        self::assertNotEmpty($legacyNames);
+        foreach ($legacyNames as $legacyName) {
+            self::assertFileExists(self::getStubPath($legacyName));
+        }
     }
 
-    /** @return iterable<string, array{string, string}> */
-    public static function provideLegacyNames(): iterable
+    #[Test]
+    public function it_only_keeps_stubs_and_deprecated_types_in_the_bundle_namespace(): void
     {
-        $directory = \dirname(__DIR__, 2) . '/src';
-        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS));
+        $legacyNames = array_column(iterator_to_array(self::provideLegacyNames(), false), 0);
 
-        foreach ($files as $file) {
-            if ('php' !== $file->getExtension()) {
+        foreach (self::findPhpFiles(\dirname(__DIR__, 3) . '/Bundle') as $relativeName) {
+            if (preg_match('#^(Tests|Doctrine\\\\PHPCRODM|Grid\\\\(AbstractGrid|GridInterface|ResourceAwareGridInterface)$)#', $relativeName)) {
                 continue;
             }
 
-            $relativeName = str_replace('/', '\\', substr($file->getPathname(), \strlen($directory) + 1, -4));
+            self::assertContains('Sylius\\Bundle\\GridBundle\\' . $relativeName, $legacyNames);
+        }
+    }
 
-            yield $relativeName => ['Sylius\\Component\\Grid\\' . $relativeName, 'Sylius\\Grid\\' . $relativeName];
+    #[Test]
+    public function it_has_a_legacy_name_for_each_stub_of_the_component(): void
+    {
+        $legacyNames = array_column(iterator_to_array(self::provideLegacyNames(), false), 0);
+
+        foreach (self::findPhpFiles(\dirname(__DIR__) . '/src') as $relativeName) {
+            self::assertContains('Sylius\\Component\\Grid\\' . $relativeName, $legacyNames);
+        }
+    }
+
+    /**
+     * Reads the legacy names from the class_alias() calls of the new types.
+     *
+     * @return iterable<string, array{string, string}>
+     */
+    public static function provideLegacyNames(): iterable
+    {
+        $directory = \dirname(__DIR__, 2) . '/src';
+
+        foreach (self::findPhpFiles($directory) as $relativeName) {
+            $code = (string) file_get_contents($directory . '/' . str_replace('\\', '/', $relativeName) . '.php');
+            preg_match_all('#class_alias\(\w+::class, \\\\([\w\\\\]+)::class\)#', $code, $matches);
+
+            foreach ($matches[1] as $legacyName) {
+                yield $legacyName => [$legacyName, 'Sylius\\Grid\\' . $relativeName];
+            }
+        }
+    }
+
+    private static function getStubPath(string $legacyName): string
+    {
+        $directories = [
+            'Sylius\\Component\\Grid\\' => \dirname(__DIR__) . '/src/',
+            'Sylius\\Bundle\\GridBundle\\' => \dirname(__DIR__, 3) . '/Bundle/',
+        ];
+
+        foreach ($directories as $namespace => $directory) {
+            if (str_starts_with($legacyName, $namespace)) {
+                return $directory . str_replace('\\', '/', substr($legacyName, \strlen($namespace))) . '.php';
+            }
+        }
+
+        self::fail(\sprintf('Unexpected legacy name "%s".', $legacyName));
+    }
+
+    /** @return iterable<string> the names of the files, relative to the namespace of the directory */
+    private static function findPhpFiles(string $directory): iterable
+    {
+        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS));
+
+        foreach ($files as $file) {
+            if ('php' === $file->getExtension()) {
+                yield str_replace('/', '\\', substr($file->getPathname(), \strlen($directory) + 1, -4));
+            }
         }
     }
 

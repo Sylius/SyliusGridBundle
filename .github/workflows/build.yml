@@ -146,6 +146,55 @@ jobs:
                     APP_ENV=test_without_maker composer remove --dev symfony/maker-bundle
                     (cd tests/Application && bin/console lint:container --env=test_without_maker)
 
+    tests_without_bundle_package:
+        runs-on: ubuntu-latest
+        name: "sylius/grid without sylius/grid-bundle, PHP ${{ matrix.php }}, Symfony ${{ matrix.symfony }}"
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    -
+                        php: "8.2"
+                        symfony: "6.4.*"
+                    -
+                        php: "8.3"
+                        symfony: "7.4.*"
+                    -
+                        php: "8.4"
+                        symfony: "8.1.*"
+
+        steps:
+            -
+                uses: actions/checkout@v4
+
+            -
+                name: Setup PHP
+                uses: shivammathur/setup-php@v2
+                with:
+                    php-version: "${{ matrix.php }}"
+                    coverage: none
+                    tools: 'composer:v2, flex'
+
+            -
+                name: Restrict Symfony version
+                run: (cd tests/Standalone && composer config extra.symfony.require "${{ matrix.symfony }}")
+
+            -
+                name: Install dependencies
+                run: (cd tests/Standalone && composer update --no-scripts --prefer-stable --prefer-dist)
+
+            -
+                name: Run PHPUnit tests
+                run: (cd tests/Standalone && vendor/bin/phpunit)
+
+            -
+                name: Run PHPUnit tests without the optional packages
+                run: |
+                    cd tests/Standalone
+                    composer remove --no-scripts doctrine/doctrine-bundle doctrine/orm pagerfanta/doctrine-orm-adapter symfony/security-csrf symfony/translation symfony/twig-bundle symfony/yaml
+                    rm -rf var
+                    vendor/bin/phpunit
+
     tests_with_skeleton:
         runs-on: ubuntu-latest
         name: "Tests with the Symfony Skeleton PHP ${{ matrix.php }}${{ matrix.skeleton != '' && format(', Skeleton {0}', matrix.skeleton) || '' }}"

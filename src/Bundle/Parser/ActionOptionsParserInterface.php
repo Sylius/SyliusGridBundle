@@ -13,21 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\Parser;
 
-use Sylius\Grid\View\GridViewInterface;
+interface_exists(\Sylius\Grid\Parser\ActionOptionsParserInterface::class);
 
-/**
- * @experimental
- */
-interface ActionOptionsParserInterface
-{
-    /**
-     * Resolves the "$name" and "@=expression" options with the grid view variables (see VariablesAwareGridViewInterface
-     * and VariablesResolverInterface), and the "resource.field" options from the data of the action (e.g. the row resource),
-     * also available as "resource" in the expressions.
-     *
-     * @param array<array-key, mixed> $options
-     *
-     * @return array<array-key, mixed>
-     */
-    public function parseActionOptions(array $options, GridViewInterface $gridView, mixed $data = null): array;
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\Parser\ActionOptionsParserInterface" instead. */
+    interface ActionOptionsParserInterface extends \Sylius\Grid\Parser\ActionOptionsParserInterface
+    {
+    }
 }

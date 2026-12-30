@@ -13,42 +13,11 @@ declare(strict_types=1);
 
 namespace Sylius\Bundle\GridBundle\FieldTypes;
 
-use Sylius\Grid\DataExtractor\DataExtractorInterface;
-use Sylius\Grid\Definition\Field;
-use Sylius\Grid\FieldTypes\FieldTypeInterface;
-use Symfony\Component\OptionsResolver\OptionsResolver;
-use Twig\Environment;
+class_exists(\Sylius\Grid\FieldTypes\TwigFieldType::class);
 
-final class TwigFieldType implements FieldTypeInterface
-{
-    private DataExtractorInterface $dataExtractor;
-
-    private Environment $twig;
-
-    public function __construct(DataExtractorInterface $dataExtractor, Environment $twig)
+if (false) {
+    /** @deprecated since Sylius Grid 1.17, use "\Sylius\Grid\FieldTypes\TwigFieldType" instead. */
+    final class TwigFieldType extends \Sylius\Grid\FieldTypes\TwigFieldType
     {
-        $this->dataExtractor = $dataExtractor;
-        $this->twig = $twig;
-    }
-
-    public function render(Field $field, mixed $data, array $options): string
-    {
-        if ('.' !== $field->getPath()) {
-            $data = $this->dataExtractor->get($field, $data);
-        }
-
-        /** @var string $template */
-        $template = $options['template'];
-
-        return $this->twig->render($template, ['data' => $data, 'options' => $options]);
-    }
-
-    public function configureOptions(OptionsResolver $resolver): void
-    {
-        $resolver->setRequired('template');
-        $resolver->setAllowedTypes('template', 'string');
-
-        $resolver->setDefined('vars');
-        $resolver->setAllowedTypes('vars', 'array');
     }
 }
