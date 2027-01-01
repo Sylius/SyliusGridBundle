@@ -169,6 +169,11 @@ final class SyliusGridExtensionTest extends AbstractExtensionTestCase
         ]);
 
         $this->assertContainerBuilderHasParameter('sylius_grid.defaults.limits', [20, 50, 100]);
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument(
+            'sylius.grid.array_to_definition_converter',
+            1,
+            '%sylius_grid.defaults.limits%',
+        );
     }
 
     #[Test]

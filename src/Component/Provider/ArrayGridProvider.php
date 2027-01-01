@@ -139,6 +139,11 @@ final class ArrayGridProvider implements GridProviderInterface
             unset($gridConfiguration['sorting']);
         }
 
+        if (isset($builderConfiguration['limits'])) {
+            /** @phpstan-ignore unset.offset */
+            unset($gridConfiguration['limits']);
+        }
+
         /** @var array<string, mixed> $newGridConfiguration */
         $newGridConfiguration = array_replace_recursive($gridConfiguration, $builderConfiguration);
 

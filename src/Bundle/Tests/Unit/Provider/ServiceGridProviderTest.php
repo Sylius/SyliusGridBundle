@@ -261,6 +261,41 @@ final class ServiceGridProviderTest extends TestCase
         $this->assertSame(['title' => 'asc'], $provider->get('app_book')->getSorting());
     }
 
+    public function testMutatorLimitsReplaceExistingLimits(): void
+    {
+        $gridMutatorCollection = new GridMutatorCollection();
+        $gridMutatorCollection->add('app_book', new class() implements GridMutatorInterface {
+            public function __invoke(GridBuilderInterface $gridBuilder): void
+            {
+                $gridBuilder->setLimits([5]);
+            }
+        });
+
+        $legacyGrid = new class() implements LegacyGridInterface {
+            public static function getName(): string
+            {
+                return 'app_book';
+            }
+
+            public function toArray(): array
+            {
+                return [
+                    'driver' => ['name' => 'doctrine/orm'],
+                    'fields' => ['title' => ['type' => 'string']],
+                    'limits' => [10, 25, 50],
+                ];
+            }
+
+            public function buildGrid(GridBuilderInterface $gridBuilder): void
+            {
+            }
+        };
+
+        $provider = $this->createProvider([$legacyGrid], $gridMutatorCollection);
+
+        $this->assertSame([5], $provider->get('app_book')->getLimits());
+    }
+
     /**
      * @param list<LegacyGridInterface|GridInterface> $grids
      */

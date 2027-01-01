@@ -131,20 +131,26 @@ sylius_grid:
         limits: [20, 50, 100]
 ```
 
-They default to `[10, 25, 50]`, the limits the YAML grids already had. The limits of a grid always take precedence, and an empty list of limits counts as no limits.
+The default limits are `[10, 25, 50]`. A grid uses its own non-empty list first, then its parent's limits, then the global defaults.
 
 This changes the following behaviors:
 
-* The PHP grids (`#[AsGrid]` and the grids registered as services) which do not call `setLimits()` had no limits:
-  no number of results selector, and at most 10 items per page. They now use the default limits.
-  To keep the previous behavior for such a grid, call `setLimits([10])` on it.
+* PHP grids (`#[AsGrid]` and grids registered as services) without `setLimits()` now use the default limits.
+  The first limit takes precedence over the route's `paginate` setting and the fallback and default values of `MaxPerPageResolver`.
+  For example, a route with `_sylius: { paginate: 30 }` now shows 10 items per page by default, and `?limit=100` is capped at 50.
+  Use `setLimits([30])` to keep that page size without a selector, or `setLimits([30, 100])` to also allow 100 items per page.
+* YAML grids with `limits: []` previously had no limits and no results-per-page selector.
+  Both `limits: []` and `setLimits([])` now count as omitted, so they cannot disable inherited or global limits for a single grid.
+  Set `sylius_grid.defaults.limits: []` to disable the global defaults for all grids.
+* A grid mutator calling `setLimits([5])` on a grid with `[10, 25, 50]` now replaces the list with `[5]` instead of producing `[5, 25, 50]`.
 * A grid extending another grid now inherits its limits when it does not define any. When it does, its limits replace the parent ones
   instead of being merged with them by index: for instance, `[10, 25, 50]` over `[5, 15, 30, 60]` gave `[10, 25, 50, 60]`, and now gives `[10, 25, 50]`.
 * The default grid uses the default limits when `sylius_grid.default_grid.limits` is not configured, instead of its own `[10, 25, 50]`.
 * In the processed configuration (e.g. the `sylius.grids_definitions` parameter), `limits` is now `[]` instead of `[10, 25, 50]` when a grid does not define it.
 
 `Sylius\Component\Grid\Definition\ArrayToDefinitionConverter` has a new optional `$defaultLimits` constructor argument.
-Without it, the grids which do not define any limits keep having none, as before.
+When using the component without the bundle, the experimental default grid no longer supplies its own limits.
+Pass `[10, 25, 50]` as the `limits` option of `DefaultGridBuilder` to preserve its previous behavior.
 
 ## UPGRADE FOR `1.16.x`
 
