@@ -1,0 +1,53 @@
+{#
+ # The Bootstrap 5 theme of the grids: it only changes the CSS classes of the default theme.
+ # Use it with "sylius_grid.themes: [bootstrap_5]" or "{% sylius_grid_theme grid 'bootstrap_5' %}". The filters are
+ # rendered with the "bootstrap_5_layout.html.twig" form theme of Symfony (see the "bootstrap_5/filter" templates).
+ #}
+
+{%- block filters_class -%}card card-body mb-3{%- endblock -%}
+{%- block filters_fields_class -%}row g-3{%- endblock -%}
+{%- block filter_class -%}col-12 col-md-6 col-lg-4{%- endblock -%}
+{%- block active_filters_class -%}border-primary{%- endblock -%}
+{%- block active_filter_class -%}{%- endblock -%}
+{%- block filters_buttons_class -%}d-flex gap-2 mt-3{%- endblock -%}
+{%- block filter_button_class -%}btn btn-primary{%- endblock -%}
+{%- block reset_button_class -%}btn btn-outline-secondary{%- endblock -%}
+
+{%- block toolbar_class -%}d-flex flex-wrap align-items-center gap-2 mb-3{%- endblock -%}
+{%- block main_actions_class -%}d-flex gap-2{%- endblock -%}
+{%- block bulk_actions_class -%}d-flex gap-2{%- endblock -%}
+{%- block limits_class -%}btn-group btn-group-sm ms-auto{%- endblock -%}
+{%- block limit_link_class -%}btn btn-outline-secondary{%- endblock -%}
+{%- block current_limit_class -%}btn btn-outline-secondary active{%- endblock -%}
+
+{%- block table_container_class -%}table-responsive card mb-3{%- endblock -%}
+{%- block table_class -%}table table-hover align-middle mb-0{%- endblock -%}
+{%- block table_header_class -%}table-light{%- endblock -%}
+{%- block table_header_cell_class -%}text-nowrap{%- endblock -%}
+{%- block actions_header_cell_class -%}text-end{%- endblock -%}
+{%- block selection_cell_class -%}{%- endblock -%}
+{%- block selection_checkbox_class -%}form-check-input{%- endblock -%}
+{%- block visually_hidden_class -%}visually-hidden{%- endblock -%}
+{%- block sort_link_class -%}link-body-emphasis text-decoration-none{%- endblock -%}
+{%- block table_row_class -%}{%- endblock -%}
+{%- block table_cell_class -%}{%- endblock -%}
+{%- block row_actions_class -%}text-end text-nowrap{%- endblock -%}
+{%- block row_actions_content_class -%}d-inline-flex gap-1 align-items-start{%- endblock -%}
+{%- block row_subactions_class -%}d-inline-block position-relative{%- endblock -%}
+{%- block row_subactions_toggle_class -%}btn btn-sm btn-outline-secondary{%- endblock -%}
+{%- block row_subactions_menu_class -%}position-absolute end-0 z-1 mt-1 d-flex flex-column gap-1 p-2 bg-body border rounded shadow-sm{%- endblock -%}
+
+{%- block no_results_class -%}alert alert-info{%- endblock -%}
+
+{%- block footer_class -%}d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3{%- endblock -%}
+{%- block results_count_class -%}mb-0 text-body-secondary{%- endblock -%}
+{%- block pagination_class -%}{%- endblock -%}
+{%- block pagination_list_class -%}pagination mb-0{%- endblock -%}
+{%- block pagination_item_class -%}page-item{%- endblock -%}
+{%- block current_pagination_item_class -%}page-item active{%- endblock -%}
+{%- block disabled_pagination_item_class -%}page-item disabled{%- endblock -%}
+{%- block pagination_ellipsis_class -%}page-item disabled{%- endblock -%}
+{%- block page_link_class -%}page-link{%- endblock -%}
+{%- block current_page_class -%}page-link{%- endblock -%}
+{%- block disabled_page_class -%}page-link{%- endblock -%}
+{%- block ellipsis_class -%}page-link{%- endblock -%}

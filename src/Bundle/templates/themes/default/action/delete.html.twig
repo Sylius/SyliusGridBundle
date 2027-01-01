@@ -1,0 +1,16 @@
+{#
+ # Deletes a resource with a POST request overridden as DELETE, protected by a CSRF token
+ # (its id is the id of the resource, as in sylius/resource-bundle): it needs symfony/security-csrf.
+ # Nothing is rendered for a composite id, which cannot be the id of a token: configure another template for this action.
+ # The "action_class" block lets the other themes extend this template to restyle the action.
+ #}
+{% set link = (options ?? action.options).link ?? {} %}
+{% set url = link.url ?? (link.route is defined ? path(link.route, link.parameters ?? {}) : null) %}
+
+{% if url is not empty and data.id|default('') is not iterable %}
+    <form action="{{ url }}" method="post" class="{% block form_class %}sylius-grid__action-form{% endblock %}">
+        <input type="hidden" name="_method" value="DELETE">
+        <input type="hidden" name="_csrf_token" value="{{ sylius_grid_csrf_token(action, data.id|default('')) }}">
+        <button type="submit" class="{% block action_class %}sylius-grid__action sylius-grid__action--delete{% endblock %}" {{ sylius_test_html_attribute('action', action.name) }}>{{ (action.label ?? 'sylius.ui.delete')|trans }}</button>
+    </form>
+{% endif %}

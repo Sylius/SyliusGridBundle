@@ -29,16 +29,41 @@ use Sylius\Component\Grid\Attribute\AsGridMutator;
 use Sylius\Component\Grid\Data\DataProviderInterface;
 use Sylius\Component\Grid\Filtering\ConfigurableFilterInterface;
 use Sylius\Component\Grid\Mutator\GridMutatorInterface;
+use Sylius\UiTranslations\Symfony\SyliusUiTranslationsBundle;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Exception\RuntimeException;
 use Symfony\Component\DependencyInjection\Extension\Extension;
+use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 use Twig\Environment;
+use Webmozart\Assert\Assert;
 
-final class SyliusGridExtension extends Extension
+final class SyliusGridExtension extends Extension implements PrependExtensionInterface
 {
+    /**
+     * The themes use the translations of "sylius/ui-translations", when installed: they are loaded even when its bundle is not registered.
+     */
+    public function prepend(ContainerBuilder $container): void
+    {
+        if (!$container->hasExtension('framework') || !class_exists(SyliusUiTranslationsBundle::class)) {
+            return;
+        }
+
+        /** @var array<string, class-string> $bundles */
+        $bundles = $container->getParameter('kernel.bundles');
+        if (in_array(SyliusUiTranslationsBundle::class, $bundles, true)) {
+            return;
+        }
+
+        $container->prependExtensionConfig('framework', [
+            'translator' => [
+                'paths' => [(new SyliusUiTranslationsBundle())->getPath() . '/translations'],
+            ],
+        ]);
+    }
+
     public function load(array $configs, ContainerBuilder $container): void
     {
         $config = $this->processConfiguration($this->getConfiguration([], $container), $configs);
@@ -62,6 +87,10 @@ final class SyliusGridExtension extends Extension
         $container->setParameter('sylius.grid.templates.bulk_action', $templates['bulk_action']);
         $container->setParameter('sylius.grid.templates.filter', $templates['filter']);
         $container->setParameter('sylius.grids_definitions', $gridsDefinitions);
+        $themes = $config['themes'];
+        Assert::isList($themes);
+        Assert::allString($themes);
+        $container->setParameter('sylius_grid.themes', $themes);
 
         /** @var array<string, mixed> $defaultGrid */
         $defaultGrid = $config['default_grid'];

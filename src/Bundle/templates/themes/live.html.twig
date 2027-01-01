@@ -1,0 +1,28 @@
+{#
+ # The live theme: added after the other themes of a grid rendered in a live component (see ComponentWithGridTrait),
+ # it only overrides the attributes of the links and of the filters form to dispatch the actions of the component,
+ # so that the grid keeps the look of the other themes.
+ #}
+
+{%- block filters_form_attributes -%}
+    novalidate data-model="norender|*" data-action="input->live#action change->live#action submit->live#action:prevent" data-live-action-param="debounce(400)|applyFilters"
+{%- endblock filters_form_attributes -%}
+
+{#- The component keeps the sorting and the limit in its props: the form fields would be bound to them -#}
+{%- block filters_kept_parameters -%}{%- endblock filters_kept_parameters -%}
+
+{%- block filters_reset_attributes -%}
+    href="#" data-action="live#action:prevent" data-live-action-param="resetFilters"
+{%- endblock filters_reset_attributes -%}
+
+{%- block limit_link_attributes -%}
+    href="#" data-action="live#action:prevent" data-live-action-param="changeLimit" data-live-limit-param="{{ limit }}"
+{%- endblock limit_link_attributes -%}
+
+{%- block sort_link_attributes -%}
+    href="#" data-action="live#action:prevent" data-live-action-param="changeSorting" data-live-sorting-param="{{ {(field.name): order}|json_encode }}"
+{%- endblock sort_link_attributes -%}
+
+{%- block page_link_attributes -%}
+    href="#" data-action="live#action:prevent" data-live-action-param="changePage" data-live-page-param="{{ page }}"
+{%- endblock page_link_attributes -%}

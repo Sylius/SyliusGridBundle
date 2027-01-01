@@ -1,0 +1,20 @@
+{#
+ # The form theme of the filters of the Tailwind CSS theme: the "tailwind_2_layout.html.twig" form theme of Symfony,
+ # with bordered fields, as Tailwind CSS removes the borders of the form elements without the forms plugin.
+ #}
+{% use 'tailwind_2_layout.html.twig' %}
+
+{%- block form_row -%}
+    {%- set row_class = row_class|default('mb-3') -%}
+    {{- parent() -}}
+{%- endblock form_row -%}
+
+{%- block widget_attributes -%}
+    {%- set widget_class = widget_class|default('mt-1 block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-gray-900 focus:outline-none') -%}
+    {{- parent() -}}
+{%- endblock widget_attributes -%}
+
+{%- block form_label -%}
+    {%- set label_class = label_class|default('block text-sm font-medium text-gray-700') -%}
+    {{- parent() -}}
+{%- endblock form_label -%}

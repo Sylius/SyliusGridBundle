@@ -389,6 +389,7 @@ trait ComponentWithGridTrait
     #[LiveAction]
     public function changeSorting(#[LiveArg] ?array $sorting): void
     {
+        $this->page = 1; // As the sort links of the regular grids, which do not keep the page
         $this->sorting = $sorting;
     }
 

@@ -1,0 +1,11 @@
+{% extends 'themed/layout.html.twig' %}
+
+{% block body %}
+    <h1>Books</h1>
+    {% sylius_grid_theme grid _self %}
+    {{ sylius_grid_render(grid) }}
+{% endblock %}
+
+{% block table_cell %}
+    <td class="page-theme-cell" data-test-{{ field.name }}>{{ sylius_grid_render_field(grid, field, row) }}</td>
+{% endblock %}

@@ -131,6 +131,19 @@ final class ComponentWithGridTraitTest extends KernelTestCase
         $this->assertStringNotContainsString(self::FIRST_PAGE_BOOK_TITLE, $component->render()->toString());
     }
 
+    public function testChangeSortingFromAnotherPageThanTheFirstOne(): void
+    {
+        $component = $this->createLiveComponent(
+            name: BookGridComponent::class,
+            data: ['page' => 2],
+        );
+
+        $component->call('changeSorting', ['sorting' => ['title' => 'desc']]);
+
+        $this->assertSame(1, $component->component()->page);
+        $this->assertStringContainsString(self::LAST_PAGE_BOOK_TITLE, $component->render()->toString());
+    }
+
     public function testLoadWithAPageLimit(): void
     {
         $component = $this->createLiveComponent(

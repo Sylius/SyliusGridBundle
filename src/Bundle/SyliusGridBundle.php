@@ -20,6 +20,7 @@ use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterFieldTypesPass
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterFiltersPass;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterMakerCommandAliasesPass;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterStubCommandsPass;
+use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterTestHtmlAttributeExtensionPass;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\RegisterTimezoneParameterPass;
 use Sylius\Bundle\GridBundle\DependencyInjection\Compiler\ValidateConfiguredGridDriversPass;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
@@ -46,6 +47,8 @@ final class SyliusGridBundle extends Bundle
         $container->addCompilerPass(new ValidateConfiguredGridDriversPass());
         $container->addCompilerPass(new InvokableGridPass());
         $container->addCompilerPass(new GridMutatorPass());
+        // Must run before TwigBundle's TwigEnvironmentPass, which registers the Twig extensions
+        $container->addCompilerPass(new RegisterTestHtmlAttributeExtensionPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 10);
     }
 
     /**

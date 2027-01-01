@@ -1,0 +1,8 @@
+{#
+ # The default template of a live component using ComponentWithGridTrait: the grid is rendered with its themes,
+ # and the live theme last, so that its links and filters dispatch the actions of the component.
+ #}
+<div {{ attributes }}>
+    {% sylius_grid_theme grid '@SyliusGrid/themes/live.html.twig' %}
+    {{ sylius_grid_render_block(grid, 'grid', {fields: fields, filters: filters, grid_id: attributes.all.id is defined ? 'sylius-grid-' ~ attributes.all.id : null}) }}
+</div>

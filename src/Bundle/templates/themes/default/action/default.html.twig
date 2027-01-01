@@ -1,0 +1,10 @@
+{# The "action_class" block lets the other themes extend this template to restyle the action. #}
+{% set link = (options ?? action.options).link ?? {} %}
+{% set url = link.url ?? (link.route is defined ? path(link.route, link.parameters ?? {}) : null) %}
+{% set label = (action.label ?? action.name)|trans %}
+
+{% if url is not empty %}
+    <a href="{{ url }}" class="{% block action_class %}sylius-grid__action sylius-grid__action--{{ action.type }}{% endblock %}" {{ sylius_test_html_attribute('action', action.name) }}>{{ label }}</a>
+{% else %}
+    <span class="{{ block('action_class') }}" aria-disabled="true" {{ sylius_test_html_attribute('action', action.name) }}>{{ label }}</span>
+{% endif %}

@@ -1,0 +1,9 @@
+{# Each block rendered on its own, as the hookables of a Twig hook would do #}
+{% extends 'themed/layout.html.twig' %}
+
+{% block body %}
+    <h1>Books</h1>
+    <section data-test-section="filters">{{ sylius_grid_render_block(grid, 'filters') }}</section>
+    <section data-test-section="table">{{ sylius_grid_render_block(grid, 'table') }}</section>
+    <section data-test-section="footer">{{ sylius_grid_render_block(grid, 'footer') }}</section>
+{% endblock %}
