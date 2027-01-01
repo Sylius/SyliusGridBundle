@@ -19,6 +19,11 @@ final class GridConfigurationExtender implements GridConfigurationExtenderInterf
     {
         unset($parentGridConfiguration['sorting']); // Do not inherit sorting.
 
+        // Limits are a list: the grid's own limits replace the parent ones instead of being merged index by index.
+        if ([] !== ($gridConfiguration['limits'] ?? [])) {
+            unset($parentGridConfiguration['limits']);
+        }
+
         /** @var array<string, mixed> $configuration */
         $configuration = array_replace_recursive($parentGridConfiguration, $gridConfiguration) ?: [];
 

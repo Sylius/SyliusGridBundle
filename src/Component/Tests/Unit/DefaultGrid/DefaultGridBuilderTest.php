@@ -164,9 +164,9 @@ final class DefaultGridBuilderTest extends TestCase
     }
 
     #[Test]
-    public function it_sets_the_limits(): void
+    public function it_leaves_the_limits_to_the_global_defaults_unless_configured(): void
     {
-        $this->assertSame([10, 25, 50], $this->build()['limits']);
+        $this->assertArrayNotHasKey('limits', $this->build());
         $this->assertSame([5, 15], $this->build(['limits' => [5, 15]])['limits']);
     }
 

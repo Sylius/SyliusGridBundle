@@ -174,6 +174,27 @@ final class ArrayGridProviderTest extends TestCase
         $this->assertSame(['title' => 'asc'], $provider->get('app_book')->getSorting());
     }
 
+    public function testMutatorLimitsReplaceExistingLimits(): void
+    {
+        $gridMutatorCollection = new GridMutatorCollection();
+        $gridMutatorCollection->add('app_book', new class() implements GridMutatorInterface {
+            public function __invoke(GridBuilderInterface $gridBuilder): void
+            {
+                $gridBuilder->setLimits([5]);
+            }
+        });
+
+        $provider = $this->createProvider([
+            'app_book' => [
+                'driver' => ['name' => 'doctrine/orm'],
+                'fields' => ['title' => ['type' => 'string']],
+                'limits' => [10, 25, 50],
+            ],
+        ], $gridMutatorCollection);
+
+        $this->assertSame([5], $provider->get('app_book')->getLimits());
+    }
+
     /**
      * @param array<string, array<string, mixed>> $gridConfigurations
      */

@@ -34,6 +34,7 @@ final class Configuration implements ConfigurationInterface
 
         $this->addDriversSection($rootNode);
         $this->addTemplatesSection($rootNode);
+        $this->addDefaultsSection($rootNode);
         $this->addThemesSection($rootNode);
         $this->addGridsSection($rootNode);
         $this->addDefaultGridSection($rootNode);
@@ -125,9 +126,9 @@ final class Configuration implements ConfigurationInterface
                             ])
                         ->end()
                         ->arrayNode('limits')
+                            ->info('Pagination limits of the default grid; when empty, the "defaults.limits" are used.')
                             ->performNoDeepMerging()
                             ->integerPrototype()->end()
-                            ->defaultValue([10, 25, 50])
                         ->end()
                         ->scalarNode('boolean_template')
                             ->info('Twig template rendering boolean fields; they are rendered as strings when null.')
@@ -173,9 +174,9 @@ final class Configuration implements ConfigurationInterface
                                 ->enumPrototype()->values(['asc', 'desc'])->cannotBeEmpty()->end()
                             ->end()
                             ->arrayNode('limits')
+                                ->info('Pagination limits of the grid; when empty, the limits of the extended grid or the "defaults.limits" are used.')
                                 ->performNoDeepMerging()
                                 ->integerPrototype()->end()
-                                ->defaultValue([10, 25, 50])
                             ->end()
                             ->arrayNode('fields')
                                 ->useAttributeAsKey('name')
@@ -241,6 +242,28 @@ final class Configuration implements ConfigurationInterface
                         ->end()
                     ->end()
                 ->end()
+            ->end()
+        ;
+    }
+
+    /**
+     * @param ArrayNodeDefinition<TreeBuilder<'array'>> $node
+     */
+    private function addDefaultsSection(ArrayNodeDefinition $node): void
+    {
+        $node
+            ->children()
+                ->arrayNode('defaults')
+                    ->info('Defaults applied to every grid that does not define its own values.')
+                    ->addDefaultsIfNotSet()
+                    ->children()
+                        ->arrayNode('limits')
+                            ->info('Pagination limits used by grids which do not define any limits. The first one is the default number of items per page.')
+                            ->performNoDeepMerging()
+                            ->integerPrototype()->min(1)->end()
+                            ->defaultValue([10, 25, 50])
+                        ->end()
+                    ->end()
             ->end()
         ;
     }

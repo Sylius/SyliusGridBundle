@@ -53,4 +53,35 @@ final class GridConfigurationExtenderTest extends TestCase
 
         $this->assertSame([], $this->gridConfigurationExtender->extends($gridConfiguration, $parentGridConfiguration));
     }
+
+    public function testReplacesParentLimitsInsteadOfMergingThem(): void
+    {
+        $gridConfiguration = ['limits' => [5, 10]];
+        $parentGridConfiguration = ['limits' => [10, 25, 50, 100]];
+
+        $this->assertSame([
+            'limits' => [5, 10],
+        ], $this->gridConfigurationExtender->extends($gridConfiguration, $parentGridConfiguration));
+    }
+
+    public function testInheritsParentLimitsWhenGridDefinesNoLimits(): void
+    {
+        $gridConfiguration = ['foo' => 'fighters'];
+        $parentGridConfiguration = ['limits' => [5, 15]];
+
+        $this->assertSame([
+            'limits' => [5, 15],
+            'foo' => 'fighters',
+        ], $this->gridConfigurationExtender->extends($gridConfiguration, $parentGridConfiguration));
+    }
+
+    public function testInheritsParentLimitsWhenGridLimitsAreEmpty(): void
+    {
+        $gridConfiguration = ['limits' => []];
+        $parentGridConfiguration = ['limits' => [5, 15]];
+
+        $this->assertSame([
+            'limits' => [5, 15],
+        ], $this->gridConfigurationExtender->extends($gridConfiguration, $parentGridConfiguration));
+    }
 }

@@ -75,7 +75,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [],
                 'actions' => [],
@@ -104,7 +104,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [],
                 'actions' => [],
@@ -137,7 +137,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [],
                 'actions' => [],
@@ -188,7 +188,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [
                     'search' => [
@@ -260,7 +260,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [
                     'search' => [
@@ -356,7 +356,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [
                     'state' => [
@@ -401,7 +401,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [
                     'author' => [
@@ -444,7 +444,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [
                     'name' => [
                         'type' => 'string',
@@ -492,7 +492,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [
                     'name' => [
                         'type' => 'string',
@@ -550,7 +550,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
 
                 'filters' => [],
@@ -625,7 +625,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [],
                 'actions' => [
@@ -704,7 +704,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [],
                 'actions' => [
@@ -774,7 +774,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [],
                 'actions' => [],
@@ -803,7 +803,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [],
                 'actions' => [],
@@ -832,7 +832,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [],
                 'actions' => [],
@@ -862,7 +862,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 'extends' => 'app_foo',
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [
                     'id' => [
                         'type' => 'string',
@@ -898,7 +898,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [],
                 'actions' => [],
@@ -927,7 +927,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [
                     'foo' => [
                         'type' => 'string',
@@ -979,7 +979,7 @@ final class GridBuilderConfigurationTest extends AbstractExtensionTestCase
                 ],
                 'removals' => [],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [],
                 'actions' => [],

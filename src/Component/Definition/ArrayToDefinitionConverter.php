@@ -57,9 +57,16 @@ final class ArrayToDefinitionConverter implements ArrayToDefinitionConverterInte
 
     private EventDispatcherInterface $eventDispatcher;
 
-    public function __construct(EventDispatcherInterface $eventDispatcher)
+    /** @var int[] */
+    private array $defaultLimits;
+
+    /**
+     * @param int[] $defaultLimits Limits used when the grid configuration does not define any
+     */
+    public function __construct(EventDispatcherInterface $eventDispatcher, array $defaultLimits = [])
     {
         $this->eventDispatcher = $eventDispatcher;
+        $this->defaultLimits = $defaultLimits;
     }
 
     /**
@@ -87,9 +94,8 @@ final class ArrayToDefinitionConverter implements ArrayToDefinitionConverterInte
             $grid->setSorting($configuration['sorting']);
         }
 
-        if (array_key_exists('limits', $configuration)) {
-            $grid->setLimits($configuration['limits']);
-        }
+        $limits = $configuration['limits'] ?? [];
+        $grid->setLimits([] !== $limits ? $limits : $this->defaultLimits);
 
         /** @var TField $fieldConfiguration */
         foreach ($configuration['fields'] ?? [] as $name => $fieldConfiguration) {

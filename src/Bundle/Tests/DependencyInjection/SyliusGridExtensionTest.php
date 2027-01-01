@@ -47,7 +47,7 @@ final class SyliusGridExtensionTest extends AbstractExtensionTestCase
                     ],
                 ],
                 'sorting' => [],
-                'limits' => [10, 25, 50],
+                'limits' => [],
                 'fields' => [],
                 'filters' => [],
                 'actions' => [],
@@ -176,6 +176,31 @@ final class SyliusGridExtensionTest extends AbstractExtensionTestCase
 
         $this->assertContainerBuilderHasParameter('sylius.grid.templates.filter', []);
         $this->assertContainerBuilderHasParameter('sylius.grid.templates.action', []);
+    }
+
+    #[Test]
+    public function it_sets_default_limits_as_parameter(): void
+    {
+        $this->load([]);
+
+        $this->assertContainerBuilderHasParameter('sylius_grid.defaults.limits', [10, 25, 50]);
+    }
+
+    #[Test]
+    public function it_sets_configured_default_limits_as_parameter(): void
+    {
+        $this->load([
+            'defaults' => [
+                'limits' => [20, 50, 100],
+            ],
+        ]);
+
+        $this->assertContainerBuilderHasParameter('sylius_grid.defaults.limits', [20, 50, 100]);
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument(
+            'sylius.grid.array_to_definition_converter',
+            1,
+            '%sylius_grid.defaults.limits%',
+        );
     }
 
     #[Test]

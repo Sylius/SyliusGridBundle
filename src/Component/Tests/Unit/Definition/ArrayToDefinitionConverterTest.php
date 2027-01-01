@@ -176,4 +176,39 @@ final class ArrayToDefinitionConverterTest extends TestCase
 
         $this->assertEquals($grid, $gridDefinition);
     }
+
+    public function testUsesTheDefaultLimitsWhenTheGridDefinesNoLimits(): void
+    {
+        $converter = new ArrayToDefinitionConverter($this->eventDispatcherMock, [20, 50, 100]);
+
+        $grid = $converter->convert('app_book', [
+            'driver' => ['name' => 'doctrine/orm', 'options' => []],
+        ]);
+
+        $this->assertSame([20, 50, 100], $grid->getLimits());
+    }
+
+    public function testUsesTheDefaultLimitsWhenTheGridLimitsAreEmpty(): void
+    {
+        $converter = new ArrayToDefinitionConverter($this->eventDispatcherMock, [20, 50, 100]);
+
+        $grid = $converter->convert('app_book', [
+            'driver' => ['name' => 'doctrine/orm', 'options' => []],
+            'limits' => [],
+        ]);
+
+        $this->assertSame([20, 50, 100], $grid->getLimits());
+    }
+
+    public function testPrefersTheGridLimitsOverTheDefaultLimits(): void
+    {
+        $converter = new ArrayToDefinitionConverter($this->eventDispatcherMock, [20, 50, 100]);
+
+        $grid = $converter->convert('app_book', [
+            'driver' => ['name' => 'doctrine/orm', 'options' => []],
+            'limits' => [5, 10],
+        ]);
+
+        $this->assertSame([5, 10], $grid->getLimits());
+    }
 }
